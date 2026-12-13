@@ -1,0 +1,9 @@
+# Kaynak görseller ve logo referansı: site için gerekli değil, depoda tutulmaz.
+orijinal-gorseller/
+
+node_modules/
+.claude/
+.env
+*.log
+.DS_Store
+Thumbs.db

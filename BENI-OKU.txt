@@ -1,0 +1,9 @@
+GarantiKiram | Web arayüzü
+
+Önizleme için ZIP dosyasını tamamen çıkarın. dist klasöründeki index.html dosyasını tarayıcıda açın. Kurulum gerekmez.
+
+Statik sunucuya aktarırken dist klasörünün içeriğini birlikte taşıyın. Görseller, simgeler ve yazı tipi siteye dahildir. Logo, HTML ve CSS ile oluşturuldu.
+
+orijinal-gorseller klasöründe tasarımda kullanılan görsellerin kaynak kopyaları ve iletilen logo referansı bulunur. Bu klasör siteyi çalıştırmak için gerekli değildir.
+
+Gerçek üyelik, banka, sigorta ve e-Devlet servisleri bağlı değildir. Ücretler örnek tarifeye dayanır. Geliştirme notları README.md dosyasındadır.

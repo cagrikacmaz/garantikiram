@@ -15,34 +15,28 @@ const reveal = node => {
 const roles = [
   {
     name:'Ev sahibi', icon:'ev', description:'Kira sözleşmesi ve tahsilat takibi',
-    title:['Kira gelirinizi','güvenceye alın.'],
-    story:'Sözleşmenizi dijitalde hazırlayın. Kiracınız kartla ödesin, kiranız her ay hesabınıza geçsin. Dilerseniz kira alacağınızı sigortalayın.',
     steps:[
       ['Evinizi doğrulayın','Ev sahibi profilinizi oluşturun. Kimliğiniz Kimlik Paylaşım Sistemi, mülk bilgileriniz Tapu ve Kadastro Genel Müdürlüğü üzerinden doğrulanır.',
         'ev','Konut bilgileri',[['Taşınmaz','Daire'],['İlçe','Kadıköy, İstanbul'],['Kullanım','Konut']],'Tapu bilgileri doğrulandı'],
       ['Sözleşmeyi hazırlayın','Kira bedeli, depozito ve ödeme gününü belirleyin. Kiracınıza davet gönderin. İkiniz de koşulları kontrol ederek e-Devlet üzerinden onaylayın.',
         'page','e-Kira sözleşmesi',[['Aylık kira',30000],['Depozito',60000],['Ödeme günü','Her ayın 5’i']],'Taraflar onayladı'],
-      ['Kira ödemelerini takip edin','Ödemeleri ve kesintileri panelinizde görün. Kira ödenmezse isteğe bağlı Alacak Garanti Sigortası, poliçe koşullarına göre devreye girebilir.',
+      ['Kira ödemelerini takip edin','Kiracınızın kredi kartıyla yaptığı ödemeleri ve kesintileri panelinizde görün. Kira ödenmezse isteğe bağlı Alacak Garanti Sigortası, poliçe koşullarına göre devreye girebilir.',
         'card','Kira tahsilatı',[['Kira bedeli',30000],['Hizmet bedeli payınız','−180 ₺'],['Hesabınıza geçen',29820]],'Tahsilat tamamlandı']
     ]
   },
   {
-    name:'Kiracı', icon:'anahtar', description:'Davet, depozito ve kartla ödeme',
-    title:['Kiranızı kartla','kolayca ödeyin.'],
-    story:'Kira sözleşmenizi dijitalde onaylayın. Depozitonuz adınıza açılan blokeli hesapta kalsın, kiranız her ay kartınızdan otomatik ödensin.',
+    name:'Kiracı', icon:'anahtar', description:'Davet, depozito ve kredi kartıyla ödeme',
     steps:[
       ['Davetinizi inceleyin','Kimliğinizi doğruladıktan sonra ev sahibi veya emlakçıdan gelen daveti açın. Mülk ve ödeme bilgilerini kontrol edin.',
         'anahtar','Kiralama daveti',[['Konut','Kadıköy, İstanbul'],['Süre','12 ay'],['Aylık kira',30000]],'Davet alındı'],
       ['Koşulları onaylayın','Dilerseniz düzeltme isteyin. Anlaştığınızda e-Devlet üzerinden onay verin. Depozitonuz Garanti BBVA’da adınıza açılan blokeli hesapta tutulur.',
         'page','Sözleşme özeti',[['Depozito',60000],['Ödeme günü','Her ayın 5’i'],['Hizmet bedeli','Yarı yarıya']],'Sözleşme onaylandı'],
-      ['Ödemeyi planlayın','İlk kira, depozito ve varsa emlakçı komisyonunu kartla ödeyin. Sonraki aylarda kiranız seçtiğiniz günde kartınızdan çekilir.',
+      ['Ödemeyi planlayın','İlk kira, depozito ve varsa emlakçı komisyonunu kredi kartıyla ödeyin. Sonraki aylarda kiranız seçtiğiniz günde kredi kartınızdan çekilir.',
         'card','İlk ödeme',[['Kira ve depozito',90000],['Hizmet bedeli payınız',540],['Toplam',90540]],'Otomatik ödeme planlandı']
     ]
   },
   {
     name:'Emlakçı', icon:'canta', description:'Portföy, sözleşme ve komisyon takibi',
-    title:['Kiralama süreci','tek panelde.'],
-    story:'Kira sözleşmesini hazırlayın, tarafları davet edin ve onayları takip edin. GarantiKiram, emlakçı komisyonunuzdan pay almaz.',
     steps:[
       ['Ofisinizi doğrulayın','Şirket bilgilerinizi girin. Yetki belgeniz Taşınmaz Ticareti Bilgi Sistemi üzerinden kontrol edilir. Ev sahibinden kiralama yetkisi alın.',
         'canta','Ofis profili',[['Şirket kaydı','Doğrulandı'],['Yetki belgesi','Geçerli'],['Kiralama yetkisi','Onaylandı']],'Portföy kullanıma hazır'],
@@ -53,7 +47,9 @@ const roles = [
     ]
   }
 ];
-let role=0;
+// role drives the steps, the calculator and the sample flows. The hero copy stays fixed.
+// chosen turns true once the visitor picks a role anywhere on the page.
+let role=0, chosen=false;
 const menu = $('#nav');
 const burger = $('.burger');
 function menuState(open){
@@ -79,17 +75,17 @@ $$('a',menu).forEach(a=>sectionWatch.observe($(a.hash)));
 for(const group of $$('.switcher[data-roles]')){
   group.innerHTML=roles.map((r,i)=>'<button data-role="'+i+'">'+r.name+'</button>').join('');
 }
-$$('[data-role]').forEach(b=>b.onclick=()=>setRole(+b.dataset.role));
+function choose(id){
+  chosen=true;
+  setRole(id);
+}
+$$('[data-role]').forEach(b=>b.onclick=()=>choose(+b.dataset.role));
+// Hero journeys are links: the role is set first, then the browser scrolls to the target section.
+$$('[data-journey]').forEach(a=>a.addEventListener('click',()=>choose(+a.dataset.journey)));
 function setRole(id){
-  const changed=role!==id;
   role=id;
   const data=roles[id];
   $$('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.role===id)));
-  if(changed){
-    $('h1').innerHTML=data.title[0]+'<br><span>'+data.title[1]+'</span>';
-    $('#story p').textContent=data.story;
-    reveal($('#story'));
-  }
   $('#steps').innerHTML=data.steps.map(([label,body],j)=>
     '<div class="step"><button aria-controls="step-'+j+'" aria-expanded="false"><i>'+(j+1)+'</i>'+label+'</button><p id="step-'+j+'" hidden>'+body+'</p></div>'
   ).join('');
@@ -172,39 +168,39 @@ const info={
   rates:['Hizmet bedelleri','<p>Bu önizlemede kullanılan tutarlar örnektir. İşlem yapılmadan önce gösterilen ücretler ve poliçe teklifi esas alınır.</p><h3>Kira ve depozito</h3><p>İlk kira, sonraki kira ödemeleri ve depozito için ayrı ayrı %1 hizmet bedeli hesaplanır. Bu bedele %20 KDV eklenir. Bedeli ev sahibi veya kiracı üstlenebilir ya da iki taraf eşit paylaşabilir.</p><h3>Sigorta</h3><p>İsteğe bağlı Alacak Garanti Sigortası için yıllık kiranın %4,2’si örnek prim olarak kullanılır. Taraflar bu primi de paylaşabilir.</p><h3>Emlakçı</h3><p>GarantiKiram, emlakçı komisyonundan kesinti yapmaz. Örnekte panel yönetimi ilk 12 ay ücretsiz, sonrasında yıllık 15 USD olarak gösterilmiştir.</p>'+priceLink],
   cover:['Güvenceleri karşılaştırın','<h3>Alacak Garanti Sigortası</h3><p>Ev sahibi adına ve isteğe bağlı düzenlenir. Ödenmeyen kiraları poliçe şartları kapsamında karşılar. Örnek prim yıllık kira tutarının %4,2’sidir.</p><h3>Ferdi Kaza / Hayat Sigortası</h3><p>Kiracı adına düzenlenir ve pakete dahildir. Kaza sonucu kalıcı maluliyet veya vefat halinde sözleşmenin kalan süresinde 12 aya kadar kira ödemesi için teminat sağlar.</p><h3>Blokeli depozito</h3><p>Kiracı adına Garanti BBVA’da açılan banka hesabında tutulur. Depozito için ayrıca bir sigorta primi hesaplanmaz.</p><p class="fine">Sigorta teminatları, süreleri ve istisnaları ilgili poliçeye göre belirlenir.</p>'+priceLink],
   0:['Dijital kira sözleşmesi','<p>Ev sahibi veya yetkili emlakçı kira tutarını, ödeme gününü ve depozitoyu belirleyip taslağı kiracı ile paylaşır. Kiracı düzeltme isteyebilir.</p><h3>Onay nerede verilir?</h3><p>Taraflar e-Devlet üzerinden onay verir. Oluşturulan barkodlu belgeyi yine e-Devlet üzerinden doğrulayabilirsiniz.</p><p><a href="https://www.turkiye.gov.tr/hazine-ve-maliye-kira-sozlesmesi-islemleri" rel="noopener noreferrer" target="_blank">e-Devlet Kira Sözleşmesi İşlemleri</a></p><a href="#nasil-calisir" class="btn">Nasıl çalıştığını incele</a>'],
-  1:['Güvenli kira ödemesi','<p>Kiracı ilk kirayı, depozitoyu ve varsa emlakçı komisyonunu Garanti BBVA ödeme altyapısı üzerinden kartla öder. Sonraki aylarda kira, sözleşmedeki ödeme gününde karttan otomatik olarak tahsil edilir.</p><h3>Depozito ve kira ayrı tutulur</h3><p>Kira ev sahibinin hesabına aktarılır. Depozito ise kiracı adına açılan blokeli hesapta kalır.</p>'+priceLink],
+  1:['Kredi kartıyla kira ödemesi','<p>Kiracı ilk kirayı, depozitoyu ve varsa emlakçı komisyonunu Garanti BBVA ödeme altyapısı üzerinden kredi kartıyla öder. Sonraki aylarda kira, sözleşmedeki ödeme gününde kredi kartından otomatik olarak tahsil edilir. İki taraf da tutarları ve hizmet bedeli paylarını ödemeden önce görür.</p><h3>Depozito ve kira ayrı tutulur</h3><p>Kira ev sahibinin hesabına aktarılır. Depozito ise kiracı adına açılan blokeli hesapta kalır.</p>'+priceLink],
   2:['Kira alacak sigortası','<p>Kiracının ödeme yapmaması halinde ev sahibinin kira alacağı, isteğe bağlı Alacak Garanti Sigortası ile koruma altına alınabilir.</p><h3>Teminat nasıl belirlenir?</h3><p>Ray Sigorta poliçesinde yer alan limitler, istisnalar ve başvuru koşulları geçerlidir. Primi ev sahibi veya kiracı karşılayabilir, taraflar eşit olarak da paylaşabilir.</p><a href="#guvenceler" class="btn">Diğer güvenceleri incele</a>']
 };
 $$('[data-feature],[data-info]').forEach(b=>b.onclick=()=>openPanel('GarantiKiram',...info[b.dataset.feature??b.dataset.info]));
 const questions=[
-  ['Kira sözleşmesini kim başlatabilir?','Ev sahibi ya da yetkilendirdiği emlakçı sözleşme taslağını oluşturup kiracıya iletebilir. Kiracı bilgileri inceleyip onay verebilir veya düzeltme talep edebilir.'],
-  ['Depozitom nerede tutulur?','Depozito Garanti BBVA’da kiracı adına açılan blokeli hesapta tutulur. Taraflar kira sona erdiğinde iade sürecini birlikte başlatabilir.'],
-  ['Kira gününde ödenmezse ne olur?','Ev sahibi Alacak Garanti Sigortası yaptırmışsa, poliçedeki şartlara göre tazminat başvurusu yapabilir. Teminatın kapsamı ve ödeme zamanı ilgili poliçeye bağlıdır.'],
+  ['Her ay yeniden ödeme yapmam gerekir mi?','İlk ödemenin ardından kira tutarı, sözleşmede belirlediğiniz günde kayıtlı kredi kartınızdan otomatik olarak çekilir. Tahsilatları panelinizden takip edebilirsiniz.'],
   ['Hizmet bedelini kim öder?','Ev sahibi ve kiracı birlikte karar verir. Tek taraf üstlenebilir veya bedeli yarı yarıya paylaşabilirler. Ücret hesaplamada her iki tarafın payını ayrı ayrı inceleyebilirsiniz.'],
-  ['Her ay yeniden ödeme yapmam gerekir mi?','İlk ödemenin ardından kira tutarı, sözleşmede belirlediğiniz günde kayıtlı kartınızdan otomatik olarak çekilir. Tahsilatları panelinizden takip edebilirsiniz.'],
+  ['Banka komisyonu hesaplamaya dahil mi?','Varsa banka komisyonu ödeme öncesinde ayrı bir satırda gösterilir. Bu sayfadaki örnek hesaplamaya banka komisyonu eklenmez.'],
+  ['Kira sözleşmesini kim başlatabilir?','Ev sahibi ya da yetkilendirdiği emlakçı sözleşme taslağını oluşturup kiracıya iletebilir. Kiracı bilgileri inceleyip onay verebilir veya düzeltme talep edebilir.'],
   ['Sözleşme davetini nasıl iletebilirim?','SMS, e-posta, WhatsApp, Telegram veya uygulama içinden davet gönderebilirsiniz. Onay öncesinde taraflar koşulları gözden geçirebilir.'],
+  ['Kira gününde ödenmezse ne olur?','Ev sahibi Alacak Garanti Sigortası yaptırmışsa, poliçedeki şartlara göre tazminat başvurusu yapabilir. Teminatın kapsamı ve ödeme zamanı ilgili poliçeye bağlıdır.'],
   ['Sigortayı kim öder?','Alacak Garanti Sigortası primini ev sahibi, kiracı veya her iki taraf eşit olarak ödeyebilir. Kiracı adına düzenlenen Ferdi Kaza / Hayat Sigortası ise pakete dahildir.'],
-  ['Emlakçı komisyonundan kesinti yapılır mı?','GarantiKiram emlakçı komisyonundan pay almaz. Fatura doğrulaması tamamlandıktan sonra komisyon KDV dahil emlakçının hesabına aktarılır.'],
-  ['Banka komisyonu hesaplamaya dahil mi?','Varsa banka komisyonu ödeme öncesinde ayrı bir satırda gösterilir. Bu sayfadaki örnek hesaplamaya banka komisyonu eklenmez.']
+  ['Depozitom nerede tutulur?','Depozito Garanti BBVA’da kiracı adına açılan blokeli hesapta tutulur. Taraflar kira sona erdiğinde iade sürecini birlikte başlatabilir.'],
+  ['Emlakçı komisyonundan kesinti yapılır mı?','GarantiKiram emlakçı komisyonundan pay almaz. Fatura doğrulaması tamamlandıktan sonra komisyon KDV dahil emlakçının hesabına aktarılır.']
 ];
 $('#questions').innerHTML=questions.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('');
 const articles=[
+ ['kirayi-kartla-odemek','Ödeme','Kiranızı kredi kartıyla öderken ilk ay ne ödersiniz?',[
+   ['İlk ödeme','İlk kiraya depozito ve varsa emlakçı komisyonu eklenir. Kira ile depozito üzerinden hesaplanan hizmet bedelinin size düşen payı da bu ödemede yer alır.'],
+   ['30.000 TL kira için örnek','Depozito iki aylıksa ilk kira ve depozito toplamı 90.000 TL olur. Hizmet bedeli eşit paylaşılırsa kiracı payı KDV dahil 540 TL’dir. Ek sigorta, banka komisyonu ve emlakçı yoksa ilk toplam 90.540 TL olur.'],
+   ['İkinci aydan itibaren','Aynı örnekte sonraki ayların her birinde karttan kira ve hizmet bedeli payı için 30.180 TL çekilir.']]],
  ['e-kira-sozlesmesi-nedir','Sözleşme','e-Kira sözleşmesi nasıl yapılır?',[
    ['Taslağı hazırlayın','Kiralayacağınız konutun bilgilerini kontrol edin. Kira bedelini, ödeme gününü ve depozitoyu taraflarla netleştirin. Ev sahibi veya yetkili emlakçı bu bilgileri sözleşme taslağına işler.'],
    ['Daveti kontrol edin','Kiracı, gelen davette başlangıç tarihine ve tutarlara bakar. Hatalı bir bilgi varsa onaydan önce düzeltme ister.'],
    ['Barkodlu belgenizi saklayın','Tarafların e-Devlet üzerinden onayladığı sözleşme için zaman damgalı, barkodlu belge oluşturulur. Belgeyi e-Devlet üzerinden doğrulayabilirsiniz.']]],
- ['kirayi-kartla-odemek','Ödeme','Kiranızı kartla öderken ilk ay ne ödersiniz?',[
-   ['İlk ödeme','İlk kiraya depozito ve varsa emlakçı komisyonu eklenir. Kira ile depozito üzerinden hesaplanan hizmet bedelinin size düşen payı da bu ödemede yer alır.'],
-   ['30.000 TL kira için örnek','Depozito iki aylıksa ilk kira ve depozito toplamı 90.000 TL olur. Hizmet bedeli eşit paylaşılırsa kiracı payı KDV dahil 540 TL’dir. Ek sigorta, banka komisyonu ve emlakçı yoksa ilk toplam 90.540 TL olur.'],
-   ['İkinci aydan itibaren','Aynı örnekte sonraki ayların her birinde karttan kira ve hizmet bedeli payı için 30.180 TL çekilir.']]],
- ['kira-depozitosu-nasil-korunur','Depozito','Blokeli hesapta depozito nasıl korunur?',[
-   ['Hesap kimin adına açılır?','Depozito, kiracının adına açılan blokeli banka hesabında tutulur. Kira ev sahibine aktarılırken depozito bu hesapta kalır.'],
-   ['Taşınırken','Taraflar eve girişte demirbaşları ve varsa hasarları birlikte kaydedebilir. Aynı listeyi çıkışta kontrol etmek, iade görüşmesini kolaylaştırır.'],
-   ['Sözleşme sona erdiğinde','Taraflar iade tutarında anlaştıktan sonra bankadaki blokeyi kaldırma sürecini başlatır. Uyuşmazlık halinde bankanın işlem koşullarını inceleyin.']]],
  ['kira-alacak-sigortasi-nedir','Sigorta','Kira alacak sigortası neyi karşılar?',[
    ['Ev sahibi için koruma','Alacak Garanti Sigortası, kiracının ödeme yapmaması riskine karşı ev sahibi adına düzenlenir. Kapsam, bekleme süreleri ve ödeme limitleri poliçede belirtilir.'],
    ['Primi kim ödeyecek?','Taraflardan biri primi karşılayabilir veya prim eşit paylaşılabilir. Hesaplama alanında isteğe bağlı sigortayı açıp prim paylaşımını değiştirebilirsiniz.'],
    ['Poliçeyi incelerken','Hangi durumların teminat dışında olduğunu, başvuru süresini ve istenen belgeleri kontrol edin. Kiracı adına düzenlenen Ferdi Kaza / Hayat Sigortası farklı riskleri kapsar.']]],
+ ['kira-depozitosu-nasil-korunur','Depozito','Blokeli hesapta depozito nasıl korunur?',[
+   ['Hesap kimin adına açılır?','Depozito, kiracının adına açılan blokeli banka hesabında tutulur. Kira ev sahibine aktarılırken depozito bu hesapta kalır.'],
+   ['Taşınırken','Taraflar eve girişte demirbaşları ve varsa hasarları birlikte kaydedebilir. Aynı listeyi çıkışta kontrol etmek, iade görüşmesini kolaylaştırır.'],
+   ['Sözleşme sona erdiğinde','Taraflar iade tutarında anlaştıktan sonra bankadaki blokeyi kaldırma sürecini başlatır. Uyuşmazlık halinde bankanın işlem koşullarını inceleyin.']]],
  ['emlakcilar-icin-dijital-kiralama','Emlakçı','Emlakçılar için yetkiden komisyona kiralama süreci',[
    ['Yetki kontrolü','Ofis kaydınızı tamamlayın. Yetki belgesi kontrolünden sonra ilgili konut için ev sahibinden kiralama yetkisini alın.'],
    ['Tek dosyada iki taraf','Kira şartlarını belirleyip sözleşmeyi hem kiracının hem de ev sahibinin kontrolüne sunun. Tarafların onay durumunu panelden izleyin.'],
@@ -213,7 +209,7 @@ const articles=[
 $('#articles').innerHTML=articles.map(([image,type,title],i)=>'<button class="article" data-article="'+i+'"><picture><img loading="lazy" alt="" src="assets/'+image+'.webp"></picture><span>'+type+'</span><strong>'+title+'</strong></button>').join('');
 $$('.article').forEach((b,i)=>b.onclick=()=>{
   const [image,type,title,content]=articles[i];
-  openPanel('Kira rehberi · '+type,title,'<img alt="" src="assets/'+image+'.webp">'+content.map(([h,p])=>'<h3>'+h+'</h3><p>'+p+'</p>').join('')+(i===0?'<p><a target="_blank" rel="noopener" href="https://www.turkiye.gov.tr/hazine-ve-maliye-kira-sozlesmesi-islemleri">e-Devlet Kira Sözleşmesi İşlemleri</a></p>':priceLink));
+  openPanel('Kira rehberi · '+type,title,'<img alt="" src="assets/'+image+'.webp">'+content.map(([h,p])=>'<h3>'+h+'</h3><p>'+p+'</p>').join('')+(image==='e-kira-sozlesmesi-nedir'?'<p><a target="_blank" rel="noopener" href="https://www.turkiye.gov.tr/hazine-ve-maliye-kira-sozlesmesi-islemleri">e-Devlet Kira Sözleşmesi İşlemleri</a></p>':priceLink));
 });
 function expandable(id,limit,more,less){
  const btn=$('#more-'+id), section=$('#'+id), items=Array.from(section.children);
@@ -244,21 +240,25 @@ function beginTrial(){
   else editTerms();
 }
 function start(type){
-  if(type==='begin')return beginTrial();
-  let selected=role;
+  // "role" starts with the role shown in the steps. "begin" does the same once the visitor
+  // has picked a role; before that it asks, instead of assuming a property owner.
+  if(type==='role' || (type==='begin' && chosen))return beginTrial();
+  let selected=chosen?role:null;
   const signingIn=type==='login';
-  const label=signingIn?'Giriş yap':'Üye ol';
+  const label=signingIn?'Giriş yap':type==='begin'?'Hemen başla':'Üye ol';
   openPanel('GarantiKiram · '+label, signingIn?'Örnek hesabınızı seçin':'Hangi rolle başlamak istersiniz?',
     roles.map((r,i)=>'<button class="choice" aria-pressed="'+(i===selected)+'">'+icon(r.icon)+'<span><strong>'+r.name+'</strong><small>'+r.description+'</small></span></button>').join('')+
-    '<button class="btn" id="proceed">'+(signingIn?'Örnek hesaba gir':'Örnek profille devam et')+'</button>'+
+    '<button class="btn" id="proceed"'+(selected===null?' disabled':'')+'>'+(signingIn?'Örnek hesaba gir':'Örnek profille devam et')+'</button>'+
     '<p class="fine">Bu bir arayüz önizlemesidir. Gerçek üyelik oluşturulmaz ve kimlik bilgisi istenmez.</p>');
   const choices=$$('.choice',body);
   choices.forEach((b,i)=>b.onclick=()=>{
     selected=i;
     choices.forEach((other,j)=>other.setAttribute('aria-pressed',String(j===i)));
+    $('#proceed').disabled=false;
   });
   $('#proceed').onclick=()=>{
-    setRole(selected);
+    if(selected===null)return;
+    choose(selected);
     if(signingIn)return account(0);
     beginTrial();
   };

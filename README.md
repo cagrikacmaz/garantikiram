@@ -8,7 +8,7 @@ Canlı önizleme: https://cagrikacmaz.github.io/garantikiram/
 
 ## Önizleme kapsamı
 
-Ana sayfada seçilen rol anlatımı, örnek adımları ve ücret hesabını değiştirir. Hemen Başla, role göre örnek sözleşme veya davet açar. Taslak tutarları hesaplama alanına aktarılabilir. Giriş Yap örnek hesapla paneli açar. Kimlik doğrulama, bildirim, e-Devlet, banka ve poliçe işlemleri simülasyondur. Herhangi bir kullanıcı verisi gönderilmez. Yenilemeden sonra örnek değerler geri gelir.
+Giriş alanında iki sabit mesaj yer alır: kiracı için "Kiranı kredi kartınla öde!", ev sahibi için "Kiranı kredi kartıyla tahsil et!". Her mesaj ilgili rolü seçip ücret hesaplamaya götürür, Emlakçıyım bağlantısı emlakçı adımlarını açar. Seçilen rol örnek adımları, ücret hesabını ve örnek akışları değiştirir, giriş alanındaki mesajları değiştirmez. Hemen Başla, rol seçilmişse o role göre örnek sözleşme veya davet açar, seçilmemişse önce örnek profil sorar. Taslak tutarları hesaplama alanına aktarılabilir. Giriş Yap örnek hesapla paneli açar. Kimlik doğrulama, bildirim, e-Devlet, banka ve poliçe işlemleri simülasyondur. Herhangi bir kullanıcı verisi gönderilmez. Yenilemeden sonra örnek değerler geri gelir.
 
 ## Ücretler
 

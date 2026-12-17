@@ -20,6 +20,8 @@
   <symbol id="ev" viewBox="0 0 24 24"><path d="M3.3 10.6a2.5 2.5 0 0 1 .9-1.9l6.6-5.3a2 2 0 0 1 2.4 0l6.6 5.3a2.5 2.5 0 0 1 .9 1.9v8.6a1.9 1.9 0 0 1-1.9 1.9H15v-6a1.1 1.1 0 0 0-1.1-1.1h-3.8A1.1 1.1 0 0 0 9 15.1v6H5.2a1.9 1.9 0 0 1-1.9-1.9Z"/></symbol>
   <symbol id="anahtar" viewBox="0 0 24 24"><path d="M10 11a6.1 6.1 0 1 1 3 3L11 16H8v3H5.5v2.2H2.8v-3.1Z"/><circle cx="16.8" cy="7.1" r="1.2"/></symbol>
   <symbol id="canta" viewBox="0 0 24 24"><rect x="2.3" y="6.8" width="19.4" height="13.4" rx="2.1"/><path d="M8 6.8V4.6C8 3.7 8.6 3 9.6 3h4.8c1 0 1.6.7 1.6 1.6v2.2M2.4 11.7c6.3 2.4 12.9 2.4 19.2 0M12 12.5v2.8"/></symbol>
+  <symbol id="ileri" viewBox="0 0 24 24"><path d="M4.5 12h15m-5.5-5.5L19.5 12 14 17.5"/></symbol>
+  <symbol id="hesap" viewBox="0 0 24 24"><rect x="4.2" y="2" width="15.6" height="20" rx="2.3"/><path d="M8.3 6.3h7.4M8.3 10.5h.1m3.6 0h.1m3.6 0h.1M8.3 14.2h.1m3.6 0h.1m3.6 0h.1M8.3 18h.1m3.6 0h.1m3.6 0h.1"/></symbol>
   <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.3" r="4.1"/><path d="M4 20.6v-1.5c0-3.2 3.2-5.2 8-5.2s8 2 8 5.2v1.5"/></symbol>
   <symbol id="tick" viewBox="0 0 24 24"><path d="m4.8 12.7 4.6 4.6L19.7 6.8"/></symbol>
   <symbol id="add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
@@ -29,7 +31,6 @@
   <symbol id="card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9.3h20M6.1 15h3.5"/></symbol>
   <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8.1 3.2v6.3c0 4.5-3.1 8.1-8.1 10.5-5-2.4-8.1-6-8.1-10.5V5.2Z"/><path d="m8.5 11.5 2.4 2.4 4.8-5"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="ileri" viewBox="0 0 24 24"><path d="M4.5 12h15m-5.5-5.5L19.5 12 14 17.5"/></symbol>
  </defs>
 </svg>
 <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -57,32 +58,30 @@
   <section class="hero" aria-label="GarantiKiram">
     <div class="photo"><img width="1536" height="1024" src="assets/kapi.webp" fetchpriority="high" alt="Yeşil kapının kilidinde ev şeklinde deri anahtarlık"></div>
     <div class="wrap lead">
-      <h1>
-        <a class="journey" href="#ucretler" data-journey="1">
-          <span class="slogan"><span>Kiranı kredi</span> <span>kartınla <em>öde!</em></span></span>
-          <span class="go"><span>Ödememi hesapla</span><svg class="ic" aria-hidden="true"><use href="#ileri"/></svg></span>
-        </a>
-        <a class="journey" href="#ucretler" data-journey="0">
-          <span class="slogan"><span>Kiranı kredi</span> <span>kartıyla <em>tahsil&nbsp;et!</em></span></span>
-          <span class="go"><span>Tahsilatımı hesapla</span><svg class="ic" aria-hidden="true"><use href="#ileri"/></svg></span>
-        </a>
-      </h1>
-      <p class="support">Kiracı kredi kartıyla öder, kira ev sahibinin hesabına geçer. Her iki taraf da tutarı önceden görür.</p>
+      <div class="roles lead-roles" data-roles role="group" aria-label="Kiralama sürecindeki rolünüz">
+        <button type="button" data-role="1" aria-pressed="true"><svg class="ic"><use href="#anahtar"/></svg>Kiracıyım</button>
+        <button type="button" data-role="0" aria-pressed="false"><svg class="ic"><use href="#ev"/></svg>Ev Sahibiyim</button>
+        <button type="button" data-role="2" aria-pressed="false"><svg class="ic"><use href="#canta"/></svg>Emlakçıyım</button>
+      </div>
+      <div id="story" aria-live="polite" aria-atomic="true">
+        <h1>Kiranızı kredi<br><span>kartınızla ödeyin.</span></h1>
+        <p>Sözleşmenizi dijitalde onaylayın. Depozitonuz adınıza blokeli hesapta kalsın, kiranız her ay kredi kartınızdan rahatça ödensin.</p>
+      </div>
       <div class="actions">
         <button class="btn" data-start="begin">Hemen Başla</button>
-        <a class="agent-link" href="#nasil-calisir" data-journey="2">Emlakçıyım</a>
+        <a class="btn outline" href="#ucretler"><svg class="ic"><use href="#hesap"/></svg>Ücret Hesapla</a>
       </div>
     </div>
   </section>
   <section class="features" aria-label="Altyapı ve iş ortakları">
    <div class="wrap">
-    <button data-feature="1">
-      <svg class="feature-art" viewBox="0 0 58 58" aria-hidden="true"><path class="tint" d="M4 24V13a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v11Z"/><path d="M26 42H8a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v12M4 17h46M4 23h46M11 33h9"/><circle class="tint" cx="42" cy="40" r="12"/><circle cx="42" cy="40" r="12"/><path d="m36.8 40.1 3.5 3.5 7-7.2"/></svg>
-      <span><strong>Kredi kartıyla ödeme</strong><small>Garanti BBVA altyapısıyla</small></span>
-    </button>
     <button data-feature="0">
       <svg class="feature-art" viewBox="0 0 58 58" aria-hidden="true"><path d="M13 11H8q-3 0-3 3v35q0 3 3 3h27q3 0 3-3v-4" class="tint"/><path d="M30 4H14a3.5 3.5 0 0 0-3.5 3.5V43a3.5 3.5 0 0 0 3.5 3.5H25M30 4v10h10M30 4l10 10v8M18 21h14M18 28h8M18 35h4"/><path class="tint" d="m30 39 15.3-15.3q2-2 4 0l2 2q2 2 0 4L36 45l-8.3 2.3Z"/><path d="m30 39 15.3-15.3q2-2 4 0l2 2q2 2 0 4L36 45l-8.3 2.3ZM42 27l6 6M30 39l6 6"/></svg>
       <span><strong>Dijital kira sözleşmesi</strong><small>e-Devlet üzerinden onay</small></span>
+    </button>
+    <button data-feature="1">
+      <svg class="feature-art" viewBox="0 0 58 58" aria-hidden="true"><path class="tint" d="M4 24V13a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v11Z"/><path d="M26 42H8a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v12M4 17h46M4 23h46M11 33h9"/><circle class="tint" cx="42" cy="40" r="12"/><circle cx="42" cy="40" r="12"/><path d="m36.8 40.1 3.5 3.5 7-7.2"/></svg>
+      <span><strong>Güvenli kira ödemesi</strong><small>Garanti BBVA altyapısıyla</small></span>
     </button>
     <button data-feature="2">
       <svg class="feature-art" viewBox="0 0 58 58" aria-hidden="true"><path class="tint" d="M29 5c6 4.2 12 7 20 8v13Q49 44 29 54Z"/><path d="M29 4q9 6.2 20 8v13q0 18-20 28Q9 43 9 25V12q11-1.8 20-8Zm-9.3 23.5 6.1 6.3 12.6-13"/></svg>
@@ -96,7 +95,7 @@
       <div class="switcher" data-roles role="group" aria-label="İşlem adımları için rolünüz"></div>
     </div>
     <div class="steps-layout">
-      <div><div class="steps" id="steps"></div><button class="text-link" id="start-steps" data-start="role">Ev sahibi olarak başla</button></div>
+      <div><div class="steps" id="steps"></div><button class="text-link" id="start-steps" data-start="begin">Kiracı olarak başla</button></div>
       <div class="example-bg"><div class="sample" id="sample" aria-live="polite"></div></div>
     </div>
   </section>

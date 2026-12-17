@@ -8,7 +8,7 @@ Canlı önizleme: https://cagrikacmaz.github.io/garantikiram/
 
 ## Önizleme kapsamı
 
-Giriş alanında iki sabit mesaj yer alır: kiracı için "Kiranı kredi kartınla öde!", ev sahibi için "Kiranı kredi kartıyla tahsil et!". Her mesaj ilgili rolü seçip ücret hesaplamaya götürür, Emlakçıyım bağlantısı emlakçı adımlarını açar. Seçilen rol örnek adımları, ücret hesabını ve örnek akışları değiştirir, giriş alanındaki mesajları değiştirmez. Hemen Başla, rol seçilmişse o role göre örnek sözleşme veya davet açar, seçilmemişse önce örnek profil sorar. Taslak tutarları hesaplama alanına aktarılabilir. Giriş Yap örnek hesapla paneli açar. Kimlik doğrulama, bildirim, e-Devlet, banka ve poliçe işlemleri simülasyondur. Herhangi bir kullanıcı verisi gönderilmez. Yenilemeden sonra örnek değerler geri gelir.
+Ana sayfa kiracı rolüyle açılır. Giriş alanındaki Kiracıyım, Ev Sahibiyim ve Emlakçıyım sekmeleri anlatımı, örnek adımları ve ücret hesabını değiştirir. Hemen Başla, seçili role göre örnek sözleşme veya davet açar. Taslak tutarları hesaplama alanına aktarılabilir. Giriş Yap ve Üye Ol, Garanti BBVA ile devam etme adımını veya örnek profili sunar. Garanti BBVA adımı bankanın resmi sitesini yeni sekmede açar, bu sayfada banka bilgisi istenmez ve banka bağlantısı henüz kurulmamıştır. Kimlik doğrulama, bildirim, e-Devlet, banka ve poliçe işlemleri simülasyondur. Herhangi bir kullanıcı verisi gönderilmez. Yenilemeden sonra örnek değerler geri gelir.
 
 ## Ücretler
 

@@ -15,6 +15,8 @@ const reveal = node => {
 const roles = [
   {
     name:'Ev sahibi', icon:'ev', description:'Kira sözleşmesi ve tahsilat takibi',
+    title:['Kira gelirinizi','güvenceye alın.'],
+    story:'Sözleşmenizi dijitalde hazırlayın. Kiracınız kredi kartıyla ödesin, kiranız her ay hesabınıza geçsin. Dilerseniz kira alacağınızı sigortalayın.',
     steps:[
       ['Evinizi doğrulayın','Ev sahibi profilinizi oluşturun. Kimliğiniz Kimlik Paylaşım Sistemi, mülk bilgileriniz Tapu ve Kadastro Genel Müdürlüğü üzerinden doğrulanır.',
         'ev','Konut bilgileri',[['Taşınmaz','Daire'],['İlçe','Kadıköy, İstanbul'],['Kullanım','Konut']],'Tapu bilgileri doğrulandı'],
@@ -26,6 +28,8 @@ const roles = [
   },
   {
     name:'Kiracı', icon:'anahtar', description:'Davet, depozito ve kredi kartıyla ödeme',
+    title:['Kiranızı kredi','kartınızla ödeyin.'],
+    story:'Sözleşmenizi dijitalde onaylayın. Depozitonuz adınıza blokeli hesapta kalsın, kiranız her ay kredi kartınızdan rahatça ödensin.',
     steps:[
       ['Davetinizi inceleyin','Kimliğinizi doğruladıktan sonra ev sahibi veya emlakçıdan gelen daveti açın. Mülk ve ödeme bilgilerini kontrol edin.',
         'anahtar','Kiralama daveti',[['Konut','Kadıköy, İstanbul'],['Süre','12 ay'],['Aylık kira',30000]],'Davet alındı'],
@@ -37,6 +41,8 @@ const roles = [
   },
   {
     name:'Emlakçı', icon:'canta', description:'Portföy, sözleşme ve komisyon takibi',
+    title:['Kiralama süreci','tek panelde.'],
+    story:'Kira sözleşmesini hazırlayın, tarafları davet edin ve onayları takip edin. GarantiKiram, emlakçı komisyonunuzdan pay almaz.',
     steps:[
       ['Ofisinizi doğrulayın','Şirket bilgilerinizi girin. Yetki belgeniz Taşınmaz Ticareti Bilgi Sistemi üzerinden kontrol edilir. Ev sahibinden kiralama yetkisi alın.',
         'canta','Ofis profili',[['Şirket kaydı','Doğrulandı'],['Yetki belgesi','Geçerli'],['Kiralama yetkisi','Onaylandı']],'Portföy kullanıma hazır'],
@@ -47,9 +53,9 @@ const roles = [
     ]
   }
 ];
-// role drives the steps, the calculator and the sample flows. The hero copy stays fixed.
-// chosen turns true once the visitor picks a role anywhere on the page.
-let role=0, chosen=false;
+// 0 owner, 1 tenant, 2 agent. The page opens for the tenant, who is also listed first.
+const roleOrder=[1,0,2];
+let role=1;
 const menu = $('#nav');
 const burger = $('.burger');
 function menuState(open){
@@ -73,19 +79,19 @@ const sectionWatch=new IntersectionObserver(items=>{
 },{rootMargin:'-24% 0px -65% 0px'});
 $$('a',menu).forEach(a=>sectionWatch.observe($(a.hash)));
 for(const group of $$('.switcher[data-roles]')){
-  group.innerHTML=roles.map((r,i)=>'<button data-role="'+i+'">'+r.name+'</button>').join('');
+  group.innerHTML=roleOrder.map(i=>'<button data-role="'+i+'">'+roles[i].name+'</button>').join('');
 }
-function choose(id){
-  chosen=true;
-  setRole(id);
-}
-$$('[data-role]').forEach(b=>b.onclick=()=>choose(+b.dataset.role));
-// Hero journeys are links: the role is set first, then the browser scrolls to the target section.
-$$('[data-journey]').forEach(a=>a.addEventListener('click',()=>choose(+a.dataset.journey)));
+$$('[data-role]').forEach(b=>b.onclick=()=>setRole(+b.dataset.role));
 function setRole(id){
+  const changed=role!==id;
   role=id;
   const data=roles[id];
   $$('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.role===id)));
+  if(changed){
+    $('h1').innerHTML=data.title[0]+'<br><span>'+data.title[1]+'</span>';
+    $('#story p').textContent=data.story;
+    reveal($('#story'));
+  }
   $('#steps').innerHTML=data.steps.map(([label,body],j)=>
     '<div class="step"><button aria-controls="step-'+j+'" aria-expanded="false"><i>'+(j+1)+'</i>'+label+'</button><p id="step-'+j+'" hidden>'+body+'</p></div>'
   ).join('');
@@ -142,7 +148,7 @@ $('#fees').oninput=e=>{
   updateQuote();
 };
 $('#fees').onsubmit=e=>{e.preventDefault(); if(!numberOf(rent))rent.focus();else $('.receipt').scrollIntoView({block:'center'})};
-setRole(0);
+setRole(role);
 
 // Information and reading panels
 const dialog=$('#dialog'), body=$('.dialog-body');
@@ -239,29 +245,41 @@ function beginTrial(){
   if(role===1)review();
   else editTerms();
 }
-function start(type){
-  // "role" starts with the role shown in the steps. "begin" does the same once the visitor
-  // has picked a role; before that it asks, instead of assuming a property owner.
-  if(type==='role' || (type==='begin' && chosen))return beginTrial();
-  let selected=chosen?role:null;
+function start(type,selected=role){
+  if(type==='begin')return beginTrial();
   const signingIn=type==='login';
-  const label=signingIn?'Giriş yap':type==='begin'?'Hemen başla':'Üye ol';
-  openPanel('GarantiKiram · '+label, signingIn?'Örnek hesabınızı seçin':'Hangi rolle başlamak istersiniz?',
-    roles.map((r,i)=>'<button class="choice" aria-pressed="'+(i===selected)+'">'+icon(r.icon)+'<span><strong>'+r.name+'</strong><small>'+r.description+'</small></span></button>').join('')+
-    '<button class="btn" id="proceed"'+(selected===null?' disabled':'')+'>'+(signingIn?'Örnek hesaba gir':'Örnek profille devam et')+'</button>'+
-    '<p class="fine">Bu bir arayüz önizlemesidir. Gerçek üyelik oluşturulmaz ve kimlik bilgisi istenmez.</p>');
-  const choices=$$('.choice',body);
-  choices.forEach((b,i)=>b.onclick=()=>{
-    selected=i;
-    choices.forEach((other,j)=>other.setAttribute('aria-pressed',String(j===i)));
-    $('#proceed').disabled=false;
-  });
-  $('#proceed').onclick=()=>{
-    if(selected===null)return;
-    choose(selected);
+  const label=signingIn?'Giriş yap':'Üye ol';
+  const enter=()=>{
+    setRole(selected);
     if(signingIn)return account(0);
     beginTrial();
   };
+  openPanel('GarantiKiram · '+label, signingIn?'Hesabınıza girin':'GarantiKiram’a katılın',
+    '<button class="bank" id="bank"><span><strong>Garanti BBVA ile '+(signingIn?'giriş yap':'devam et')+'</strong><small>Bankanın kendi sitesine yönlendirilirsiniz</small></span>'+icon('ileri')+'</button>'+
+    '<p class="or">veya örnek profille deneyin</p>'+
+    roleOrder.map(i=>'<button class="choice" data-choice="'+i+'" aria-pressed="'+(i===selected)+'">'+icon(roles[i].icon)+'<span><strong>'+roles[i].name+'</strong><small>'+roles[i].description+'</small></span></button>').join('')+
+    '<button class="btn" id="proceed">'+(signingIn?'Örnek hesaba gir':'Örnek profille devam et')+'</button>'+
+    '<p class="fine">Bu bir arayüz önizlemesidir. Gerçek üyelik oluşturulmaz ve kimlik bilgisi istenmez.</p>');
+  const choices=$$('.choice',body);
+  choices.forEach(b=>b.onclick=()=>{
+    selected=+b.dataset.choice;
+    choices.forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
+  });
+  $('#proceed').onclick=enter;
+  $('#bank').onclick=()=>bankHandoff(label,signingIn?roles[selected].name+' paneliniz açılır.':'Üyeliğinize kaldığınız yerden devam edersiniz.',enter,()=>start(type,selected));
+}
+// The bank signs the customer in on its own site. This page never asks for bank details,
+// so the hand-off only explains the steps and links to the bank's official address.
+function bankHandoff(label,next,enter,back){
+  openPanel('GarantiKiram · '+label,'Garanti BBVA’ya yönlendirileceksiniz',
+    '<ol class="handoff"><li><strong>Garanti BBVA’da giriş yapın</strong><small>Müşteri bilgilerinizi yalnızca bankanın kendi sitesine girersiniz.</small></li>'+
+    '<li><strong>Bağlantıyı onaylayın</strong><small>Onayı bankanın ekranında verirsiniz.</small></li>'+
+    '<li><strong>GarantiKiram’a dönün</strong><small>'+next+'</small></li></ol>'+
+    '<a class="btn" href="https://www.garantibbva.com.tr/" target="_blank" rel="noopener noreferrer">Garanti BBVA sitesine git</a>'+
+    '<button class="text-link" id="bank-return">Dönüş ekranını örnek hesapla gör</button><button class="text-link" id="bank-back">Geri dön</button>'+
+    '<p class="fine">Bu bir arayüz önizlemesidir. Banka bağlantısı henüz kurulmadı, buton bankanın resmi sitesini yeni sekmede açar. GarantiKiram banka şifrenizi ve kart bilgilerinizi istemez.</p>');
+  $('#bank-return').onclick=enter;
+  $('#bank-back').onclick=back;
 }
 $$('[data-start]').forEach(b=>b.onclick=()=>start(b.dataset.start));
 function editTerms(){

@@ -7,3 +7,6 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+# Yerel referans belgeleri, depoda tutulmaz.
+_kaynak/

@@ -1,61 +1,49 @@
 'use strict';
 const $ = (sel, ctx=document) => ctx.querySelector(sel);
 const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+const {config, money, percent, roles, panels, insurancePanel, cookies, messages} = window.GK;
+const root = document.body.dataset.root;
 const icon = id => '<svg class="ic" aria-hidden="true"><use href="#'+id+'"/></svg>';
-const tr = new Intl.NumberFormat('tr-TR', {maximumFractionDigits:2});
-const tl = n => tr.format(n || 0) + ' ₺';
+const digits = new Intl.NumberFormat('tr-TR', {maximumFractionDigits:0});
 const numberOf = input => Number(input.value.replace(/[^0-9]/g,''));
-const specs = lines => lines.map(([key,val]) => '<div class="spec"><span>'+key+'</span><b>'+(typeof val === 'number' ? tl(val) : val)+'</b></div>').join('');
+const specs = lines => lines.map(([key,val]) => '<div class="spec"><span>'+key+'</span><b>'+(typeof val === 'number' ? money(val) : val)+'</b></div>').join('');
 const reveal = node => {
   node.classList.remove('update');
   void node.offsetWidth;
   node.classList.add('update');
 };
+// Browser storage can be switched off. The site works without it.
+const store = {
+  read(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}},
+  write(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+};
 
-const roles = [
-  {
-    name:'Ev sahibi', icon:'ev', description:'Kira sözleşmesi ve tahsilat takibi',
-    title:['Kira gelirinizi','güvenceye alın.'],
-    story:'Sözleşmenizi dijitalde hazırlayın. Kiracınız kredi kartıyla ödesin, kiranız her ay hesabınıza geçsin. Dilerseniz kira alacağınızı sigortalayın.',
-    steps:[
-      ['Evinizi doğrulayın','Ev sahibi profilinizi oluşturun. Kimliğiniz Kimlik Paylaşım Sistemi, mülk bilgileriniz Tapu ve Kadastro Genel Müdürlüğü üzerinden doğrulanır.',
-        'ev','Konut bilgileri',[['Taşınmaz','Daire'],['İlçe','Kadıköy, İstanbul'],['Kullanım','Konut']],'Tapu bilgileri doğrulandı'],
-      ['Sözleşmeyi hazırlayın','Kira bedeli, depozito ve ödeme gününü belirleyin. Kiracınıza davet gönderin. İkiniz de koşulları kontrol ederek e-Devlet üzerinden onaylayın.',
-        'page','e-Kira sözleşmesi',[['Aylık kira',30000],['Depozito',60000],['Ödeme günü','Her ayın 5’i']],'Taraflar onayladı'],
-      ['Kira ödemelerini takip edin','Kiracınızın kredi kartıyla yaptığı ödemeleri ve kesintileri panelinizde görün. Kira ödenmezse isteğe bağlı Alacak Garanti Sigortası, poliçe koşullarına göre devreye girebilir.',
-        'card','Kira tahsilatı',[['Kira bedeli',30000],['Hizmet bedeli payınız','−180 ₺'],['Hesabınıza geçen',29820]],'Tahsilat tamamlandı']
-    ]
-  },
-  {
-    name:'Kiracı', icon:'anahtar', description:'Davet, depozito ve kredi kartıyla ödeme',
-    title:['Kiranızı kredi','kartınızla ödeyin.'],
-    story:'Sözleşmenizi dijitalde onaylayın. Depozitonuz adınıza blokeli hesapta kalsın, kiranız her ay kredi kartınızdan rahatça ödensin.',
-    steps:[
-      ['Davetinizi inceleyin','Kimliğinizi doğruladıktan sonra ev sahibi veya emlakçıdan gelen daveti açın. Mülk ve ödeme bilgilerini kontrol edin.',
-        'anahtar','Kiralama daveti',[['Konut','Kadıköy, İstanbul'],['Süre','12 ay'],['Aylık kira',30000]],'Davet alındı'],
-      ['Koşulları onaylayın','Dilerseniz düzeltme isteyin. Anlaştığınızda e-Devlet üzerinden onay verin. Depozitonuz Garanti BBVA’da adınıza açılan blokeli hesapta tutulur.',
-        'page','Sözleşme özeti',[['Depozito',60000],['Ödeme günü','Her ayın 5’i'],['Hizmet bedeli','Yarı yarıya']],'Sözleşme onaylandı'],
-      ['Ödemeyi planlayın','İlk kira, depozito ve varsa emlakçı komisyonunu kredi kartıyla ödeyin. Sonraki aylarda kiranız seçtiğiniz günde kredi kartınızdan çekilir.',
-        'card','İlk ödeme',[['Kira ve depozito',90000],['Hizmet bedeli payınız',540],['Toplam',90540]],'Otomatik ödeme planlandı']
-    ]
-  },
-  {
-    name:'Emlakçı', icon:'canta', description:'Portföy, sözleşme ve komisyon takibi',
-    title:['Kiralama süreci','tek panelde.'],
-    story:'Kira sözleşmesini hazırlayın, tarafları davet edin ve onayları takip edin. GarantiKiram, emlakçı komisyonunuzdan pay almaz.',
-    steps:[
-      ['Ofisinizi doğrulayın','Şirket bilgilerinizi girin. Yetki belgeniz Taşınmaz Ticareti Bilgi Sistemi üzerinden kontrol edilir. Ev sahibinden kiralama yetkisi alın.',
-        'canta','Ofis profili',[['Şirket kaydı','Doğrulandı'],['Yetki belgesi','Geçerli'],['Kiralama yetkisi','Onaylandı']],'Portföy kullanıma hazır'],
-      ['Tarafları davet edin','Ev sahibinin yetkisiyle sözleşme taslağını hazırlayın. Ev sahibi ve kiracıyı davet ederek koşulları onaylarına sunun.',
-        'page','Kiralama dosyası',[['Konut','Kadıköy, İstanbul'],['Ev sahibi','Onayladı'],['Kiracı','Onayladı']],'Sözleşme tamamlandı'],
-      ['Komisyonunuzu takip edin','Fatura doğrulandıktan sonra komisyonunuz KDV dahil hesabınıza aktarılır. GarantiKiram, komisyonunuzdan pay almaz.',
-        'card','Komisyon özeti',[['Komisyon',30000],['KDV',6000],['Toplam',36000]],'Fatura doğrulandı']
-    ]
+// How the visitor arrived: kept for 15 minutes together with the role they came for.
+const channels=['direct','bank_referral','emlakci_referral','ilan_sitesi','davetiye'];
+const campaignRoles=new Map([['kiraci','kiraci'],['emlakci','emlakci'],['ev_sahibi','evsahibi']]);
+const arrival=(()=>{
+  const key='gk-gelis', lifetime=15*60*1000;
+  const params=new URLSearchParams(location.search);
+  const named=['channel_source','referral_id','campaign_id'].some(name=>params.has(name));
+  const saved=store.read(key);
+  let record=saved;
+  if(named || !saved || !(Date.now()-saved.at<lifetime)){
+    const channel=params.get('channel_source');
+    record={
+      channel_source:channels.includes(channel)?channel:'direct',
+      referral_id:params.get('referral_id'),
+      campaign_id:params.get('campaign_id'),
+      role:campaignRoles.get(params.get('campaign_id'))||null,
+      at:Date.now()
+    };
+    store.write(key,record);
   }
-];
-// 0 owner, 1 tenant, 2 agent. The page opens for the tenant, who is also listed first.
-const roleOrder=[1,0,2];
-let role=1;
+  return {
+    campaignRole:campaignRoles.get(record.campaign_id),
+    setRole(role){record.role=role;store.write(key,record)}
+  };
+})();
+
 const menu = $('#nav');
 const burger = $('.burger');
 function menuState(open){
@@ -70,6 +58,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && menu.classList.contains('open')){menuState(false);burger.focus()}
 });
 matchMedia('(max-width:1010px)').addEventListener('change',()=>menuState(false));
+// Role pages: the menu links scroll within the page and follow the section on screen.
 const sectionWatch=new IntersectionObserver(items=>{
   for(const item of items){
     const a=$('a[href="#'+item.target.id+'"]',menu);
@@ -77,80 +66,153 @@ const sectionWatch=new IntersectionObserver(items=>{
     else a.removeAttribute('aria-current');
   }
 },{rootMargin:'-24% 0px -65% 0px'});
-$$('a',menu).forEach(a=>sectionWatch.observe($(a.hash)));
-for(const group of $$('.switcher[data-roles]')){
-  group.innerHTML=roleOrder.map(i=>'<button data-role="'+i+'">'+roles[i].name+'</button>').join('');
+$$('a[href^="#"]',menu).forEach(a=>sectionWatch.observe($(a.hash)));
+
+// Landing: the tabs change the banner, the story and the section below.
+let role=document.body.dataset.role||'kiraci';
+if(document.body.dataset.role)arrival.setRole(role);
+if(document.body.dataset.page==='home'){
+  $$('[data-role]').forEach(b=>b.onclick=()=>{setRole(b.dataset.role);arrival.setRole(role)});
+  if(arrival.campaignRole)setRole(arrival.campaignRole);
 }
-$$('[data-role]').forEach(b=>b.onclick=()=>setRole(+b.dataset.role));
 function setRole(id){
-  const changed=role!==id;
+  if(role===id)return;
   role=id;
   const data=roles[id];
-  $$('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.role===id)));
-  if(changed){
-    $('h1').innerHTML=data.title[0]+'<br><span>'+data.title[1]+'</span>';
-    $('#story p').textContent=data.story;
-    reveal($('#story'));
+  $$('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.role===id)));
+  $$('[data-banner]').forEach(img=>img.classList.toggle('shown',img.dataset.banner.split(' ').includes(id)));
+  $('h1').innerHTML=data.title[0]+'<br><span>'+data.title[1]+'</span>';
+  $('#story p').textContent=data.story;
+  reveal($('#story'));
+  $$('[data-role-link]').forEach(a=>a.setAttribute('href',root+id+'/'));
+  $('#about-lines').innerHTML=data.about.map(line=>'<li>'+icon('tick')+'<span>'+line+'</span></li>').join('')+
+    '<li class="guarantee">'+icon('shield')+'<span><strong>Güvence</strong>'+data.guarantee+'</span></li>';
+  $('#about-more').textContent=data.more;
+  reveal($('#about-lines'));
+}
+
+// Interim page: carry the section the visitor asked for to the role page.
+const wantedSections={guvenceler:'Güvenceleri görmek için rolünü seç.',ucretler:'Ücretleri görmek için rolünü seç.'};
+if(document.body.dataset.page==='how'){
+  const wanted=new URLSearchParams(location.search).get('bolum');
+  if(Object.hasOwn(wantedSections,wanted||'')){
+    $('#how-intro').textContent=wantedSections[wanted];
+    $$('[data-role-card]').forEach(a=>a.hash=wanted);
   }
-  $('#steps').innerHTML=data.steps.map(([label,body],j)=>
-    '<div class="step"><button aria-controls="step-'+j+'" aria-expanded="false"><i>'+(j+1)+'</i>'+label+'</button><p id="step-'+j+'" hidden>'+body+'</p></div>'
-  ).join('');
-  $$('.step button').forEach((b,j)=>b.onclick=()=>showStep(j));
-  $('#start-steps').textContent=data.name+' olarak başla';
-  showStep(0);
-  updateQuote();
 }
-function showStep(id){
-  $$('.step').forEach((s,j)=>{
-    $('button',s).setAttribute('aria-expanded',String(j===id));
-    $('p',s).hidden=id!==j;
+
+// Role page: steps with an example card, one open guarantee at a time.
+$$('#steps button').forEach((button,id,all)=>button.onclick=()=>{
+  all.forEach((b,j)=>{
+    b.setAttribute('aria-pressed',String(j===id));
+    $('#sample-'+j).hidden=j!==id;
   });
-  const [,,symbol,title,rows,result]=roles[role].steps[id];
-  const pane=$('#sample');
-  pane.innerHTML='<div class="sample-title">'+icon(symbol)+'<strong>'+title+'</strong><small>Örnek</small></div>'+specs(rows)+'<div class="stamp">'+icon('tick')+result+'</div>';
-  reveal(pane);
-}
-$('#cover-list').addEventListener('toggle',e=>{
+  reveal($('#sample-'+id));
+});
+$('#cover-list')?.addEventListener('toggle',e=>{
   if(e.target.open)$$('#cover-list details').forEach(d=>{if(d!==e.target)d.open=false});
 },true);
 
-const rent=$('#rent'), commission=$('#commission');
-let customCommission=false;
 function formatMoney(input){
   const caret=input.selectionStart;
-  const digits=input.value.slice(0,caret).replace(/\D/g,'').length;
+  const typed=input.value.slice(0,caret).replace(/\D/g,'').length;
   const amount=numberOf(input);
-  input.value=amount?tr.format(amount):'';
+  input.value=amount?digits.format(amount):'';
   let at=0,count=0;
-  while(count<digits && at<input.value.length){if(/\d/.test(input.value[at]))count++;at++}
+  while(count<typed && at<input.value.length){if(/\d/.test(input.value[at]))count++;at++}
   input.setSelectionRange(at,at);
 }
-function updateQuote(){
-  const amount=numberOf(rent);
-  const insured=$('#insurance').checked;
-  const brokerage=$('#broker').checked;
-  $$('[data-for]').forEach(x=>x.hidden=!x.dataset.for.includes(role));
-  $('#premium-line').hidden=!insured;
-  $('#commission-line').hidden=!(role===2 || (role===1 && brokerage));
-  $('#error').hidden=amount>0;
-  rent.setAttribute('aria-invalid',String(amount<=0));
-  const over=numberOf(commission)>amount;
-  $('#limit').textContent=over?'Hesaplamada en fazla '+tl(amount)+' dikkate alındı.':'En fazla bir aylık kira tutarıdır.';
-  $('#limit').classList.toggle('alert',over);
-  const result=quote({role,rent:amount,deposit:+$('#deposit').value,payer:$('#payer').value,insurance:insured,premiumPayer:$('#premium').value,broker:brokerage,commission:numberOf(commission)});
-  $('#result').innerHTML=amount ? '<div>'+result.title+'</div><strong>'+tl(result.total)+'</strong>'+specs(result.rows) : '<div>Sonucu görmek için aylık kirayı girin.</div>';
-  $('#rate-note').textContent=role===2?'Örnek hesaplama. Komisyon için %20 KDV varsayılmıştır. Fatura doğrulamasından sonra ödeme yapılır.':'Örnek hesaplama. Kira ve depozito için %1 hizmet bedeli ve bu bedel üzerinden %20 KDV esas alınır. Banka komisyonu hariçtir. Kesin tutarlar ödeme öncesinde gösterilir.';
+// One message per field, under the field. An empty message clears it.
+function fieldError(input,message){
+  const line=$('#'+input.id+'-error');
+  input.setAttribute('aria-invalid',String(Boolean(message)));
+  line.hidden=!message;
+  if(line.textContent!==message)line.textContent=message;
 }
-$('#fees').oninput=e=>{
-  if(e.target===rent || e.target===commission)formatMoney(e.target);
-  if(e.target===commission)customCommission=true;
-  if(e.target===rent && !customCommission)commission.value=rent.value;
-  updateQuote();
-};
-$('#fees').onsubmit=e=>{e.preventDefault(); if(!numberOf(rent))rent.focus();else $('.receipt').scrollIntoView({block:'center'})};
-setRole(role);
 
-// Information and reading panels
+// Fee calculator. The role of the page decides which fields are there.
+const fees=$('#fees');
+if(fees){
+  const {quote, agentFee, depositAllowed}=window.GK;
+  const {service, vat, pos}=config.rates;
+  const rent=$('#rent'), deposit=$('#deposit'), typedDeposit=$('#deposit-amount'), payer=$('#payer'), broker=$('#broker'), commission=$('#commission');
+  let customCommission=false;
+  const views={
+    kiraci(q){
+      return ['İlk ödeme toplamı',q.firstPayment,[
+        ['Depozito'+(deposit.value==='other'?'':' ('+deposit.value+' kira)'),q.deposit],
+        ['İlk kira',q.rent],
+        ...(broker.checked?[['Emlakçı komisyonu + '+percent(vat)+' KDV',q.commissionTotal]]:[]),
+        ['GarantiKiram Hakedişi payınız ('+percent(service)+' + KDV)',q.tenantService],
+        ['Garanti BBVA POS işlem komisyonu ('+percent(pos)+')',q.pos],
+        ['Aylık ödeme (kira + hakediş payı + POS komisyonu)',q.monthlyPayment]
+      ]];
+    },
+    evsahibi(q){
+      return ['Sonraki aylarda hesabınıza geçecek',q.ownerMonthlyRent,[
+        ['Aylık hakediş payınız',q.ownerMonthlyService],
+        ['Depozito (hesabınıza)',q.deposit],
+        ['Hakediş payınız (ilk kiradan düşülür)',q.ownerService],
+        ['İlk kiradan hesabınıza geçecek',q.ownerFirstRent]
+      ]];
+    },
+    emlakci(q){
+      return ['Kiracıdan tahsil edilen komisyon',q.total,[
+        ['Komisyon (KDV hariç)',q.net],
+        ['KDV '+percent(vat),q.vat],
+        ['GarantiKiram Hakedişi','Komisyondan alınmaz']
+      ]];
+    }
+  };
+  function updateQuote(){
+    const amount=numberOf(rent);
+    fieldError(rent,amount?'':'Aylık kira tutarını girin.');
+    let valid=amount>0;
+
+    const other=deposit?.value==='other';
+    if(deposit)$('#deposit-other').hidden=!other;
+    if(other){
+      const typed=numberOf(typedDeposit);
+      const message=!typed?'Depozito tutarını girin.':amount && !depositAllowed(typed,amount)?messages.depositTooHigh:'';
+      fieldError(typedDeposit,message);
+      valid=valid && !message;
+    }
+
+    const withAgent=commission && (!broker || broker.checked);
+    if(commission){
+      $('#commission-line').hidden=!withAgent;
+      const over=amount>0 && numberOf(commission)>amount;
+      fieldError(commission,withAgent && over?'Komisyon en fazla 1 aylık kira olabilir. Hesapta '+money(amount)+' alındı.':'');
+      $('#commission-hint').hidden=over;
+    }
+
+    if(!valid){
+      $('#result').innerHTML='<div>Sonucu görmek için işaretli alanı düzeltin.</div>';
+      return;
+    }
+    const fee=withAgent?numberOf(commission):0;
+    const result=role==='emlakci'
+      ? agentFee(fee,amount)
+      : quote({rent:amount,depositMonths:other?undefined:+deposit.value,depositAmount:other?numberOf(typedDeposit):undefined,commission:fee,payer:payer.value});
+    const [title,total,rows]=views[role](result);
+    $('#result').innerHTML='<div>'+title+'</div><strong>'+money(total)+'</strong>'+specs(rows);
+  }
+  fees.oninput=e=>{
+    if(e.target.inputMode==='numeric')formatMoney(e.target);
+    if(e.target===commission)customCommission=true;
+    if(e.target===rent && commission && !customCommission)commission.value=rent.value;
+    updateQuote();
+  };
+  fees.onsubmit=e=>{
+    e.preventDefault();
+    const wrong=$('[aria-invalid=true]',fees);
+    if(wrong && wrong!==commission)wrong.focus();
+    else $('.receipt').scrollIntoView({block:'center'});
+  };
+  updateQuote();
+}
+
+// Information panels
 const dialog=$('#dialog'), body=$('.dialog-body');
 let focusOnClose;
 function openPanel(label,title,html) {
@@ -167,182 +229,55 @@ function closePanel(){
 $('#dismiss').onclick=closePanel;
 dialog.addEventListener('click',e=>{if(e.target===dialog)closePanel()});
 dialog.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))closePanel()});
-const priceLink='<a href="#ucretler" class="btn">Ücret Hesapla</a>';
-const info={
-  about:['GarantiKiram hakkında','<p>Garanti Kiram Elektronik Ticaret Hizmetleri A.Ş., konut kiralarken ev sahibi, kiracı ve emlakçının aynı sözleşme üzerinde çalışmasını sağlar.</p><h3>Sözleşme ve ödeme</h3><p>Taraflar koşulları çevrim içi inceler. Sözleşme onayı e-Devlet üzerinden, kartla ödemeler ve depozito işlemleri Garanti BBVA altyapısıyla yürür.</p><h3>Sigorta seçenekleri</h3><p>Ev sahipleri ve kiracılar, Ray Sigorta ile sunulan güvenceleri ihtiyaçlarına göre değerlendirebilir.</p><a class="btn" href="#nasil-calisir">İşlem adımlarını incele</a>'],
-  data:['Gizlilik ve çerezler','<p>Bu arayüzü örnek hesaplarla deneyebilirsiniz. Kimlik, iletişim, şifre veya ödeme bilgisi istenmez.</p><h3>Girdiğiniz tutarlar</h3><p>Hesaplamalar tarayıcınızda yapılır. Girdiğiniz tutarlar, örnek sözleşmeler ve rol tercihiniz sunucuya gönderilmez. Sayfayı yenilediğinizde örnek veriler geri gelir.</p><h3>Çerezler</h3><p>Bu önizlemede GarantiKiram reklam ya da analiz çerezi kullanmaz. Önizlemeyi barındıran platform kendi erişim çerezlerini kullanabilir.</p>'],
-  rates:['Hizmet bedelleri','<p>Bu önizlemede kullanılan tutarlar örnektir. İşlem yapılmadan önce gösterilen ücretler ve poliçe teklifi esas alınır.</p><h3>Kira ve depozito</h3><p>İlk kira, sonraki kira ödemeleri ve depozito için ayrı ayrı %1 hizmet bedeli hesaplanır. Bu bedele %20 KDV eklenir. Bedeli ev sahibi veya kiracı üstlenebilir ya da iki taraf eşit paylaşabilir.</p><h3>Sigorta</h3><p>İsteğe bağlı Alacak Garanti Sigortası için yıllık kiranın %4,2’si örnek prim olarak kullanılır. Taraflar bu primi de paylaşabilir.</p><h3>Emlakçı</h3><p>GarantiKiram, emlakçı komisyonundan kesinti yapmaz. Örnekte panel yönetimi ilk 12 ay ücretsiz, sonrasında yıllık 15 USD olarak gösterilmiştir.</p>'+priceLink],
-  cover:['Güvenceleri karşılaştırın','<h3>Alacak Garanti Sigortası</h3><p>Ev sahibi adına ve isteğe bağlı düzenlenir. Ödenmeyen kiraları poliçe şartları kapsamında karşılar. Örnek prim yıllık kira tutarının %4,2’sidir.</p><h3>Ferdi Kaza / Hayat Sigortası</h3><p>Kiracı adına düzenlenir ve pakete dahildir. Kaza sonucu kalıcı maluliyet veya vefat halinde sözleşmenin kalan süresinde 12 aya kadar kira ödemesi için teminat sağlar.</p><h3>Blokeli depozito</h3><p>Kiracı adına Garanti BBVA’da açılan banka hesabında tutulur. Depozito için ayrıca bir sigorta primi hesaplanmaz.</p><p class="fine">Sigorta teminatları, süreleri ve istisnaları ilgili poliçeye göre belirlenir.</p>'+priceLink],
-  0:['Dijital kira sözleşmesi','<p>Ev sahibi veya yetkili emlakçı kira tutarını, ödeme gününü ve depozitoyu belirleyip taslağı kiracı ile paylaşır. Kiracı düzeltme isteyebilir.</p><h3>Onay nerede verilir?</h3><p>Taraflar e-Devlet üzerinden onay verir. Oluşturulan barkodlu belgeyi yine e-Devlet üzerinden doğrulayabilirsiniz.</p><p><a href="https://www.turkiye.gov.tr/hazine-ve-maliye-kira-sozlesmesi-islemleri" rel="noopener noreferrer" target="_blank">e-Devlet Kira Sözleşmesi İşlemleri</a></p><a href="#nasil-calisir" class="btn">Nasıl çalıştığını incele</a>'],
-  1:['Kredi kartıyla kira ödemesi','<p>Kiracı ilk kirayı, depozitoyu ve varsa emlakçı komisyonunu Garanti BBVA ödeme altyapısı üzerinden kredi kartıyla öder. Sonraki aylarda kira, sözleşmedeki ödeme gününde kredi kartından otomatik olarak tahsil edilir. İki taraf da tutarları ve hizmet bedeli paylarını ödemeden önce görür.</p><h3>Depozito ve kira ayrı tutulur</h3><p>Kira ev sahibinin hesabına aktarılır. Depozito ise kiracı adına açılan blokeli hesapta kalır.</p>'+priceLink],
-  2:['Kira alacak sigortası','<p>Kiracının ödeme yapmaması halinde ev sahibinin kira alacağı, isteğe bağlı Alacak Garanti Sigortası ile koruma altına alınabilir.</p><h3>Teminat nasıl belirlenir?</h3><p>Ray Sigorta poliçesinde yer alan limitler, istisnalar ve başvuru koşulları geçerlidir. Primi ev sahibi veya kiracı karşılayabilir, taraflar eşit olarak da paylaşabilir.</p><a href="#guvenceler" class="btn">Diğer güvenceleri incele</a>']
-};
-$$('[data-feature],[data-info]').forEach(b=>b.onclick=()=>openPanel('GarantiKiram',...info[b.dataset.feature??b.dataset.info]));
-const questions=[
-  ['Her ay yeniden ödeme yapmam gerekir mi?','İlk ödemenin ardından kira tutarı, sözleşmede belirlediğiniz günde kayıtlı kredi kartınızdan otomatik olarak çekilir. Tahsilatları panelinizden takip edebilirsiniz.'],
-  ['Hizmet bedelini kim öder?','Ev sahibi ve kiracı birlikte karar verir. Tek taraf üstlenebilir veya bedeli yarı yarıya paylaşabilirler. Ücret hesaplamada her iki tarafın payını ayrı ayrı inceleyebilirsiniz.'],
-  ['Banka komisyonu hesaplamaya dahil mi?','Varsa banka komisyonu ödeme öncesinde ayrı bir satırda gösterilir. Bu sayfadaki örnek hesaplamaya banka komisyonu eklenmez.'],
-  ['Kira sözleşmesini kim başlatabilir?','Ev sahibi ya da yetkilendirdiği emlakçı sözleşme taslağını oluşturup kiracıya iletebilir. Kiracı bilgileri inceleyip onay verebilir veya düzeltme talep edebilir.'],
-  ['Sözleşme davetini nasıl iletebilirim?','SMS, e-posta, WhatsApp, Telegram veya uygulama içinden davet gönderebilirsiniz. Onay öncesinde taraflar koşulları gözden geçirebilir.'],
-  ['Kira gününde ödenmezse ne olur?','Ev sahibi Alacak Garanti Sigortası yaptırmışsa, poliçedeki şartlara göre tazminat başvurusu yapabilir. Teminatın kapsamı ve ödeme zamanı ilgili poliçeye bağlıdır.'],
-  ['Sigortayı kim öder?','Alacak Garanti Sigortası primini ev sahibi, kiracı veya her iki taraf eşit olarak ödeyebilir. Kiracı adına düzenlenen Ferdi Kaza / Hayat Sigortası ise pakete dahildir.'],
-  ['Depozitom nerede tutulur?','Depozito Garanti BBVA’da kiracı adına açılan blokeli hesapta tutulur. Taraflar kira sona erdiğinde iade sürecini birlikte başlatabilir.'],
-  ['Emlakçı komisyonundan kesinti yapılır mı?','GarantiKiram emlakçı komisyonundan pay almaz. Fatura doğrulaması tamamlandıktan sonra komisyon KDV dahil emlakçının hesabına aktarılır.']
-];
-$('#questions').innerHTML=questions.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('');
-const articles=[
- ['kirayi-kartla-odemek','Ödeme','Kiranızı kredi kartıyla öderken ilk ay ne ödersiniz?',[
-   ['İlk ödeme','İlk kiraya depozito ve varsa emlakçı komisyonu eklenir. Kira ile depozito üzerinden hesaplanan hizmet bedelinin size düşen payı da bu ödemede yer alır.'],
-   ['30.000 TL kira için örnek','Depozito iki aylıksa ilk kira ve depozito toplamı 90.000 TL olur. Hizmet bedeli eşit paylaşılırsa kiracı payı KDV dahil 540 TL’dir. Ek sigorta, banka komisyonu ve emlakçı yoksa ilk toplam 90.540 TL olur.'],
-   ['İkinci aydan itibaren','Aynı örnekte sonraki ayların her birinde karttan kira ve hizmet bedeli payı için 30.180 TL çekilir.']]],
- ['e-kira-sozlesmesi-nedir','Sözleşme','e-Kira sözleşmesi nasıl yapılır?',[
-   ['Taslağı hazırlayın','Kiralayacağınız konutun bilgilerini kontrol edin. Kira bedelini, ödeme gününü ve depozitoyu taraflarla netleştirin. Ev sahibi veya yetkili emlakçı bu bilgileri sözleşme taslağına işler.'],
-   ['Daveti kontrol edin','Kiracı, gelen davette başlangıç tarihine ve tutarlara bakar. Hatalı bir bilgi varsa onaydan önce düzeltme ister.'],
-   ['Barkodlu belgenizi saklayın','Tarafların e-Devlet üzerinden onayladığı sözleşme için zaman damgalı, barkodlu belge oluşturulur. Belgeyi e-Devlet üzerinden doğrulayabilirsiniz.']]],
- ['kira-alacak-sigortasi-nedir','Sigorta','Kira alacak sigortası neyi karşılar?',[
-   ['Ev sahibi için koruma','Alacak Garanti Sigortası, kiracının ödeme yapmaması riskine karşı ev sahibi adına düzenlenir. Kapsam, bekleme süreleri ve ödeme limitleri poliçede belirtilir.'],
-   ['Primi kim ödeyecek?','Taraflardan biri primi karşılayabilir veya prim eşit paylaşılabilir. Hesaplama alanında isteğe bağlı sigortayı açıp prim paylaşımını değiştirebilirsiniz.'],
-   ['Poliçeyi incelerken','Hangi durumların teminat dışında olduğunu, başvuru süresini ve istenen belgeleri kontrol edin. Kiracı adına düzenlenen Ferdi Kaza / Hayat Sigortası farklı riskleri kapsar.']]],
- ['kira-depozitosu-nasil-korunur','Depozito','Blokeli hesapta depozito nasıl korunur?',[
-   ['Hesap kimin adına açılır?','Depozito, kiracının adına açılan blokeli banka hesabında tutulur. Kira ev sahibine aktarılırken depozito bu hesapta kalır.'],
-   ['Taşınırken','Taraflar eve girişte demirbaşları ve varsa hasarları birlikte kaydedebilir. Aynı listeyi çıkışta kontrol etmek, iade görüşmesini kolaylaştırır.'],
-   ['Sözleşme sona erdiğinde','Taraflar iade tutarında anlaştıktan sonra bankadaki blokeyi kaldırma sürecini başlatır. Uyuşmazlık halinde bankanın işlem koşullarını inceleyin.']]],
- ['emlakcilar-icin-dijital-kiralama','Emlakçı','Emlakçılar için yetkiden komisyona kiralama süreci',[
-   ['Yetki kontrolü','Ofis kaydınızı tamamlayın. Yetki belgesi kontrolünden sonra ilgili konut için ev sahibinden kiralama yetkisini alın.'],
-   ['Tek dosyada iki taraf','Kira şartlarını belirleyip sözleşmeyi hem kiracının hem de ev sahibinin kontrolüne sunun. Tarafların onay durumunu panelden izleyin.'],
-   ['Komisyon takibi','Komisyon tutarını KDV hariç girin. Fatura kontrolü tamamlandığında komisyon KDV dahil hesabınıza geçer. GarantiKiram komisyonunuzdan pay almaz.']]]
-];
-$('#articles').innerHTML=articles.map(([image,type,title],i)=>'<button class="article" data-article="'+i+'"><picture><img loading="lazy" alt="" src="assets/'+image+'.webp"></picture><span>'+type+'</span><strong>'+title+'</strong></button>').join('');
-$$('.article').forEach((b,i)=>b.onclick=()=>{
-  const [image,type,title,content]=articles[i];
-  openPanel('Kira rehberi · '+type,title,'<img alt="" src="assets/'+image+'.webp">'+content.map(([h,p])=>'<h3>'+h+'</h3><p>'+p+'</p>').join('')+(image==='e-kira-sozlesmesi-nedir'?'<p><a target="_blank" rel="noopener" href="https://www.turkiye.gov.tr/hazine-ve-maliye-kira-sozlesmesi-islemleri">e-Devlet Kira Sözleşmesi İşlemleri</a></p>':priceLink));
+$$('[data-panel]').forEach(b=>b.onclick=()=>{
+  const [title,html]=panels[b.dataset.panel];
+  openPanel('GarantiKiram',title,html.replaceAll('{root}',root).replaceAll('{role}',role));
 });
-function expandable(id,limit,more,less){
- const btn=$('#more-'+id), section=$('#'+id), items=Array.from(section.children);
- function apply(full){
-   items.forEach((item,i)=>item.hidden=!full && i>=limit);
-   btn.setAttribute('aria-expanded',String(full));
-   btn.textContent=full?less:more;
- }
- apply(false);
- btn.onclick=()=>{
-   const wasFull=btn.getAttribute('aria-expanded')==='true';
-   apply(!wasFull);
-   if(wasFull && id==='questions')btn.scrollIntoView({block:'center'});
-   if(!wasFull && id==='articles')items[limit].scrollIntoView({block:'nearest'});
- };
-}
-expandable('questions',5,'Tüm soruları göster','Daha az soru göster');
-expandable('articles',3,'Tüm yazılar','Daha az göster');
+$$('[data-insurance]').forEach(b=>b.onclick=()=>{
+  const {title,body:text,go,notReady}=insurancePanel;
+  openPanel('GarantiKiram · Sigorta',title,text+(config.insuranceSiteLive
+    ? '<a class="btn" href="https://'+config.insuranceSite.toLowerCase()+'/" target="_blank" rel="noopener noreferrer">'+go+'</a>'
+    : '<p class="fine">'+notReady+'</p>'));
+});
 
-
-// Prototype sessions never request credentials. Sample terms live in memory only.
-const trial={amount:30000,months:2,day:5};
-function beginTrial(){
-  trial.amount=numberOf(rent)||30000;
-  trial.months=+$('#deposit').value;
-  trial.day=5;
-  if(role===1)review();
-  else editTerms();
+// Cookie choice. No cookie is set, only the choice itself is stored in the browser.
+const band=$('#cookie-band');
+const cookieKey='gk-cerez';
+function cookieChoice(){
+  const saved=store.read(cookieKey);
+  return saved?.version===config.cookiePolicyVersion?saved:null;
 }
-function start(type,selected=role){
-  if(type==='begin')return beginTrial();
-  const signingIn=type==='login';
-  const label=signingIn?'Giriş yap':'Üye ol';
-  const enter=()=>{
-    setRole(selected);
-    if(signingIn)return account(0);
-    beginTrial();
-  };
-  openPanel('GarantiKiram · '+label, signingIn?'Hesabınıza girin':'GarantiKiram’a katılın',
-    '<button class="bank" id="bank"><span><strong>Garanti BBVA ile '+(signingIn?'giriş yap':'devam et')+'</strong><small>Bankanın kendi sitesine yönlendirilirsiniz</small></span>'+icon('ileri')+'</button>'+
-    '<p class="or">veya örnek profille deneyin</p>'+
-    roleOrder.map(i=>'<button class="choice" data-choice="'+i+'" aria-pressed="'+(i===selected)+'">'+icon(roles[i].icon)+'<span><strong>'+roles[i].name+'</strong><small>'+roles[i].description+'</small></span></button>').join('')+
-    '<button class="btn" id="proceed">'+(signingIn?'Örnek hesaba gir':'Örnek profille devam et')+'</button>'+
-    '<p class="fine">Bu bir arayüz önizlemesidir. Gerçek üyelik oluşturulmaz ve kimlik bilgisi istenmez.</p>');
-  const choices=$$('.choice',body);
-  choices.forEach(b=>b.onclick=()=>{
-    selected=+b.dataset.choice;
-    choices.forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
+function bandState(open){
+  band.hidden=!open;
+  // Keep the end of the page and focused controls clear of the band.
+  const space=open?band.offsetHeight+'px':'';
+  document.body.style.paddingBottom=space;
+  document.documentElement.style.scrollPaddingBottom=space;
+}
+function saveCookies(allowed){
+  store.write(cookieKey,{
+    categories:Object.fromEntries(cookies.categories.map(([id],i)=>[id,i===0 || allowed.includes(id)])),
+    version:config.cookiePolicyVersion,
+    at:new Date().toISOString()
   });
-  $('#proceed').onclick=enter;
-  $('#bank').onclick=()=>bankHandoff(label,signingIn?roles[selected].name+' paneliniz açılır.':'Üyeliğinize kaldığınız yerden devam edersiniz.',enter,()=>start(type,selected));
+  bandState(false);
 }
-// The bank signs the customer in on its own site. This page never asks for bank details,
-// so the hand-off only explains the steps and links to the bank's official address.
-function bankHandoff(label,next,enter,back){
-  openPanel('GarantiKiram · '+label,'Garanti BBVA’ya yönlendirileceksiniz',
-    '<ol class="handoff"><li><strong>Garanti BBVA’da giriş yapın</strong><small>Müşteri bilgilerinizi yalnızca bankanın kendi sitesine girersiniz.</small></li>'+
-    '<li><strong>Bağlantıyı onaylayın</strong><small>Onayı bankanın ekranında verirsiniz.</small></li>'+
-    '<li><strong>GarantiKiram’a dönün</strong><small>'+next+'</small></li></ol>'+
-    '<a class="btn" href="https://www.garantibbva.com.tr/" target="_blank" rel="noopener noreferrer">Garanti BBVA sitesine git</a>'+
-    '<button class="text-link" id="bank-return">Dönüş ekranını örnek hesapla gör</button><button class="text-link" id="bank-back">Geri dön</button>'+
-    '<p class="fine">Bu bir arayüz önizlemesidir. Banka bağlantısı henüz kurulmadı, buton bankanın resmi sitesini yeni sekmede açar. GarantiKiram banka şifrenizi ve kart bilgilerinizi istemez.</p>');
-  $('#bank-return').onclick=enter;
-  $('#bank-back').onclick=back;
-}
-$$('[data-start]').forEach(b=>b.onclick=()=>start(b.dataset.start));
-function editTerms(){
-  const days=Array.from({length:28},(_,idx)=>'<option value="'+(idx+1)+'" '+(trial.day===idx+1?'selected':'')+'>Her ayın '+(idx+1)+'. günü</option>').join('');
-  openPanel(roles[role].name+' · Örnek profil',role===1?'Düzeltme önerin':'Sözleşme taslağı',
-    '<p>Kadıköy, İstanbul · Örnek konut</p><form id="terms"><label>Aylık kira<div class="money"><input aria-label="Örnek kira tutarı" id="trial-rent" required type="text" value="'+tr.format(trial.amount)+'" inputmode="numeric" maxlength="11"><span>₺</span></div></label>'+
-    '<label>Depozito<select id="trial-months">'+$('#deposit').innerHTML+'</select></label>'+
-    '<label>Ödeme günü<select id="trial-day">'+days+'</select></label><button class="btn">Taslağı incele</button></form>'+
-    '<p class="fine">Bu örnekte tüm değişiklikler yalnızca tarayıcınızda kalır.</p>');
-  const field=$('#trial-rent');
-  $('#trial-months').value=String(trial.months);
-  field.oninput=()=>formatMoney(field);
-  $('#terms').onsubmit=e=>{
+function manageCookies(){
+  const chosen=cookieChoice()?.categories||{};
+  openPanel('GarantiKiram',cookies.title,'<form id="cookie-form">'+cookies.categories.map(([id,name,text],i)=>
+    '<label class="checkline"><span>'+name+'<small>'+text+'</small></span><input role="switch" type="checkbox" value="'+id+'"'+(i===0?' checked disabled':chosen[id]?' checked':'')+'></label>').join('')+
+    '<button class="btn">'+cookies.save+'</button></form>');
+  $('#cookie-form').onsubmit=e=>{
     e.preventDefault();
-    if(!numberOf(field))return field.focus();
-    trial.amount=numberOf(field);
-    trial.months=+$('#trial-months').value;
-    trial.day=+$('#trial-day').value;
-    review(role===1);
+    saveCookies($$('input:checked',e.target).map(input=>input.value));
+    closePanel();
   };
 }
-function leaseLines(){
-  return [['Konut','Kadıköy, İstanbul'],['Kira süresi','12 ay'],['Aylık kira',trial.amount],['Depozito',trial.amount*trial.months],['Ödeme günü','Ayın '+trial.day+'. günü']];
-}
-function review(edited=false){
-  const tenant=role===1;
-  openPanel(roles[role].name+' · Örnek profil',tenant&&!edited?'Kira davetiniz':'Sözleşme özeti',
-    '<div class="specs">'+specs(leaseLines())+'</div><p class="fine">Önizleme sırasında davet gönderilmez. Buradaki onay sözleşme oluşturmaz ve ödeme başlatmaz.</p>'+
-    '<button class="btn" id="complete">'+(tenant?(edited?'Öneriyi önizle':'Örnek daveti onayla'):'Örnek davet oluştur')+'</button>'+
-    '<button class="text-link" id="edit">'+(tenant?'Düzeltme iste':'Koşulları düzenle')+'</button>');
-  $('#edit').onclick=editTerms;
-  $('#complete').onclick=()=>{
-    openPanel('Önizleme · '+roles[role].name,tenant?(edited?'Düzeltme taslağınız hazır':'Örnek daveti onayladınız'):'Davet taslağınız hazır',
-      '<p>'+(tenant?(edited?'Önerdiğiniz tutarları ev sahibiyle paylaşmadan önce sözleşme özetinden kontrol edebilirsiniz.':'Sonraki adımda tarafların e-Devlet üzerinden onay vermesi gerekir.'):'Gerçek işlemde '+(role===0?'kiracınıza':'taraflara')+' SMS, WhatsApp veya e-posta ile davet iletebilirsiniz.')+'</p><div class="specs">'+specs(leaseLines())+'</div><p class="fine">Bu önizlemede hiçbir işlem resmi kayıtlara iletilmedi.</p><button class="btn" id="calculate-terms">Bu tutarla ücret hesapla</button><button class="text-link" id="review-again">Özete dön</button>');
-    $('#review-again').onclick=()=>review(edited);
-    $('#calculate-terms').onclick=()=>{
-      rent.value=tr.format(trial.amount);
-      if(!customCommission)commission.value=rent.value;
-      $('#deposit').value=String(trial.months);
-      updateQuote();
-      closePanel();
-      location.hash='ucretler';
-      $('#ucretler').scrollIntoView({block:'start'});
-    };
-  };
-}
-function account(index){
-  const profile=roles[role];
-  const screens=[['Sözleşme',[['Konut','Kadıköy, İstanbul'],['Aylık kira',30000],['Depozito',60000],['Süre','12 ay']],'Örnek sözleşme aktif'],['Ödemeler',profile.steps[2][4],profile.steps[2][5]],['Güvence',[['Depozito','Blokeli hesap'],['Kira alacak sigortası','Seçilmedi'],['Ferdi Kaza / Hayat','Pakete dahil']],'Örnek teminat durumu']];
-  openPanel(profile.name+' · Örnek hesap','Kiralama paneliniz',
-    '<div class="switcher">'+screens.map(([label],i)=>'<button aria-pressed="'+(index===i)+'">'+label+'</button>').join('')+'</div><div id="statement"></div>'+
-    '<p class="fine">Örnek verilerle oluşturulmuştur. Gerçek bir banka, sigorta veya e-Devlet işlemi yapılmaz.</p>'+
-    '<button class="btn" id="new-lease">'+(role===1?'Örnek daveti incele':'Yeni taslak oluştur')+'</button><button class="text-link" id="logout">Örnek hesaptan çık</button>');
-  const tabs=$$('.switcher button',body);
-  function render(i){
-    tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
-    $('#statement').innerHTML='<div class="specs">'+specs(screens[i][1])+'</div><div class="stamp">'+icon('tick')+screens[i][2]+'</div>';
-  }
-  tabs.forEach((b,i)=>b.onclick=()=>render(i));
-  render(index);
-  $('#new-lease').onclick=()=>{
-    trial.amount=30000; trial.months=2; trial.day=5;
-    if(role===1)review();else editTerms();
-  };
-  $('#logout').onclick=closePanel;
-}
+const cookieActions={
+  accept:()=>saveCookies(cookies.categories.map(([id])=>id)),
+  reject:()=>saveCookies([]),
+  manage:manageCookies
+};
+$$('[data-cookies]').forEach(b=>b.onclick=()=>cookieActions[b.dataset.cookies]());
+if(!cookieChoice())bandState(true);
+addEventListener('resize',()=>{if(!band.hidden)bandState(true)});

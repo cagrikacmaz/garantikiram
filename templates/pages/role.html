@@ -1,0 +1,60 @@
+  <section class="hero role-hero" aria-labelledby="role-title">
+    <div class="photo">{{banner}}</div>
+    <div class="wrap lead">
+      <div class="roles" role="group" aria-label="Rol sayfaları">
+{{roleTabs}}      </div>
+      <h1 id="role-title">{{heading}}</h1>
+      <p class="lead-text">{{intro}}</p>
+      <div class="actions">
+        <a class="btn" href="{{root}}uye-ol/">Üye Ol</a>
+        <a class="btn outline" href="#ucretler"><svg class="ic"><use href="#hesap"/></svg>Ücret Hesapla</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block how" id="nasil-calisir">
+    <div class="section-head"><h2>Nasıl çalışır?</h2></div>
+    <div class="steps-layout">
+      <ol class="steps" id="steps">{{steps}}</ol>
+      <div class="example-bg">{{samples}}</div>
+    </div>
+  </section>
+  <section class="benefits" aria-labelledby="benefits-title">
+    <div class="wrap block">
+      <h2 id="benefits-title">Faydalar</h2>
+      <ul>{{benefits}}</ul>
+    </div>
+  </section>
+  <section class="wrap block" id="guvenceler">
+    <div class="two-col protection-body">
+      <div class="building"><img src="{{root}}{{sideImage}}" loading="lazy" alt="{{sideAlt}}"></div>
+      <div>
+        <h2>Hangi durumda, hangi güvence?</h2>
+        <div class="accordions" id="cover-list">{{guarantees}}</div>
+{{insuranceLink}}      </div>
+    </div>
+  </section>
+  <section class="pricing" id="ucretler">
+    <div class="wrap block">
+      <div class="section-head"><h2>Ücretler</h2></div>
+      <div class="rate"><strong>{{feeFigure}}</strong><ul>{{feeLines}}</ul></div>
+      <h3 class="calculator-title">Ücret hesaplama</h3>
+      <div class="calculator">
+        <form id="fees" novalidate>
+{{feeFields}}        </form>
+        <aside class="receipt" aria-label="Hesaplama sonucu" aria-live="polite" aria-atomic="true">
+          <div id="result"></div>
+          <p id="rate-note">{{feeNote}}</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block faq">
+    <h2>Sıkça sorulan sorular</h2>
+    <div><div class="accordions">{{questions}}</div><a class="text-link" href="{{root}}sss/">Tüm soruları gör</a></div>
+  </section>
+  <section class="wrap join">
+    <div class="join-card">
+      <div><h2>{{joinTitle}}</h2><p>{{joinText}}</p></div>
+      <a class="btn" href="{{root}}uye-ol/">Üye Ol</a>
+    </div>
+  </section>

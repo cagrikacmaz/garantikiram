@@ -1,100 +1,38 @@
   <section class="hero" aria-label="GarantiKiram">
-    <div class="photo"><img width="1536" height="1024" src="assets/kapi.webp" fetchpriority="high" alt="Yeşil kapının kilidinde ev şeklinde deri anahtarlık"></div>
+    <div class="photo">{{banners}}</div>
     <div class="wrap lead">
-      <div class="roles lead-roles" data-roles role="group" aria-label="Kiralama sürecindeki rolünüz">
-        <button type="button" data-role="1" aria-pressed="true"><svg class="ic"><use href="#anahtar"/></svg>Kiracıyım</button>
-        <button type="button" data-role="0" aria-pressed="false"><svg class="ic"><use href="#ev"/></svg>Ev Sahibiyim</button>
-        <button type="button" data-role="2" aria-pressed="false"><svg class="ic"><use href="#canta"/></svg>Emlakçıyım</button>
-      </div>
+      <div class="roles lead-roles" role="group" aria-label="Kiralama sürecindeki rolünüz">
+{{roleTabs}}      </div>
       <div id="story" aria-live="polite" aria-atomic="true">
-        <h1>Kiranızı kredi<br><span>kartınızla ödeyin.</span></h1>
-        <p>Sözleşmenizi dijitalde onaylayın. Depozitonuz adınıza blokeli hesapta kalsın, kiranız her ay kredi kartınızdan rahatça ödensin.</p>
+        <h1>{{heroTitle}}</h1>
+        <p>{{heroStory}}</p>
       </div>
       <div class="actions">
-        <button class="btn" data-start="begin">Hemen Başla</button>
-        <a class="btn outline" href="#ucretler"><svg class="ic"><use href="#hesap"/></svg>Ücret Hesapla</a>
+        <a class="btn" href="{{root}}uye-ol/">Hemen Başla</a>
+        <a class="btn outline" data-role-link href="{{root}}kiraci/">Nasıl Çalışır?</a>
       </div>
     </div>
   </section>
-  <section class="features" aria-label="Altyapı ve iş ortakları">
+  <section class="features" aria-label="Sözleşme, ödeme ve sigorta">
    <div class="wrap">
-    <button data-feature="0">
+    <button data-panel="contract">
       <svg class="feature-art" viewBox="0 0 58 58" aria-hidden="true"><path d="M13 11H8q-3 0-3 3v35q0 3 3 3h27q3 0 3-3v-4" class="tint"/><path d="M30 4H14a3.5 3.5 0 0 0-3.5 3.5V43a3.5 3.5 0 0 0 3.5 3.5H25M30 4v10h10M30 4l10 10v8M18 21h14M18 28h8M18 35h4"/><path class="tint" d="m30 39 15.3-15.3q2-2 4 0l2 2q2 2 0 4L36 45l-8.3 2.3Z"/><path d="m30 39 15.3-15.3q2-2 4 0l2 2q2 2 0 4L36 45l-8.3 2.3ZM42 27l6 6M30 39l6 6"/></svg>
-      <span><strong>Dijital kira sözleşmesi</strong><small>e-Devlet üzerinden onay</small></span>
+      <span><strong>Dijital kira sözleşmesi</strong><small>GarantiKiram’da onay, e-Devlet ile doğrulama</small></span>
     </button>
-    <button data-feature="1">
+    <button data-panel="payment">
       <svg class="feature-art" viewBox="0 0 58 58" aria-hidden="true"><path class="tint" d="M4 24V13a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v11Z"/><path d="M26 42H8a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v12M4 17h46M4 23h46M11 33h9"/><circle class="tint" cx="42" cy="40" r="12"/><circle cx="42" cy="40" r="12"/><path d="m36.8 40.1 3.5 3.5 7-7.2"/></svg>
       <span><strong>Güvenli kira ödemesi</strong><small>Garanti BBVA altyapısıyla</small></span>
     </button>
-    <button data-feature="2">
+    <button data-panel="cover">
       <svg class="feature-art" viewBox="0 0 58 58" aria-hidden="true"><path class="tint" d="M29 5c6 4.2 12 7 20 8v13Q49 44 29 54Z"/><path d="M29 4q9 6.2 20 8v13q0 18-20 28Q9 43 9 25V12q11-1.8 20-8Zm-9.3 23.5 6.1 6.3 12.6-13"/></svg>
-      <span><strong>Kira alacak sigortası</strong><small>İsteğe bağlı, Ray Sigorta ile</small></span>
+      <span><strong>Kira Güvence Sigortası</strong><small>İsteğe bağlı</small></span>
     </button>
    </div>
   </section>
-  <section class="wrap block how" id="nasil-calisir">
-    <div class="section-head">
-      <h2>Nasıl çalışır?</h2>
-      <div class="switcher" data-roles role="group" aria-label="İşlem adımları için rolünüz"></div>
+  <section class="wrap block" id="nedir">
+    <div class="about">
+      <h2>GarantiKiram nedir?</h2>
+      <ul class="about-lines" id="about-lines">{{aboutLines}}</ul>
+      <a class="about-link" data-role-link href="{{root}}kiraci/"><span id="about-more">{{aboutMore}}</span><svg class="ic"><use href="#ileri"/></svg></a>
     </div>
-    <div class="steps-layout">
-      <div><div class="steps" id="steps"></div><button class="text-link" id="start-steps" data-start="begin">Kiracı olarak başla</button></div>
-      <div class="example-bg"><div class="sample" id="sample" aria-live="polite"></div></div>
-    </div>
-  </section>
-  <section class="protection" id="guvenceler">
-    <div class="wrap two-col block">
-      <div class="building"><img src="assets/konut.webp" width="1250" height="703" loading="lazy" alt="Akşam saatlerinde aydınlık bir apartman"></div>
-      <div>
-        <h2>Hangi durumda, <br>hangi güvence?</h2>
-        <div class="accordions" id="cover-list">
-          <details open><summary>Kira ödenmezse</summary><p>Ev sahibi, isteğe bağlı Alacak Garanti Sigortası ile kira gelirini koruyabilir. Ray Sigorta, ödenmeyen kirayı poliçedeki şartlar ve limitler dahilinde karşılar.</p></details>
-          <details><summary>Depozito iadesinde</summary><p>Depozito, Garanti BBVA’da kiracı adına açılan blokeli hesapta tutulur. Sözleşme sona erdiğinde tarafların mutabakatıyla iade süreci başlar.</p></details>
-          <details><summary>Kiracının kaza geçirmesi halinde</summary><p>Pakete dahil Ferdi Kaza / Hayat Sigortası, kaza sonucu kalıcı maluliyet veya vefat durumunda kalan dönemin kirasını poliçe koşullarına göre 12 aya kadar karşılayabilir.</p></details>
-        </div>
-        <button class="text-link" data-info="cover">Güvenceleri karşılaştır</button>
-      </div>
-    </div>
-  </section>
-  <section class="wrap block pricing" id="ucretler">
-    <div class="section-head">
-      <h2>Ücret hesaplama</h2>
-      <div class="switcher" data-roles role="group" aria-label="Hesaplama için rolünüz"></div>
-    </div>
-    <div class="calculator">
-      <form id="fees">
-        <div class="inputs">
-          <label>Aylık kira<div class="money"><input aria-label="Aylık kira (TL)" type="text" inputmode="numeric" id="rent" value="30.000" maxlength="11" autocomplete="off"><span>₺</span></div></label>
-          <label data-for="01">Depozito<select id="deposit"><option value="0">Depozito yok</option><option value="1">1 kira</option><option selected value="2">2 kira</option><option value="3">3 kira</option></select></label>
-        </div>
-        <p id="error" hidden>Hesaplama için geçerli bir kira tutarı girin.</p>
-        <div data-for="01" class="option">
-          <label for="payer">Hizmet bedelini kim ödeyecek?</label>
-          <select id="payer"><option value="0">Ev sahibi</option><option value="1">Kiracı</option><option selected value="both">Yarı yarıya</option></select>
-        </div>
-        <div class="option" data-for="01">
-          <label class="checkline"><span>Alacak Garanti Sigortası<small>İsteğe bağlı, yıllık kiranın %4,2’si</small></span><input role="switch" type="checkbox" id="insurance"></label>
-          <label id="premium-line" hidden>Primi kim ödeyecek?<select id="premium"><option value="0">Ev sahibi</option><option value="1">Kiracı</option><option value="both">Yarı yarıya</option></select></label>
-        </div>
-        <div class="option" data-for="12">
-          <label class="checkline" data-for="1"><span>Emlakçı komisyonu</span><input type="checkbox" role="switch" id="broker"></label>
-          <label id="commission-line" hidden>Komisyon tutarı (KDV hariç)<div class="money"><input type="text" id="commission" aria-label="Komisyon tutarı (TL)" value="30.000" inputmode="numeric" maxlength="11" autocomplete="off"><span>₺</span></div><small id="limit">En fazla bir aylık kira tutarıdır.</small></label>
-        </div>
-        <button class="text-link" type="button" data-info="rates">Ücretleri incele</button>
-      </form>
-      <aside class="receipt" aria-label="Hesaplama sonucu" aria-live="polite" aria-atomic="true">
-        <div id="result"></div>
-        <p id="rate-note"></p>
-      </aside>
-    </div>
-  </section>
-  <section class="guide" id="rehber">
-    <div class="wrap block">
-      <div class="section-head"><h2>Kira rehberi</h2><button class="text-link" id="more-articles" aria-expanded="false" aria-controls="articles">Tüm yazılar</button></div>
-      <div class="articles" id="articles"></div>
-    </div>
-  </section>
-  <section id="sss" class="wrap block faq">
-    <h2>Sıkça sorulan <br>sorular</h2>
-    <div><div id="questions" class="accordions"></div><button id="more-questions" class="text-link" aria-expanded="false" aria-controls="questions">Tüm soruları göster</button></div>
   </section>

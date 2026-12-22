@@ -1,19 +1,19 @@
 <header class="topbar">
   <div class="wrap top-inner">
-    <a class="brand" href="#ana-sayfa" aria-label="GarantiKiram ana sayfa">
+    <a class="brand" href="{{root}}" aria-label="GarantiKiram ana sayfa">
       <span>Garanti<b>Kiram</b></span><small>Güvenli Kira, Kolay Yaşam</small>
     </a>
     <nav id="nav" aria-label="Ana menü">
-      <a href="#nasil-calisir">Nasıl Çalışır?</a>
-      <a href="#guvenceler">Güvenceler</a>
-      <a href="#ucretler">Ücretler</a>
-      <a href="#rehber">Kira Rehberi</a>
-      <a href="#sss">SSS</a>
-      <button class="btn mobile-only" data-start="join">Üye Ol</button>
+      <a href="{{navHow}}"{{currentHow}}>Nasıl Çalışır?</a>
+      <a href="{{navCover}}">Güvenceler</a>
+      <a href="{{navFees}}">Ücretler</a>
+      <a href="{{root}}rehber/"{{currentGuide}}>Kira Rehberi</a>
+      <a href="{{root}}sss/"{{currentFaq}}>SSS</a>
+      <a class="btn mobile-only" href="{{root}}uye-ol/">Üye Ol</a>
     </nav>
     <div class="account">
-      <button class="login" data-start="login"><svg class="ic"><use href="#user"/></svg><span>Giriş Yap</span></button>
-      <button class="btn signup" data-start="join">Üye Ol</button>
+      <a class="login" href="{{root}}giris/"><svg class="ic"><use href="#user"/></svg><span>Giriş Yap</span></a>
+      <a class="btn signup" href="{{root}}uye-ol/">Üye Ol</a>
       <button class="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><svg class="ic"><use href="#menu"/></svg></button>
     </div>
   </div>

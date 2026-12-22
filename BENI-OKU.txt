@@ -1,9 +1,17 @@
 GarantiKiram | Web arayüzü
 
-Önizleme için ZIP dosyasını tamamen çıkarın. dist klasöründeki index.html dosyasını tarayıcıda açın. Kurulum gerekmez.
+Site artık birden çok sayfadan oluşur. dist klasöründeki index.html dosyasını çift tıklayarak açmak desteklenmez, küçük bir yerel sunucu gerekir.
 
-Statik sunucuya aktarırken dist klasörünün içeriğini birlikte taşıyın. Görseller, simgeler ve yazı tipi siteye dahildir. Logo, HTML ve CSS ile oluşturuldu.
+Önizleme için:
+1. ZIP dosyasını tamamen çıkarın.
+2. Bilgisayarınızda Node.js kurulu olmalı.
+3. Proje klasöründe şu komutu çalıştırın: node tools/serve.cjs
+4. Tarayıcıda http://localhost:4173/ adresini açın.
+
+Statik sunucuya aktarırken dist klasörünün içeriğini birlikte taşıyın. Site alan adının kökünde de alt dizinde de çalışır. Görseller, simgeler ve yazı tipi siteye dahildir.
+
+Metin, oran veya görsel değişikliğinden sonra sayfaları yeniden üretin: node tools/build-pages.cjs
 
 orijinal-gorseller klasöründe tasarımda kullanılan görsellerin kaynak kopyaları ve iletilen logo referansı bulunur. Bu klasör siteyi çalıştırmak için gerekli değildir.
 
-Gerçek üyelik, banka, sigorta ve e-Devlet servisleri bağlı değildir. Ücretler örnek tarifeye dayanır. Geliştirme notları README.md dosyasındadır.
+Gerçek üyelik, banka, sigorta ve e-Devlet servisleri bağlı değildir. Hukuki sayfalardaki metinler örnektir. Ücretler örnek hesaptır. Geliştirme notları README.md dosyasındadır.

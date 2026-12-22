@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GarantiKiram | Güvenli Kira, Kolay Yaşam</title>
+  <meta name="description" content="Kiracılar kirasını kredi kartıyla öder, ev sahipleri kirayı kiracının kredi kartıyla tahsil eder. Dijital kira sözleşmesi ve isteğe bağlı kira sigortası da GarantiKiram'da.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="assets/ikon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/kapi.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="fees.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="ana-sayfa">
+{{> icons}}
+<a class="skip" href="#icerik">İçeriğe geç</a>
+{{> header}}
+<main id="icerik">
+{{> content}}
+</main>
+{{> footer}}
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="sheet">
+    <button class="icon-btn" id="dismiss" aria-label="Kapat"><svg class="ic"><use href="#close"/></svg></button>
+    <div class="dialog-body"></div>
+  </div>
+</dialog>
+</body>
+</html>

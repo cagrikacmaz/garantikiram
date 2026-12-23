@@ -41,7 +41,7 @@ const messageOf=error=>{
   return fillText(messages[error.code],{left:error.left,link:'<a class="text-link" href="'+root+invitePage({id:error.contract,role:'kiraci'})+'">daveti açın</a>'});
 };
 const photo=$('.entry-photo img');
-if(photo)photo.src=root+config.roles[arrivedAs()].banner;
+if(photo){photo.src=root+config.roles[arrivedAs()].banner;photo.dataset.for=arrivedAs()}
 
 // Screens of a page. The browser's back button goes to the previous screen.
 const screens=$$('[data-step]');

@@ -68,10 +68,8 @@ const breadcrumbs=(folder,title,between=[])=>({
 });
 const structured=items=>items.length?'  <script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':items}).replace(/</g,'\\u003c')+'</script>\n':'';
 
-const banner=(root,id,extra='')=>{
-  const role=config.roles[id];
-  return '<img src="'+root+role.banner+'" alt="'+attr(role.bannerAlt)+'"'+extra+'>';
-};
+// alt: empty where the picture only repeats the banner or decorates a link.
+const banner=(root,id,extra='',alt=config.roles[id].bannerAlt)=>'<img src="'+root+config.roles[id].banner+'" alt="'+attr(alt)+'"'+extra+'>';
 // role: who the question is for, where the page does not say it.
 const accordions=(items,named)=>items.map(({q,a,role})=>'<details><summary>'+(named && role?'<span>'+fill(q)+'<small>'+roles[role].name+' için</small></span>':fill(q))+'</summary><p>'+fill(a)+'</p></details>').join('');
 const anchor=text=>plain(text).toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>'cgiosu'['çğıöşü'.indexOf(c)]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -169,7 +167,7 @@ function rolePage(id){
       join:role.join,
       steps:role.steps.map(step).join(''),
       topics:role.topics.map(topic(root)).join(''),
-      closingPhoto:banner(root,id,' loading="lazy"'),
+      closingPhoto:banner(root,id,' loading="lazy"',''),
       exampleWide:role.example.head.length>2?' wide':'',
       exampleTitle:role.example.title,
       exampleText:fill(role.example.text),
@@ -188,7 +186,7 @@ const how=root=>({
   page:'how',
   title:'Nasıl çalışır? | GarantiKiram',
   description:'Kiracı, Emlakçı ya da Ev Sahibi: rolünüzü seçin, GarantiKiram’ın adımlarını ve ücretlerini kendi açınızdan görün.',
-  roleCards:roleIds.map(id=>'<a class="role-card" data-role-card href="'+root+id+'/"><picture>'+banner(root,id)+'</picture><strong>'+roles[id].name+' için</strong><span>'+roles[id].card+'</span>'+icon('ileri')+'</a>').join('')
+  roleCards:roleIds.map(id=>'<a class="role-card" data-role-card href="'+root+id+'/"><picture>'+banner(root,id,'','')+'</picture><strong>'+roles[id].name+' için</strong><span>'+roles[id].card+'</span>'+icon('ileri')+'</a>').join('')
 });
 
 const guideIndex=root=>({

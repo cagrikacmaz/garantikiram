@@ -301,6 +301,7 @@ ol.steps{list-style:none;margin:0;padding:0}
 .cookie-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cookie-actions .btn{text-wrap:balance;min-height:46px;padding-inline:20px;font-size:.94rem}
 .dialog-body .checkline{padding-block:4px}
+.dialog-body .checkline+.btn{margin-top:14px}
 input[role=switch]:disabled{opacity:.55;cursor:default}
 @keyframes lift{from{transform:translateY(6px);opacity:0}to{opacity:1;transform:none}}
 dialog[open],.update{animation:lift .23s ease-out}

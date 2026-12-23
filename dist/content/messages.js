@@ -1,6 +1,65 @@
-// System messages, word for word from the product requirements.
+// Messages of the system. The first group is word for word from the product requirements and
+// changes only with them. The second group covers what they leave open and waits for the client.
+// The names of the first and second group are also the error codes of services/mock.js.
 (function (scope) {
   scope.messages = {
-    depositTooHigh:'Depozito en fazla 3 aylık kira tutarı kadar olabilir.'
+    depositTooHigh:'Depozito en fazla 3 aylık kira tutarı kadar olabilir.',
+    signIn:'Bilgilerinizi kontrol edip tekrar deneyiniz.',
+    signInHint:'Bu bilgilerle bir üyeliğiniz olup olmadığından emin değilseniz {link} kullanın; durumu girdiğiniz telefon numarasına / e-posta adresine bildirelim.',
+    signInUnverified:'Bu telefon numarası / e-posta adresiyle doğrulanmış bir giriş yapılamadı. Üyeliğinizi diğer iletişim yönteminizle doğruladıysanız onunla giriş yapabilirsiniz.',
+    signInPassword:'Lütfen şifrenizi kontrol ediniz.',
+    signInForgot:'Şifrenizi mi unuttunuz?',
+    resetSent:'Talebiniz alındı. Girdiğiniz cep telefonu numarası / e-posta adresi GarantiKiram’da doğrulanmış bir hesaba aitse şifre belirleme bağlantısını gönderdik. Birkaç dakika içinde mesaj gelmezse bu bilgi hesabınızda doğrulanmamış olabilir; diğer iletişim yönteminizle tekrar deneyebilirsiniz. Sorun devam ederse GarantiKiram Danışma Hattı’nı arayabilirsiniz.',
+    garantiFailed:'Garanti BBVA ile giriş tamamlanmadı.',
+    connection:'Bağlantı hatası, lütfen sonra tekrar deneyiniz.',
+    edevletMismatch:'Bilgilerinizi kontrol edip tekrar deneyiniz. İsminizin e-Devlet’te kayıtlı olduğu haliyle sisteme girildiğinden emin olunuz.',
+    edevletChange:'Kira sözleşmelerinde e-Devlet’te kayıtlı bilgileriniz esas alınmaktadır. Burada yapacağınız değişiklikler kira sözleşmesi sürecinizi etkileyebilir.',
+    addressNotFound:'Bu adres kaydına ulaşılamamıştır, lütfen bilgilerinizi kontrol edip tekrar deneyiniz.',
+    licenceTaken:'Bu TTBS numarası ile aktif olan başka bir şirket bulunmaktadır. Bilgiler size ait ise diğer kullanıcı üzerinden giriş yapabilirsiniz.',
+    profileExists:'Profil zaten var.',
+    profileNeeded:'Kira sözleşmesi oluşturmak için önce Ev Sahibi veya Emlakçı profilinizi oluşturmanız / tamamlamanız gerekmektedir.',
+    tenantCannotStart:'Kira sözleşmesini yalnızca Ev Sahibi ya da Emlakçı başlatabilir. Lütfen Ev Sahibinizle görüşünüz.',
+    joined:'Tebrikler, GarantiKiram’a üye oldunuz.',
+    cardQuestion:'GarantiKiram sadece kredi kartı sahiplerine hizmet vermektedir. Kredi kartınız var mı?',
+    cardOffer:'Garanti BBVA’nın size kredi kartı teklifinde bulunmasını ister misiniz?',
+    cardLater:'Şimdilik devam edebilirsiniz. Kira ödemesi için ödeme adımında adınıza düzenlenmiş bir kredi kartı tanımlamanız gerekecek.',
+
+    // Draft
+    signInLocked:'Şifre 5 kez hatalı girildi. Yeni şifre belirleyin ya da en az 15 dakika sonra tekrar deneyin.',
+    signInWithGaranti:'Bu hesap Garanti BBVA ile eşleştirildi. “Garanti BBVA ile devam et” düğmesiyle giriş yapın.',
+    signedOut:'Oturumunuz kapandı. Lütfen yeniden giriş yapın.',
+    storageOff:'Tarayıcınız bilgileri saklamaya izin vermiyor. Gizli pencereyi kapatıp normal pencerede tekrar deneyin.',
+    codeFormat:'Size gelen 6 haneli kodu yazın.',
+    codeWrong:'Kod yanlış. Mesajdaki kodu yeniden yazın. Kalan deneme: {left}.',
+    codeAttempts:'3 kez yanlış kod girildi. Yeni kod isteyin.',
+    codeExpired:'Kodun süresi doldu. Yeni kod isteyin.',
+    codeLimit:'Saatte en fazla 5 kod gönderilir. Lütfen daha sonra tekrar deneyin.',
+    contactTaken:'Bu bilgi başka bir üyelikte kullanılıyor. Farklı bir bilgi yazın.',
+    joinedBefore:'Bu bilgiyle zaten üyesiniz. Giriş yapabilirsiniz.',
+    ibanInvalid:'Geçersiz IBAN. TR ile başlayan 26 haneyi kontrol edip yeniden yazın.',
+    ibanName:'IBAN Bilgileri Eşleşmiyor. Hesap adınıza kayıtlı olmalı. Başka bir IBAN yazıp tekrar deneyin.',
+    ibanVerified:'IBAN Doğrulandı',
+
+    firstName:'Adınızı yazın.',
+    lastName:'Soyadınızı yazın.',
+    phone:'Cep telefonunuzu 05 ile başlayan 11 hane olarak yazın.',
+    email:'E-posta adresinizi ornek@eposta.com biçiminde yazın.',
+    contact:'Cep telefonunuzu ya da e-posta adresinizi yazın.',
+    password:'En az 8 karakter yazın. En az 1 büyük harf, 1 küçük harf ve 1 rakam olsun.',
+    passwordEmpty:'Şifrenizi yazın.',
+    passwordRepeat:'İki şifre aynı değil. Şifrenizi yeniden yazın.',
+    approval:'Metne dokunun, sonuna kadar okuyup onaylayın.',
+    tick:'Devam etmek için kutuyu işaretleyin.',
+    choose:'Devam etmek için birini seçin.',
+    nationalId:'T.C. kimlik numaranızı 11 hane olarak yazın.',
+    birthDate:'Doğum tarihinizin gün, ay ve yılını seçin.',
+    address:'Adresin eksik kalan kısmını seçin.',
+    document:'Vekaletnamenizi seçin.',
+    companyName:'Şirket unvanını ya da işletme adını yazın.',
+    licence:'Yetki belgesi numaranızı 7 hane olarak yazın.',
+    taxOffice:'Vergi dairenizi yazın.',
+    taxNumber:'Vergi numaranızı 10 hane olarak yazın.',
+    mersis:'MERSİS numaranızı 16 hane olarak yazın.',
+    declaration:'Emlakçı profili için bu beyanı onaylamanız gerekir.'
   };
 })(typeof window !== 'undefined' ? window.GK : module.exports);

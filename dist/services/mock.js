@@ -1,0 +1,310 @@
+// Stand-in for every service the site will talk to: membership, codes by SMS and e-mail, Garanti
+// BBVA, Google and Apple sign-in, e-Devlet, UAVT addresses and the IBAN check. The pages only call
+// window.GK.services, so the real site replaces this one file. Every function returns a promise.
+// A failed call throws a ServiceError; its code is a key of content/messages.js.
+//
+// Everything stays in this browser, under one localStorage key. Nothing is sent anywhere.
+(function (scope, {config, rules, show, demoData}) {
+  const KEY = 'gk-demo', VERSION = 1;
+  const SECOND = 1000, MINUTE = 60 * SECOND;
+  const CODE = {life:180 * SECOND, resend:60 * SECOND, attempts:3, sends:5};
+  const LOCK = {after:5, warnAt:3, time:15 * MINUTE};
+  const TYPES = ['kiraci','emlakci','evsahibi'];
+  // Asked once, shared by all profiles of a member.
+  const PERSONAL = ['identity','address','customer','card'];
+
+  class ServiceError extends Error {
+    constructor(code,details) {
+      super(code);
+      this.code = code;
+      Object.assign(this,details);
+    }
+  }
+  const fail = (code,details) => { throw new ServiceError(code,details); };
+
+  // Storage
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const fresh = () => ({
+    version:VERSION, session:null, code:null, reset:null, message:null, tries:{}, failing:false,
+    members:config.flags.demoHelpers ? copy(demoData.members).map(member => ({links:{},marketing:{},approvals:[],...member,password:fingerprint(demoData.password)})) : []
+  });
+  function read() {
+    let data = null;
+    try { data = JSON.parse(localStorage.getItem(KEY)); } catch {}
+    return data && data.version === VERSION ? data : fresh();
+  }
+  function write(data) {
+    try { localStorage.setItem(KEY,JSON.stringify(data)); } catch { fail('storageOff'); }
+  }
+  // A call waits like a request would, then reads, works and writes back, also when it fails.
+  const call = work => async (...input) => {
+    await new Promise(done => setTimeout(done,typeof window === 'undefined' ? 0 : 350));
+    const data = read();
+    try { return work(data,...input); } finally { write(data); }
+  };
+  // Enough to compare two passwords. The typed password is not kept.
+  function fingerprint(text) {
+    let sum = 0;
+    for (const letter of text) sum = (Math.imul(sum,31) + letter.codePointAt(0)) | 0;
+    return sum;
+  }
+
+  // Members
+  const findBy = (data,{channel,value},verified = true) => data.members.find(member => member[channel]?.value === value && member[channel].verified === verified);
+  const signedIn = data => data.members.find(member => member.id === data.session) || fail('signedOut');
+  const newId = () => 'uye-' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  const stamp = ids => ids.map(id => ({id,at:new Date().toISOString()}));
+  function progress(member) {
+    const [joined,chosen,complete,paid] = config.profileProgress;
+    const profiles = Object.values(member.profiles);
+    if (member.paid) return paid;
+    if (profiles.some(profile => profile.complete)) return complete;
+    return profiles.length ? chosen : joined;
+  }
+  // What the pages see of a member.
+  function publicView(member) {
+    const {password, ...rest} = copy(member);
+    return {...rest,hasPassword:password !== null,progress:progress(member)};
+  }
+
+  // Codes
+  function sendCode(data,purpose,{channel,value},details = {}) {
+    const previous = data.code;
+    const same = previous && previous.purpose === purpose && previous.value === value;
+    const recent = same ? previous.sent.filter(at => Date.now() - at < 60 * MINUTE) : [];
+    if (recent.length >= CODE.sends) fail('codeLimit');
+    data.code = {purpose,channel,value,attempts:CODE.attempts,sent:[...recent,Date.now()],...details};
+    return codeState(data.code);
+  }
+  const codeState = code => ({
+    purpose:code.purpose,
+    channel:code.channel,
+    to:code.channel === 'phone' ? show.maskedPhone(code.value) : show.maskedEmail(code.value),
+    expiresAt:code.sent.at(-1) + CODE.life,
+    resendAt:code.sent.at(-1) + CODE.resend,
+    attempts:code.attempts
+  });
+  // Any six digits pass here.
+  function useCode(data,purpose,typed) {
+    const code = data.code;
+    if (!code || code.purpose !== purpose || Date.now() > code.sent.at(-1) + CODE.life) fail('codeExpired');
+    if (!code.attempts) fail('codeAttempts');
+    if (data.failing || !/^\d{6}$/.test(typed)) {
+      code.attempts--;
+      fail(code.attempts ? 'codeWrong' : 'codeAttempts',{left:code.attempts});
+    }
+    data.code = null;
+    return code;
+  }
+
+  const member = {
+    // The signed-in member, or null. Does not wait: every page asks for it.
+    async current() {
+      const data = read();
+      const found = data.members.find(item => item.id === data.session);
+      return found ? publicView(found) : null;
+    },
+    // form: firstName, lastName, channel, value, password, marketing, role, approvals
+    signUp:call((data,{password,...form}) => sendCode(data,'signUp',form,{form:{...form,password:fingerprint(password)}})),
+    // Whether the contact already had a member is only told to someone who has its code.
+    confirmSignUp:call((data,typed) => {
+      const {form} = useCode(data,'signUp',typed);
+      if (findBy(data,form)) return {existing:true,channel:form.channel};
+      data.members.push({
+        id:newId(), firstName:form.firstName, lastName:form.lastName, role:form.role, password:form.password,
+        phone:null, email:null, [form.channel]:{value:form.value,verified:true},
+        links:{}, marketing:{[form.channel]:form.marketing}, approvals:stamp(form.approvals),
+        card:null, customer:null, identity:null, address:null, profiles:{}
+      });
+      return {existing:false,channel:form.channel};
+    }),
+    // Wrong password and unknown contact count and answer the same way.
+    signIn:call((data,contact,password) => {
+      const now = Date.now(), key = contact.value;
+      let tries = data.tries[key] || {count:0,until:0};
+      if (tries.until > now) fail('signInLocked');
+      if (tries.until) tries = {count:0,until:0};
+      const found = findBy(data,contact);
+      if (!found && findBy(data,contact,false)) fail('signInUnverified');
+      if (!found || data.failing || found.password !== fingerprint(password)) {
+        tries.count++;
+        if (tries.count >= LOCK.after) tries.until = now + LOCK.time;
+        data.tries[key] = tries;
+        fail(tries.until ? 'signInLocked' : tries.count >= LOCK.warnAt ? 'signInPassword' : 'signIn');
+      }
+      if (found.links.garanti) fail('signInWithGaranti');
+      delete data.tries[key];
+      const channel = found.phone?.verified ? 'phone' : 'email';
+      return sendCode(data,'signIn',{channel,value:found[channel].value},{member:found.id});
+    }),
+    confirmSignIn:call((data,typed) => {
+      data.session = useCode(data,'signIn',typed).member;
+      return publicView(signedIn(data));
+    }),
+    resendCode:call(data => {
+      const {purpose,channel,value,sent,attempts,...details} = data.code || fail('codeExpired');
+      return sendCode(data,purpose,{channel,value},details);
+    }),
+    // A code that was sent before the page was reloaded.
+    async pendingCode(purpose) {
+      const {code} = read();
+      return code && code.purpose === purpose && Date.now() < code.sent.at(-1) + CODE.life ? codeState(code) : null;
+    },
+    // Resolves the same way for every contact. Only the message that is sent differs.
+    requestReset:call((data,contact) => {
+      const found = findBy(data,contact);
+      data.reset = found ? found.id : null;
+      data.message = found ? 'resetLink' : findBy(data,contact,false) ? 'none' : contact.channel === 'phone' ? 'unknownPhone' : 'unknownEmail';
+    }),
+    resetPassword:call((data,password) => {
+      const found = data.members.find(item => item.id === data.reset) || fail('signIn');
+      found.password = fingerprint(password);
+      delete data.tries[found.phone?.value];
+      delete data.tries[found.email?.value];
+      data.reset = data.message = data.session = null;
+    }),
+    signOut:call(data => { data.session = null; }),
+    // hasCard: true or false. wantsOffer: whether the bank may offer one.
+    answerCard:call((data,hasCard,wantsOffer) => {
+      const current = signedIn(data);
+      current.card = hasCard ? 'yes' : wantsOffer ? 'applied' : 'waiting';
+      if (current.card === 'applied') current.lead = 'LD-' + Date.now().toString(36).toUpperCase();
+      return publicView(current);
+    }),
+    // The channel that was not used for membership.
+    addContact:call((data,contact) => {
+      const current = signedIn(data), owner = findBy(data,contact);
+      if (owner && owner !== current) fail('contactTaken');
+      if (!current[contact.channel]?.verified) current[contact.channel] = {value:contact.value,verified:false};
+      return sendCode(data,'contact',contact,{member:current.id});
+    }),
+    confirmContact:call((data,typed) => {
+      const {channel,value} = useCode(data,'contact',typed);
+      const current = signedIn(data);
+      current[channel] = {value,verified:true};
+      return publicView(current);
+    })
+  };
+
+  // Garanti BBVA, Google and Apple. "account" picks which sample account comes back.
+  const provider = {
+    connect:call((data,name,account = 'new') => {
+      if (data.failing) fail(name === 'garanti' ? 'garantiFailed' : 'connection');
+      const given = demoData.accounts[name][account];
+      const linked = data.members.find(item => item.links[name] === given.subject);
+      if (linked) {
+        data.session = linked.id;
+        return {status:'signedIn',member:publicView(linked)};
+      }
+      const owner = findBy(data,{channel:'email',value:given.email}) || (given.phone && findBy(data,{channel:'phone',value:given.phone}));
+      data.connecting = {name,account,member:owner ? owner.id : null};
+      return {status:owner ? 'match' : 'new',account:copy(given)};
+    }),
+    // A known member confirms the link with the password.
+    match:call((data,password) => {
+      const {name,account,member:id} = data.connecting || fail('connection');
+      const found = data.members.find(item => item.id === id), given = demoData.accounts[name][account];
+      if (!found || data.failing || found.password !== fingerprint(password)) fail('signInPassword');
+      if (given.nationalId && found.identity && found.identity.nationalId !== given.nationalId) fail('garantiFailed');
+      found.links[name] = given.subject;
+      data.session = found.id;
+      data.connecting = null;
+      return publicView(found);
+    }),
+    signUp:call((data,{firstName,lastName,marketing,approvals,role}) => {
+      const {name,account} = data.connecting || fail('connection');
+      const given = demoData.accounts[name][account], bank = name === 'garanti';
+      const created = {
+        id:newId(), firstName, lastName, role, password:null,
+        phone:given.phone ? {value:given.phone,verified:true} : null,
+        email:{value:given.email,verified:true},
+        links:{[name]:given.subject}, marketing, approvals:stamp(approvals),
+        // The bank also tells whether there is a credit card.
+        card:bank ? 'yes' : null, customer:bank ? true : null,
+        identity:bank ? {nationalId:given.nationalId,birthDate:given.birthDate,gender:null,source:'garanti'} : null,
+        address:null, profiles:{}
+      };
+      data.members.push(created);
+      data.session = created.id;
+      data.connecting = null;
+      return publicView(created);
+    })
+  };
+
+  const edevlet = {
+    // Comes back from e-Devlet with the identity of the member.
+    identity:call(data => data.failing ? fail('edevletMismatch') : {...demoData.edevlet,source:'edevlet'})
+  };
+
+  // UAVT: the choices of the next level for the levels picked so far, then the code of the address.
+  const address = {
+    async options(path) {
+      let level = demoData.places;
+      for (const name of path) level = Array.isArray(level) ? demoData.units : level[name];
+      return Array.isArray(level) ? [...level] : Object.keys(level);
+    },
+    find:call((data,path) => data.failing ? fail('addressNotFound') : addressOf(path))
+  };
+  function addressOf(path) {
+    const [city,district,quarter,street,building,unit] = path;
+    let sum = 0;
+    for (const letter of path.join('')) sum = (sum * 31 + letter.codePointAt(0)) % 9000000000;
+    return {
+      code:String(1000000000 + sum),
+      text:quarter + ', ' + street + ' No: ' + building + ' D: ' + unit + ', ' + district + ' / ' + city,
+      short:district + ' / ' + city
+    };
+  }
+
+  const bank = {
+    checkIban:call((data,code) => {
+      if (!rules.iban(code)) fail('ibanInvalid');
+      if (data.failing) fail('ibanName');
+    })
+  };
+
+  const profile = {
+    // One profile of each type.
+    choose:call((data,type) => {
+      const current = signedIn(data);
+      if (!TYPES.includes(type)) fail('choose');
+      if (current.profiles[type]?.complete) fail('profileExists');
+      current.profiles[type] ||= {complete:false};
+      current.role = type;
+      return publicView(current);
+    }),
+    // Keeps the answers of one step, so an unfinished profile can be continued.
+    save:call((data,type,fields) => {
+      const current = signedIn(data);
+      for (const [name,value] of Object.entries(fields)) (PERSONAL.includes(name) ? current : current.profiles[type])[name] = value;
+      return publicView(current);
+    }),
+    complete:call((data,type,approvals = []) => {
+      const current = signedIn(data), draft = current.profiles[type];
+      if (data.failing) fail('edevletMismatch');
+      if (draft.licence && data.members.some(other => other !== current && other.profiles.emlakci?.complete && other.profiles.emlakci.licence === draft.licence)) fail('licenceTaken');
+      current.identity.source = 'edevlet';
+      current.approvals.push(...stamp(approvals));
+      Object.assign(draft,{complete:true,at:new Date().toISOString()});
+      return publicView(current);
+    })
+  };
+
+  // For the presenter tools only.
+  const demo = {
+    async state() {
+      const {failing,message,session} = read();
+      return {failing,message,session};
+    },
+    async setFailing(on) { write({...read(),failing:on}); },
+    async enter(id) {
+      const data = read();
+      data.session = id;
+      write(data);
+      return publicView(signedIn(data));
+    },
+    async reset() { try { localStorage.removeItem(KEY); } catch {} }
+  };
+
+  scope.services = {member,provider,edevlet,address,addressOf,bank,profile,demo};
+})(...(typeof window !== 'undefined' ? [window.GK,window.GK] : [module.exports,{...require('../config.js'),...require('../rules.js'),...require('./demo-data.js')}]));

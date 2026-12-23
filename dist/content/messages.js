@@ -27,6 +27,7 @@
     // Draft
     signInLocked:'Şifre 5 kez hatalı girildi. Yeni şifre belirleyin ya da en az 15 dakika sonra tekrar deneyin.',
     signInWithGaranti:'Bu hesap Garanti BBVA ile eşleştirildi. “Garanti BBVA ile devam et” düğmesiyle giriş yapın.',
+    passwordFirst:'Bağlantıyı kaldırmadan önce bir şifre belirleyin. Sonraki girişlerinizi bu şifreyle yaparsınız.',
     signedOut:'Oturumunuz kapandı. Lütfen yeniden giriş yapın.',
     storageOff:'Tarayıcınız bilgileri saklamaya izin vermiyor. Gizli pencereyi kapatıp normal pencerede tekrar deneyin.',
     codeFormat:'Size gelen 6 haneli kodu yazın.',

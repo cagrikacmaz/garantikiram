@@ -31,4 +31,32 @@
       ]
     }
   };
+
+  // Texts that are approved in a pop-up on the forms. "label" is what the approval says after the
+  // name of the text, "version" is stored with the approval.
+  const agreement = ['Taraflar ve konu','Tanımlar','Hizmetin kapsamı','Tarafların hak ve yükümlülükleri','Ücretler ve ödeme','Cayma hakkı','Süre ve fesih','Bildirimler','Uyuşmazlıkların çözümü'];
+  scope.approvals = {
+    kvkk: {...scope.legal.kvkk, label:'’ni okudum, onayladım.', version:'örnek'},
+    'kullanici-sozlesmesi': {...scope.legal['kullanici-sozlesmesi'], label:'’ni okudum, onayladım.', version:'örnek'},
+    // From the product requirements, to be confirmed by the legal team.
+    'ileti-onayi': {
+      title:'İletişim ve Ticari Elektronik İleti Onayı',
+      version:'örnek',
+      sections:[['','Kişisel verilerimin, yürürlükteki mevzuat kapsamında işlenmesini ve tarafıma ürün, hizmet, kampanya, indirim, tanıtım ve bilgilendirme içerikli ticari elektronik iletiler gönderilmesini kabul ediyorum. İletişim tercihlerimi aşağıda belirttiğim kanallar üzerinden onaylıyorum. Vermiş olduğum onayı dilediğim zaman geri alabileceğimi biliyorum.']]
+    },
+    'saglayici-eki': {
+      title:'Google / Apple’dan Alınan Bilgiler Aydınlatma Eki',
+      label:'’ni okudum.',
+      version:'örnek',
+      note:sampleNote,
+      sections:sample(['Alınan bilgiler','Kullanım amacı','Aktarım','Saklama süresi','Haklarınız','Başvuru yolları'])
+    },
+    'emlakci-sozlesmesi': {
+      title:'Emlakçı Uzak Mesafe Hizmet Sözleşmesi',
+      label:'’ni okudum, onaylıyorum.',
+      version:'örnek',
+      note:sampleNote,
+      sections:sample(agreement)
+    }
+  };
 })(typeof window !== 'undefined' ? window.GK : module.exports);

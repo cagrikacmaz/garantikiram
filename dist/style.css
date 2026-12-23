@@ -314,6 +314,7 @@ input[role=switch]:disabled{opacity:.55;cursor:default}
 :is(.entry,.wizard,.welcome) h1{font-size:clamp(2rem,3.1vw,2.85rem);line-height:1.12;margin:0 0 14px}
 .entry-lead{font-size:1.08rem;margin-bottom:26px}
 .entry-photo{position:sticky;top:calc(var(--header) + 32px);min-height:0;height:min(680px,calc(100vh - var(--header) - 64px))}
+.entry-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:51% center;border-radius:22px}
 .entry .bank,.wizard .bank{margin-top:0}
 .or{text-align:center}
 .providers{display:grid;gap:12px}

@@ -104,7 +104,7 @@ function setRole(id){
 }
 
 // Interim page: carry the section the visitor asked for to the role page.
-const wantedSections={guvenceler:'Güvenceleri görmek için rolünü seç.',ucretler:'Ücretleri görmek için rolünü seç.'};
+const wantedSections={guvenceler:'Güvenceleri görmek için rolünüzü seçin.',ucretler:'Ücretleri görmek için rolünüzü seçin.'};
 if(document.body.dataset.page==='how'){
   const wanted=new URLSearchParams(location.search).get('bolum');
   if(Object.hasOwn(wantedSections,wanted||'')){

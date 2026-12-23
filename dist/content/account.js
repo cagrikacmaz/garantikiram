@@ -68,7 +68,7 @@
         ['hesap','Tutarı hesaplayın','Kirayı yazın, ödemelerin dökümünü görün.','{role}/#ucretler'],
         ['shield','Aklınıza takılanlar','Sözleşme, ödeme ve güvence hakkında yanıtlar.','sss/']
       ],
-      complete:'Profilini tamamla',
+      complete:'Profilinizi tamamlayın',
       completeText:'Birkaç kısa adım. İstediğiniz yerde bırakıp sonra devam edebilirsiniz.',
       skip:'Şimdilik atla'
     },

@@ -1,5 +1,5 @@
 'use strict';
-// Words that must not appear in any served file.
+// Words that must not appear in any served file, and the "sen" form: the site says "siz".
 const fs=require('node:fs');
 const path=require('node:path');
 const dist=path.join(__dirname,'..','dist');
@@ -19,7 +19,10 @@ const patterns=[
   ['name of an insurer',/\p{Lu}\p{L}+ Sigorta(?!\p{L})/u],
   // Not the file names, which keep the words of the first version.
   ['e-Kira',/e-kira(?!-)/iu],
-  ['em dash',/\u2014/]
+  ['em dash',/\u2014/],
+  ['sen: verb',/\p{L}(?:(?<!(?<!\p{L})[Vv])ersin|arsın|ırsın|irsin|ursun|ürsün|diğin|dığın|duğun|düğün|tiğin|tığın)(?!\p{L})/u],
+  ['sen: possessive',/(?<!\p{L})(?:[Pp]rofilini|[Rr]olünü|[Kk]iranı|[Kk]iran|[Dd]epozitonu|[Ss]özleşmeni|[Pp]ortföyünü|[Kk]iracını|[Ee]mlakçını|[Kk]iracın|[Kk]artınla|[Dd]ilersen|[Ii̇İ]stersen)(?!\p{L})/u],
+  ['sen: request',/(?<![\p{L}-])(?:gör|öde|seç|incele|izle)(?=[<.,;'’ ]|$)/u]
 ];
 function findings(text){
   const small=lower(text);
@@ -29,7 +32,8 @@ function findings(text){
 // The check itself: it has to catch what it is for and leave other words alone.
 const samples=[
   ['Kira KONTRATI',true],['30.000 TL',true],['30.000TL',true],['30.000 ₺',true],['HTML, TLS, ATL',false],
-  ['Örnek Sigorta ile',true],['Kira Güvence Sigortası',false],['Kiracı olarak başla',true],['E-DEVLET ÜZERİNDEN ONAY',true],['30.000,00 TRY',false]
+  ['Örnek Sigorta ile',true],['Kira Güvence Sigortası',false],['Kiracı olarak başla',true],['E-DEVLET ÜZERİNDEN ONAY',true],['30.000,00 TRY',false],
+  ['Kiranı kartınla öde',true],['Onayları takip edersin.',true],['Kiranızı kartınızla ödeyin',false],['kiranız çekilsin',false],['hata versin',false],['Adımları gör</a>',true]
 ];
 for(const [text,expected] of samples){
   if(findings(text).length>0!==expected){console.error('The check is wrong for: '+text);process.exit(1);}

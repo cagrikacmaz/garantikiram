@@ -64,7 +64,7 @@ function myAccount(member){
   $('#profile-list').innerHTML=all.map(type=>{
     const own=member.profiles[type], name=roles[type].name;
     const head=icon(roles[type].icon)+'<h3>'+name+'</h3>';
-    if(own?.complete)return '<div class="profile-card">'+head+'<p class="state done">Hazır</p><details><summary>Bilgileri gör</summary><div class="specs">'+specs(profileDetails(type,member))+'</div></details></div>';
+    if(own?.complete)return '<div class="profile-card">'+head+'<p class="state done">Hazır</p><details><summary>Bilgileri görün</summary><div class="specs">'+specs(profileDetails(type,member))+'</div></details></div>';
     return '<div class="profile-card">'+head+'<p class="state">'+(own?'Yarım kaldı':'Henüz oluşturulmadı')+'</p><p>'+account.profile[type]+'</p><a class="text-link" href="'+root+'profil/?tur='+type+'">'+(own?'Devam et':'Profil Oluştur')+'</a></div>';
   }).join('');
 

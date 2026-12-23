@@ -112,7 +112,7 @@ function rolePage(id){
       benefits:role.benefits.map(text=>'<li>'+icon('tick')+text+'</li>').join(''),
       guarantees:accordions(role.guarantees,true),
       // Policies are for the owner and the tenant only.
-      insuranceLink:id==='emlakci'?'':'        <button class="text-link" data-insurance>Sigorta sitesine geç</button>\n',
+      insuranceLink:id==='emlakci'?'':'        <button class="text-link" data-insurance>Sigorta sitesine geçin</button>\n',
       sideImage:config.roles[side].banner,
       sideAlt:attr(config.roles[side].bannerAlt),
       feeFigure:fill(role.fee.figure),
@@ -130,7 +130,7 @@ const how=root=>({
   content:'pages/how',
   page:'how',
   title:'Nasıl çalışır? | GarantiKiram',
-  description:'Kiracı, Emlakçı ya da Ev Sahibi: rolünü seç, GarantiKiram’ın adımlarını, güvencelerini ve ücretlerini kendi açından gör.',
+  description:'Kiracı, Emlakçı ya da Ev Sahibi: rolünüzü seçin, GarantiKiram’ın adımlarını, güvencelerini ve ücretlerini kendi açınızdan görün.',
   roleCards:roleIds.map(id=>'<a class="role-card" data-role-card href="'+root+id+'/">'+icon(roles[id].icon)+'<strong>'+roles[id].name+' için</strong><span>'+roles[id].card+'</span>'+icon('ileri')+'</a>').join('')
 });
 

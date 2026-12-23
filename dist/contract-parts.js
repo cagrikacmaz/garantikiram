@@ -23,7 +23,7 @@ const statusTag=contract=>{
   return tag(transfer?contractTexts.transferStatuses[status==='sent'?otherSide(contract):status==='cancelled'?cancelled.reason:status]:contractTexts.statuses[status]);
 };
 const linkButton=(path,text,style='btn')=>'<a class="'+style+'" href="'+root+path+'">'+text+'</a>';
-const emptyState=([title,text],extra='')=>'<div class="empty"><strong>'+title+'</strong><p>'+text+'</p>'+extra+'</div>';
+const emptyState=([title,text])=>'<div class="empty"><strong>'+title+'</strong><p>'+text+'</p></div>';
 
 // Looks for an Emlakçı in the list. none: called when nothing was found, with the typed text.
 const agentSearch={

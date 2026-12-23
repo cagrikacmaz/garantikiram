@@ -1,0 +1,33 @@
+  <section class="wrap block entry">
+    <div class="entry-form">
+      {{noscript}}
+      <div data-step="form">
+        <h1 tabindex="-1">Şifremi unuttum</h1>
+        <p class="notice warning" id="locked" hidden></p>
+        <p class="entry-lead">Cep telefonunuzu ya da e-posta adresinizi yazın. Yeni şifre belirlemeniz için size bir bağlantı gönderelim.</p>
+        <form id="reset" novalidate>
+{{contact}}          <p class="form-error" role="alert" hidden></p>
+          <button class="btn">Bağlantıyı gönder</button>
+          <p class="fine"><a class="text-link" href="{{root}}giris/">Girişe dön</a></p>
+        </form>
+      </div>
+      <div data-step="sent" hidden>
+        <h1 tabindex="-1">Mesajınızı kontrol edin</h1>
+        <p class="notice" id="reset-sent"></p>
+{{message}}        <div class="actions"><a class="btn" href="{{root}}giris/">Girişe dön</a></div>
+      </div>
+      <div data-step="password" hidden>
+        <h1 tabindex="-1">Yeni şifrenizi belirleyin</h1>
+        <form id="new-password" novalidate>
+{{password}}{{repeat}}          <p class="form-error" role="alert" hidden></p>
+          <button class="btn">Şifreyi kaydet</button>
+        </form>
+      </div>
+      <div data-step="done" hidden>
+        <span class="done-mark"><svg class="ic" aria-hidden="true"><use href="#tick"/></svg></span>
+        <h1 tabindex="-1">Şifreniz değişti</h1>
+        <p class="entry-lead">Tüm oturumlar kapatıldı. Yeni şifrenizle giriş yapabilirsiniz.</p>
+        <a class="btn" href="{{root}}giris/">Giriş yap</a>
+      </div>
+    </div>
+{{photo}}  </section>

@@ -1,0 +1,28 @@
+  <section class="wrap block" data-for-member hidden>
+    <div class="welcome">
+      <div class="welcome-text">
+        <h1 tabindex="-1" id="greeting"></h1>
+        <div class="welcome-role" aria-live="polite">
+          <p class="role-now"><svg class="ic" aria-hidden="true"><use id="role-icon" href="#anahtar"/></svg><strong id="role-name"></strong></p>
+          <p id="role-pitch"></p>
+        </div>
+        <div class="other-roles" role="group" aria-labelledby="other-roles-label">
+          <p id="other-roles-label">{{otherRoles}}</p>
+{{roleButtons}}        </div>
+        <div class="welcome-next">
+          <label for="welcome-progress">Hesabınız <span id="progress-text"></span> tamamlandı</label>
+          <progress id="welcome-progress" max="100" value="0"></progress>
+          <p>{{completeText}}</p>
+          <div class="actions">
+            <a class="btn" id="complete" href="{{root}}profil/">{{complete}}</a>
+            <button class="btn outline" data-skip>{{skip}}</button>
+          </div>
+        </div>
+      </div>
+      <div class="film" id="film"></div>
+    </div>
+    <h2 class="welcome-title">Önce biraz bakmak isterseniz</h2>
+    <div class="role-cards guides" id="guides"></div>
+    <aside class="campaign" aria-labelledby="campaign-title"><svg class="ic" aria-hidden="true"><use href="#card"/></svg><div><h2 id="campaign-title">{{campaignTitle}}</h2><p>{{campaignText}}</p></div></aside>
+  </section>
+  <noscript><section class="wrap block">{{noscript}}</section></noscript>

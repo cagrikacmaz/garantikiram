@@ -13,6 +13,7 @@ const {faq}=require('../dist/content/faq.js');
 const {guide}=require('../dist/content/guide.js');
 const {legal}=require('../dist/content/legal.js');
 const {cookies}=require('../dist/content/cookies.js');
+const accountPages=require('./account-pages.cjs');
 
 const read=file=>fs.readFileSync(path.join(base,file),'utf8').replace(/\r\n/g,'\n');
 const template=name=>read('templates/'+name+'.html').replace(/\n$/,'');
@@ -173,14 +174,6 @@ const legalPage=item=>()=>({
   sections:(item.intro?'<p>'+item.intro+'</p>':'')+sections(item.sections)
 });
 
-const soon=(title,heading,description)=>()=>({
-  content:'pages/soon',
-  page:'soon',
-  title:title+' | GarantiKiram',
-  description,
-  heading
-});
-
 const pages=[
   ['',home],
   ['nasil-calisir',how],
@@ -189,8 +182,7 @@ const pages=[
   ...guide.map(item=>['rehber/'+item.slug,article(item)]),
   ['sss',questions],
   ...Object.entries(legal).map(([slug,item])=>[slug,legalPage(item)]),
-  ['uye-ol',soon('Üye Ol','Üyelik bir sonraki önizlemede açılıyor','GarantiKiram üyelik ekranı bir sonraki önizlemede açılıyor.')],
-  ['giris',soon('Giriş Yap','Giriş bir sonraki önizlemede açılıyor','GarantiKiram giriş ekranı bir sonraki önizlemede açılıyor.')]
+  ...accountPages({roles,roleIds,icon,attr})
 ];
 
 function render(folder,build){
@@ -201,11 +193,12 @@ function render(folder,build){
   const current=on=>on?' aria-current="page"':'';
   const vars={
     root,
+    presenter:'',
     ...page,
     description:attr(page.description),
     bodyRole:page.role?' data-role="'+page.role+'"':'',
     preload:(page.preload||[]).map(file=>'  <link rel="preload" as="image" href="'+root+file+'">\n').join(''),
-    scripts:['config.js','format.js',...(page.scripts||[]),'content/panels.js','content/cookies.js','site.js'].map(file=>'  <script src="'+root+file+'" defer></script>\n').join(''),
+    scripts:['config.js','format.js','rules.js',...(page.scripts||[]),'content/panels.js','content/cookies.js','services/demo-data.js','services/mock.js','site.js',...(page.pageScripts||[])].map(file=>'  <script src="'+root+file+'" defer></script>\n').join(''),
     navHow:onRole?'#nasil-calisir':root+'nasil-calisir/',
     navCover:onRole?'#guvenceler':root+'nasil-calisir/?bolum=guvenceler',
     navFees:onRole?'#ucretler':root+'nasil-calisir/?bolum=ucretler',

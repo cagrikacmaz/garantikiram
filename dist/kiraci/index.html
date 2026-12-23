@@ -13,10 +13,13 @@
   <link rel="stylesheet" href="../style.css">
   <script src="../config.js" defer></script>
   <script src="../format.js" defer></script>
+  <script src="../rules.js" defer></script>
   <script src="../fees.js" defer></script>
   <script src="../content/messages.js" defer></script>
   <script src="../content/panels.js" defer></script>
   <script src="../content/cookies.js" defer></script>
+  <script src="../services/demo-data.js" defer></script>
+  <script src="../services/mock.js" defer></script>
   <script src="../site.js" defer></script>
 </head>
 <body id="ana-sayfa" data-root="../" data-page="role" data-role="kiraci">
@@ -60,11 +63,14 @@
       <a href="#ucretler">Ücretler</a>
       <a href="../rehber/">Kira Rehberi</a>
       <a href="../sss/">SSS</a>
-      <a class="btn mobile-only" href="../uye-ol/">Üye Ol</a>
+      <a class="btn mobile-only" data-guest href="../uye-ol/">Üye Ol</a>
+      <a class="btn mobile-only" data-unfinished hidden href="../profil/">Profilini tamamla</a>
     </nav>
     <div class="account">
-      <a class="login" href="../giris/"><svg class="ic"><use href="#user"/></svg><span>Giriş Yap</span></a>
-      <a class="btn signup" href="../uye-ol/">Üye Ol</a>
+      <a class="login" data-guest href="../giris/"><svg class="ic"><use href="#user"/></svg><span>Giriş Yap</span></a>
+      <a class="login" data-member hidden href="../hesabim/"><svg class="ic"><use href="#user"/></svg><span>Hesabım</span></a>
+      <a class="btn signup" data-guest href="../uye-ol/">Üye Ol</a>
+      <a class="btn signup" data-unfinished hidden href="../profil/">Profilini tamamla</a>
       <button class="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><svg class="ic"><use href="#menu"/></svg></button>
     </div>
   </div>
@@ -150,7 +156,7 @@
    </div>
    <div><strong>GarantiKiram</strong><button data-panel="about">Hakkımızda</button><a href="#nasil-calisir">Nasıl çalışır?</a><a href="#guvenceler">Güvenceler</a></div>
    <div><strong>Bilgi merkezi</strong><a href="#ucretler">Ücret hesaplama</a><a href="../rehber/">Kira rehberi</a><a href="../sss/">Sıkça sorulan sorular</a></div>
-   <div><strong>Hesabım</strong><a href="../uye-ol/">Üye ol</a><a href="../giris/">Giriş yap</a></div>
+   <div><strong>Hesabım</strong><a data-guest href="../uye-ol/">Üye ol</a><a data-guest href="../giris/">Giriş yap</a><a data-member hidden href="../hesabim/">Hesabıma git</a><button data-member data-sign-out hidden>Güvenli çıkış</button></div>
   </div>
   <div class="foot-legal"><a href="../kvkk/">KVKK Aydınlatma Metni</a><a href="../kullanici-sozlesmesi/">Kullanıcı Sözleşmesi</a><a href="../cerez-politikasi/">Çerez Politikası</a><button data-cookies="manage">Çerez Tercihleri</button></div>
   <div class="foot-bottom"><span>© 2026 GarantiKiram</span><span>Arayüz önizlemesi. Gerçek üyelik veya ödeme işlemi yapılmaz.</span></div>

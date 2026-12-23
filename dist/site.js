@@ -1,7 +1,7 @@
 'use strict';
 const $ = (sel, ctx=document) => ctx.querySelector(sel);
 const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
-const {config, money, percent, roles, panels, insurancePanel, cookies, messages} = window.GK;
+const {config, money, percent, roles, panels, insurancePanel, cookies, messages, services} = window.GK;
 const root = document.body.dataset.root;
 const icon = id => '<svg class="ic" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const digits = new Intl.NumberFormat('tr-TR', {maximumFractionDigits:0});
@@ -43,6 +43,18 @@ const arrival=(()=>{
     setRole(role){record.role=role;store.write(key,record)}
   };
 })();
+
+// The header and the footer follow the session.
+const session=services.member.current();
+session.then(member=>{
+  $$('[data-guest]').forEach(node=>node.hidden=Boolean(member));
+  $$('[data-member]').forEach(node=>node.hidden=!member);
+  $$('[data-unfinished]').forEach(node=>node.hidden=!member || Object.values(member.profiles).some(profile=>profile.complete));
+});
+$$('[data-sign-out]').forEach(button=>button.onclick=async()=>{
+  await services.member.signOut();
+  location.href=root;
+});
 
 const menu = $('#nav');
 const burger = $('.burger');

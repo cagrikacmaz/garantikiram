@@ -1,0 +1,34 @@
+  <section class="wrap block entry">
+    <div class="entry-form">
+      {{noscript}}
+      <div data-step="form">
+        <h1 tabindex="-1">GarantiKiram’a üye olun</h1>
+        <p class="entry-lead">Adınız, bir iletişim bilgisi ve şifre yeterli. T.C. kimlik numaranız bu aşamada istenmez.</p>
+{{providers}}        <form id="sign-up" novalidate>
+          <div class="inputs">
+{{names}}          </div>
+          <div class="field">
+            <p class="label" id="channel-label">Nasıl üye olmak istersiniz?</p>
+            <div class="switcher" role="group" aria-labelledby="channel-label">
+              <button type="button" data-channel="phone" aria-pressed="true">Cep telefonu ile</button>
+              <button type="button" data-channel="email" aria-pressed="false">E-posta ile</button>
+            </div>
+          </div>
+{{phone}}{{email}}{{password}}{{repeat}}          <div class="approvals">
+{{approvals}}          </div>
+          <p class="form-error" role="alert" hidden></p>
+          <button class="btn">Üye ol</button>
+          <p class="fine">Zaten üye misiniz? <a class="text-link" href="{{root}}giris/">Giriş yapın</a></p>
+        </form>
+      </div>
+      <div data-step="code" hidden>
+        <h1 tabindex="-1">Kodu yazın</h1>
+{{code}}      </div>
+      <div data-step="done" hidden>
+        <span class="done-mark"><svg class="ic" aria-hidden="true"><use href="#tick"/></svg></span>
+        <h1 tabindex="-1" id="joined"></h1>
+        <p class="entry-lead">Şimdi doğruladığınız bilgi ve şifrenizle giriş yapabilirsiniz.</p>
+        <a class="btn" href="{{root}}giris/">Giriş yap</a>
+      </div>
+    </div>
+{{photo}}  </section>

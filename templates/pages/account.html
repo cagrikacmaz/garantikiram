@@ -1,0 +1,24 @@
+  <section class="wrap block my-account" data-for-member hidden>
+    <div class="page-head">
+      <h1 id="greeting"></h1>
+    </div>
+    <div class="account-top">
+      <div class="progress-card">
+        <label for="account-progress">Hesabınız <span id="progress-text"></span> tamamlandı</label>
+        <progress id="account-progress" max="100" value="0"></progress>
+        <p id="next-text"></p>
+        <a class="btn" id="next-link" href="{{root}}profil/"></a>
+      </div>
+      <div class="contract-card">
+        <h2>Kira sözleşmesi</h2>
+        <p>Henüz sözleşmeniz yok.</p>
+        <button class="btn outline" id="start-contract">Kira Sözleşmesi Oluştur</button>
+      </div>
+    </div>
+    <h2>Profilleriniz</h2>
+    <div class="profile-list" id="profile-list"></div>
+    <h2>Hesap bilgileriniz</h2>
+    <div class="specs" id="account-details"></div>
+    <p class="fine"><button class="text-link" data-sign-out>Güvenli çıkış</button></p>
+  </section>
+  <noscript><section class="wrap block">{{noscript}}</section></noscript>

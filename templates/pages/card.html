@@ -1,0 +1,23 @@
+  <section class="wrap block entry" data-for-member hidden>
+    <div class="entry-form">
+      <div data-step="question">
+        <h1 tabindex="-1">{{question}}</h1>
+        <p class="entry-lead">{{cardNote}}</p>
+        <div class="answers"><button class="btn" data-card="yes">Evet</button><button class="btn outline" data-card="no">Hayır</button></div>
+        <p class="form-error" role="alert" hidden></p>
+      </div>
+      <div data-step="offer" hidden>
+        <h1 tabindex="-1">{{offer}}</h1>
+        <p class="entry-lead">{{cardOnlyTenant}}</p>
+        <div class="answers"><button class="btn" data-offer="yes">Evet</button><button class="btn outline" data-offer="no">Hayır</button></div>
+        <p class="form-error" role="alert" hidden></p>
+        <p class="fine"><button class="text-link" data-back>Geri</button></p>
+      </div>
+      <div data-step="result" hidden>
+        <h1 tabindex="-1">Yanıtınız kaydedildi</h1>
+        <p class="notice" id="card-result"></p>
+        <a class="btn" href="{{root}}hosgeldin/">Devam et</a>
+      </div>
+    </div>
+{{photo}}  </section>
+  <noscript><section class="wrap block">{{noscript}}</section></noscript>

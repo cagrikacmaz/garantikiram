@@ -211,6 +211,13 @@
       data.connecting = null;
       return publicView(found);
     }),
+    // Without a password there would be no way left to sign in.
+    disconnect:call((data,name) => {
+      const current = signedIn(data);
+      if (current.password === null) fail('passwordFirst');
+      delete current.links[name];
+      return publicView(current);
+    }),
     signUp:call((data,{firstName,lastName,marketing,approvals,role}) => {
       const {name,account} = data.connecting || fail('connection');
       const given = demoData.accounts[name][account], bank = name === 'garanti';

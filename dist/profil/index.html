@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hesabımı Tamamla | GarantiKiram</title>
+  <meta name="description" content="Kiracı, Ev Sahibi ya da Emlakçı profilinizi adım adım oluşturun.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="../assets/ikon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="../assets/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../config.js" defer></script>
+  <script src="../format.js" defer></script>
+  <script src="../rules.js" defer></script>
+  <script src="../content/roles.js" defer></script>
+  <script src="../content/messages.js" defer></script>
+  <script src="../content/legal.js" defer></script>
+  <script src="../content/account.js" defer></script>
+  <script src="../content/panels.js" defer></script>
+  <script src="../content/cookies.js" defer></script>
+  <script src="../services/demo-data.js" defer></script>
+  <script src="../services/mock.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="../account.js" defer></script>
+  <script src="../profile.js" defer></script>
+  <script src="../presenter.js" defer></script>
+</head>
+<body id="ana-sayfa" data-root="../" data-page="profile">
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <symbol id="ev" viewBox="0 0 24 24"><path d="M3.3 10.6a2.5 2.5 0 0 1 .9-1.9l6.6-5.3a2 2 0 0 1 2.4 0l6.6 5.3a2.5 2.5 0 0 1 .9 1.9v8.6a1.9 1.9 0 0 1-1.9 1.9H15v-6a1.1 1.1 0 0 0-1.1-1.1h-3.8A1.1 1.1 0 0 0 9 15.1v6H5.2a1.9 1.9 0 0 1-1.9-1.9Z"/></symbol>
+  <symbol id="anahtar" viewBox="0 0 24 24"><path d="M10 11a6.1 6.1 0 1 1 3 3L11 16H8v3H5.5v2.2H2.8v-3.1Z"/><circle cx="16.8" cy="7.1" r="1.2"/></symbol>
+  <symbol id="canta" viewBox="0 0 24 24"><rect x="2.3" y="6.8" width="19.4" height="13.4" rx="2.1"/><path d="M8 6.8V4.6C8 3.7 8.6 3 9.6 3h4.8c1 0 1.6.7 1.6 1.6v2.2M2.4 11.7c6.3 2.4 12.9 2.4 19.2 0M12 12.5v2.8"/></symbol>
+  <symbol id="ileri" viewBox="0 0 24 24"><path d="M4.5 12h15m-5.5-5.5L19.5 12 14 17.5"/></symbol>
+  <symbol id="hesap" viewBox="0 0 24 24"><rect x="4.2" y="2" width="15.6" height="20" rx="2.3"/><path d="M8.3 6.3h7.4M8.3 10.5h.1m3.6 0h.1m3.6 0h.1M8.3 14.2h.1m3.6 0h.1m3.6 0h.1M8.3 18h.1m3.6 0h.1m3.6 0h.1"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.3" r="4.1"/><path d="M4 20.6v-1.5c0-3.2 3.2-5.2 8-5.2s8 2 8 5.2v1.5"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4.8 12.7 4.6 4.6L19.7 6.8"/></symbol>
+  <symbol id="add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="page" viewBox="0 0 24 24"><path d="M13.5 2.5H6.8a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10.4a2 2 0 0 0 2-2V8.2Zm0 0v5.7h5.7M8.5 12h7M8.5 16h5"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9.3h20M6.1 15h3.5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8.1 3.2v6.3c0 4.5-3.1 8.1-8.1 10.5-5-2.4-8.1-6-8.1-10.5V5.2Z"/><path d="m8.5 11.5 2.4 2.4 4.8-5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ </defs>
+</svg>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<section class="cookie-band" id="cookie-band" aria-label="Çerez onayı" hidden>
+  <div class="wrap">
+    <p>Size daha iyi bir deneyim sunmak için çerezler kullanıyoruz. Zorunlu çerezler sitenin çalışması için gereklidir; diğer çerezleri onayınızla kullanırız. Ayrıntılı bilgi için <a href="../cerez-politikasi/">Çerez Politikası</a>’nı inceleyebilirsiniz.</p>
+    <div class="cookie-actions">
+      <button class="btn outline" data-cookies="accept">Tümünü kabul et</button>
+      <button class="btn outline" data-cookies="reject">Tümünü reddet</button>
+      <button class="btn outline" data-cookies="manage">Tercihleri yönet</button>
+    </div>
+  </div>
+</section>
+<header class="topbar">
+  <div class="wrap top-inner">
+    <a class="brand" href="../" aria-label="GarantiKiram ana sayfa">
+      <span>Garanti<b>Kiram</b></span><small>Güvenli Kira, Kolay Yaşam</small>
+    </a>
+    <nav id="nav" aria-label="Ana menü">
+      <a href="../nasil-calisir/">Nasıl Çalışır?</a>
+      <a href="../nasil-calisir/?bolum=guvenceler">Güvenceler</a>
+      <a href="../nasil-calisir/?bolum=ucretler">Ücretler</a>
+      <a href="../rehber/">Kira Rehberi</a>
+      <a href="../sss/">SSS</a>
+      <a class="btn mobile-only" data-guest href="../uye-ol/">Üye Ol</a>
+      <a class="btn mobile-only" data-unfinished hidden href="../profil/">Profilini tamamla</a>
+    </nav>
+    <div class="account">
+      <a class="login" data-guest href="../giris/"><svg class="ic"><use href="#user"/></svg><span>Giriş Yap</span></a>
+      <a class="login" data-member hidden href="../hesabim/"><svg class="ic"><use href="#user"/></svg><span>Hesabım</span></a>
+      <a class="btn signup" data-guest href="../uye-ol/">Üye Ol</a>
+      <a class="btn signup" data-unfinished hidden href="../profil/">Profilini tamamla</a>
+      <button class="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><svg class="ic"><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="icerik">
+<details class="presenter">
+  <summary><span>Sunum araçları<small>Canlı sitede görünmez</small></span></summary>
+  <div class="presenter-body">
+    <div><p>Hesap değiştir</p><button type="button" data-demo-enter="elif">Elif Kaya<small>Kiracı</small></button><button type="button" data-demo-enter="hikmet">Hikmet Aydın<small>Ev Sahibi</small></button><button type="button" data-demo-enter="derya">Derya Şahin<small>Emlakçı</small></button></div>
+    <div><button type="button" data-demo-fill hidden>Bu ekranı örnek bilgiyle doldur</button><label><input type="checkbox" role="switch" data-demo-failing>Doğrulamalar hata versin</label><button type="button" data-demo-reset>Demo verisini sıfırla</button></div>
+  </div>
+</details>
+  <section class="wrap block wizard" data-for-member hidden>
+    <div class="wizard-head" id="wizard-head" hidden>
+      <p><strong id="wizard-role"></strong><span id="wizard-count"></span></p>
+      <progress id="wizard-progress" max="1" value="0" aria-labelledby="wizard-role wizard-count"></progress>
+    </div>
+    <div data-step="type" hidden>
+      <div class="step-head"><h1 tabindex="-1">Hangi profili oluşturmak istersiniz?</h1><p class="entry-lead">Her türden bir profil oluşturabilirsiniz. Diğerlerini sonra da ekleyebilirsiniz.</p></div>
+      <div class="options"><button type="button" class="choice" data-type="kiraci"><svg class="ic" aria-hidden="true"><use href="#anahtar"/></svg><span>Kiracı<small>Davetiyelerinizi yanıtlayın, kiranızı kredi kartıyla ödeyin.</small></span></button><button type="button" class="choice" data-type="emlakci"><svg class="ic" aria-hidden="true"><use href="#canta"/></svg><span>Emlakçı<small>Kira sözleşmesi başlatın, portföyünüzü ve komisyonunuzu izleyin.</small></span></button><button type="button" class="choice" data-type="evsahibi"><svg class="ic" aria-hidden="true"><use href="#ev"/></svg><span>Ev Sahibi<small>Mülkünüzü ekleyin, kira sözleşmesi oluşturup Kiracınızı davet edin.</small></span></button></div>
+      <p class="form-error" role="alert" hidden></p>
+    </div>
+    <form data-step="kind" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">Kiralama türünüz hangisi?</h1></div>
+          <div class="field" role="radiogroup" id="tenant-kind" aria-labelledby="tenant-kind-label" aria-describedby="tenant-kind-error"><p class="label" id="tenant-kind-label">Kiracı türü</p><div class="options"><label class="choice"><input type="radio" name="tenant-kind" value="bireysel"><span>Bireysel Kiralama<small>Evi kendi adınıza kiralıyorsunuz.</small></span></label><label class="choice"><input type="radio" name="tenant-kind" value="kurumsal"><span>Kurumsal Kiralama<small>Sözleşme şirket adına yapılacak.</small></span></label></div><p class="field-error" id="tenant-kind-error" hidden></p></div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <form data-step="identity" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">Kimlik bilgileriniz</h1><p class="entry-lead">e-Devlet ile doldurabilir ya da kendiniz yazabilirsiniz.</p></div>
+          <div class="known" id="identity-known" hidden><div class="specs"></div><button type="button" class="text-link" id="identity-change">Bilgileri değiştir</button></div>
+          <div class="fields" id="identity-typed">
+          <button type="button" class="bank" id="edevlet"><svg class="ic" aria-hidden="true"><use href="#shield"/></svg><span><strong>e-Devlet ile giriş</strong><small>Bilgileriniz otomatik dolar</small></span><svg class="ic" aria-hidden="true"><use href="#ileri"/></svg></button>
+          <p class="or">ya da kendiniz yazın</p>
+          <div class="field"><label for="national-id">T.C. kimlik numarası</label><input class="input" type="text" id="national-id" inputmode="numeric" maxlength="11" autocomplete="off" aria-describedby="national-id-error"><p class="field-error" id="national-id-error" hidden></p></div>
+          <div class="field" role="group" id="birth" aria-labelledby="birth-label" aria-describedby="birth-error"><p class="label" id="birth-label">Doğum tarihi</p><div class="date"><div class="field"><label for="birth-day">Gün</label><select id="birth-day"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></div><div class="field"><label for="birth-month">Ay</label><select id="birth-month"><option value="">--</option><option value="1">Ocak</option><option value="2">Şubat</option><option value="3">Mart</option><option value="4">Nisan</option><option value="5">Mayıs</option><option value="6">Haziran</option><option value="7">Temmuz</option><option value="8">Ağustos</option><option value="9">Eylül</option><option value="10">Ekim</option><option value="11">Kasım</option><option value="12">Aralık</option></select></div><div class="field"><label for="birth-year">Yıl</label><select id="birth-year"><option value="">--</option></select></div></div><p class="field-error" id="birth-error" hidden></p></div>
+          </div>
+          <div class="field" role="radiogroup" id="gender" aria-labelledby="gender-label" aria-describedby="gender-error"><p class="label" id="gender-label">Cinsiyet</p><div class="options"><label class="choice"><input type="radio" name="gender" value="Kadın"><span>Kadın</span></label><label class="choice"><input type="radio" name="gender" value="Erkek"><span>Erkek</span></label></div><p class="field-error" id="gender-error" hidden></p></div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <form data-step="contacts" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">İletişim bilgileriniz</h1></div>
+          <div class="specs" id="contacts-known"></div>
+          <div class="field"><label for="add-phone">Cep telefonu</label><input class="input" type="text" id="add-phone" inputmode="tel" autocomplete="tel" maxlength="17" placeholder="05XX XXX XX XX" data-phone aria-describedby="add-phone-note add-phone-error"><small id="add-phone-note">Bu numaraya doğrulama kodu göndereceğiz.</small><p class="field-error" id="add-phone-error" hidden></p></div>
+          <div class="field"><label for="add-email">E-posta</label><input class="input" type="text" id="add-email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="ornek@eposta.com" aria-describedby="add-email-note add-email-error"><small id="add-email-note">Bu adrese doğrulama kodu göndereceğiz.</small><p class="field-error" id="add-email-error" hidden></p></div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Kod gönder</button><button type="button" class="text-link" data-later="contacts">Sonra ekle</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <div data-step="code" hidden>
+        <div class="step-head"><h1 tabindex="-1">Kodu yazın</h1></div>
+        <p class="entry-lead" id="code-sent"></p>
+        <p class="demo-note">Önizlemede mesaj gönderilmez, 6 haneli her kod geçer. <button type="button" class="text-link" data-demo-code>Kodu doldur</button></p>
+        <form id="code-form" novalidate>
+          <div class="field"><label for="code">6 haneli kod</label><input class="input code" type="text" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-describedby="code-time code-error"><small id="code-time"></small><p class="field-error" id="code-error" hidden></p></div>
+          <p class="form-error" role="alert" hidden></p>
+          <button class="btn">Doğrula</button>
+          <p class="fine"><button type="button" class="text-link" id="resend" disabled>Yeni kod gönder</button></p>
+          <p class="fine"><button type="button" class="text-link" data-back>Geri</button></p>
+        </form>
+    </div>
+    <form data-step="home" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">Adresiniz</h1><p class="entry-lead">Yaşadığınız adresi sırayla seçin.</p></div>
+          <div class="address" role="group" id="home-address" aria-label="Adres" aria-describedby="home-address-error"><div class="field"><label for="home-address-0">İl</label><select id="home-address-0"><option value="">Seçin</option></select></div><div class="field"><label for="home-address-1">İlçe</label><select id="home-address-1"><option value="">Seçin</option></select></div><div class="field"><label for="home-address-2">Mahalle</label><select id="home-address-2"><option value="">Seçin</option></select></div><div class="field"><label for="home-address-3">Cadde / sokak</label><select id="home-address-3"><option value="">Seçin</option></select></div><div class="field"><label for="home-address-4">Bina (dış kapı no)</label><select id="home-address-4"><option value="">Seçin</option></select></div><div class="field"><label for="home-address-5">Bağımsız bölüm (iç kapı no)</label><select id="home-address-5"><option value="">Seçin</option></select></div><p class="field-error" id="home-address-error" hidden></p><p class="verified" id="home-address-found" role="status" hidden></p></div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <form data-step="property" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">Kiraya vereceğiniz mülk</h1><p class="entry-lead">Mülkün adresini sırayla seçin.</p></div>
+          <div class="address" role="group" id="property-address" aria-label="Adres" aria-describedby="property-address-error"><div class="field"><label for="property-address-0">İl</label><select id="property-address-0"><option value="">Seçin</option></select></div><div class="field"><label for="property-address-1">İlçe</label><select id="property-address-1"><option value="">Seçin</option></select></div><div class="field"><label for="property-address-2">Mahalle</label><select id="property-address-2"><option value="">Seçin</option></select></div><div class="field"><label for="property-address-3">Cadde / sokak</label><select id="property-address-3"><option value="">Seçin</option></select></div><div class="field"><label for="property-address-4">Bina (dış kapı no)</label><select id="property-address-4"><option value="">Seçin</option></select></div><div class="field"><label for="property-address-5">Bağımsız bölüm (iç kapı no)</label><select id="property-address-5"><option value="">Seçin</option></select></div><p class="field-error" id="property-address-error" hidden></p><p class="verified" id="property-address-found" role="status" hidden></p></div>
+          <div class="field" role="radiogroup" id="authority" aria-labelledby="authority-label" aria-describedby="authority-error"><p class="label" id="authority-label">Yukarıda bilgilerini girdiğim mülkün</p><div class="options"><label class="choice"><input type="radio" name="authority" value="tapu"><span>Tapu/hisse sahibiyim.</span></label><label class="choice"><input type="radio" name="authority" value="vekalet"><span>Kiralanması için vekaletnamem var.</span></label></div><p class="field-error" id="authority-error" hidden></p></div>
+          <div class="field" id="document-field" hidden><label for="document">Vekaletname (PDF ya da fotoğraf)</label><input class="input file" type="file" id="document" accept=".pdf,image/*" aria-describedby="document-note document-error"><small id="document-note">Önizlemede dosya yüklenmez, yalnızca adı saklanır.</small><p class="field-error" id="document-error" hidden></p></div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-later="property">Mülkü sonra ekle</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <form data-step="company" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">Şirketiniz</h1></div>
+          <div class="field" role="radiogroup" id="company-type" aria-labelledby="company-type-label" aria-describedby="company-type-error"><p class="label" id="company-type-label">Şirket türü</p><div class="options"><label class="choice"><input type="radio" name="company-type" value="sahis"><span>Şahıs şirketi</span></label><label class="choice"><input type="radio" name="company-type" value="tuzel"><span>Tüzel şirket</span></label></div><p class="field-error" id="company-type-error" hidden></p></div>
+          <div class="field"><label for="company-name">Şirket unvanı / işletme adı</label><input class="input" type="text" id="company-name" autocomplete="organization" aria-describedby="company-name-error"><p class="field-error" id="company-name-error" hidden></p></div>
+          <div id="licence-field">
+          <div class="field"><label for="licence">Yetki belgesi no</label><input class="input" type="text" id="licence" inputmode="numeric" maxlength="7" autocomplete="off" aria-describedby="licence-note licence-error"><small id="licence-note">Taşınmaz ticareti yetki belgenizdeki 7 haneli numara.</small><p class="field-error" id="licence-error" hidden></p></div>
+          </div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <form data-step="tax" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">Vergi bilgileri</h1></div>
+          <div class="field"><label for="tax-office">Vergi dairesi</label><input class="input" type="text" id="tax-office" autocomplete="off" aria-describedby="tax-office-error"><p class="field-error" id="tax-office-error" hidden></p></div>
+          <div class="field"><label for="tax-number">Vergi no</label><input class="input" type="text" id="tax-number" inputmode="numeric" maxlength="10" autocomplete="off" aria-describedby="tax-number-error"><p class="field-error" id="tax-number-error" hidden></p></div>
+          <div id="mersis-field">
+          <div class="field"><label for="mersis">MERSİS no</label><input class="input" type="text" id="mersis" inputmode="numeric" maxlength="16" autocomplete="off" aria-describedby="mersis-error"><p class="field-error" id="mersis-error" hidden></p></div>
+          </div>
+          <div class="field"><label for="accounting-email">Muhasebe e-postası (isteğe bağlı)</label><input class="input" type="text" id="accounting-email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="accounting-email-error"><p class="field-error" id="accounting-email-error" hidden></p></div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <form data-step="office" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">İşletme adresi</h1><p class="entry-lead">Adresi sırayla seçin.</p></div>
+          <div class="address" role="group" id="office-address" aria-label="Adres" aria-describedby="office-address-error"><div class="field"><label for="office-address-0">İl</label><select id="office-address-0"><option value="">Seçin</option></select></div><div class="field"><label for="office-address-1">İlçe</label><select id="office-address-1"><option value="">Seçin</option></select></div><div class="field"><label for="office-address-2">Mahalle</label><select id="office-address-2"><option value="">Seçin</option></select></div><div class="field"><label for="office-address-3">Cadde / sokak</label><select id="office-address-3"><option value="">Seçin</option></select></div><div class="field"><label for="office-address-4">Bina (dış kapı no)</label><select id="office-address-4"><option value="">Seçin</option></select></div><div class="field"><label for="office-address-5">Bağımsız bölüm (iç kapı no)</label><select id="office-address-5"><option value="">Seçin</option></select></div><p class="field-error" id="office-address-error" hidden></p><p class="verified" id="office-address-found" role="status" hidden></p></div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <form data-step="iban" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1"><span id="iban-title"></span></h1><p class="entry-lead"><span id="iban-text"></span></p></div>
+          <div class="field"><label for="iban">IBAN</label><input class="input" type="text" id="iban" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="TR00 0000 0000 0000 0000 0000 00" aria-describedby="iban-error"><p class="field-error" id="iban-error" hidden></p></div>
+          <p class="verified" id="iban-verified" role="status" hidden></p>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">IBAN’ı doğrula</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <form data-step="declarations" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">Onaylarınız</h1></div>
+          <div class="approvals">
+            <div><div class="approval"><input type="checkbox" id="approve-agency" data-approve="emlakci-sozlesmesi" aria-label="Emlakçı Uzak Mesafe Hizmet Sözleşmesi’ni okudum, onaylıyorum." aria-describedby="approve-agency-error"><p><button type="button" class="text-link" data-read="approve-agency">Emlakçı Uzak Mesafe Hizmet Sözleşmesi’ni</button><label for="approve-agency"> okudum, onaylıyorum.</label></p></div><p class="field-error" id="approve-agency-error" hidden></p></div>
+          </div>
+          <p class="notice">Portföyümdeki taşınmazlar için Türkiye Borçlar Kanunu m.520’ye uygun şekilde yetki aldığımı beyan ederim. Yetki kontrolüm için gerektiğinde e-Devlet üzerinden kontrol yapılmasına açık rıza veriyorum.</p>
+          <div class="field" role="radiogroup" id="declaration" aria-labelledby="declaration-label" aria-describedby="declaration-error"><p class="label" id="declaration-label">Bu beyanı onaylıyor musunuz?</p><div class="options"><label class="choice"><input type="radio" name="declaration" value="yes"><span>Onaylıyorum</span></label><label class="choice"><input type="radio" name="declaration" value="no"><span>Kabul etmiyorum</span></label></div><p class="field-error" id="declaration-error" hidden></p></div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <form data-step="bank" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">Banka bilgileriniz</h1></div>
+          <div class="field" role="radiogroup" id="customer" aria-labelledby="customer-label" aria-describedby="customer-error"><p class="label" id="customer-label">Garanti BBVA müşterisi misiniz?</p><div class="options"><label class="choice"><input type="radio" name="customer" value="yes"><span>Evet</span></label><label class="choice"><input type="radio" name="customer" value="no"><span>Hayır</span></label></div><p class="field-error" id="customer-error" hidden></p></div>
+          <div class="field" role="radiogroup" id="has-card" aria-labelledby="has-card-label" aria-describedby="has-card-error"><p class="label" id="has-card-label">Kredi kartı kullanıyor musunuz?</p><div class="options"><label class="choice"><input type="radio" name="has-card" value="yes"><span>Evet</span></label><label class="choice"><input type="radio" name="has-card" value="no"><span>Hayır</span></label></div><p class="field-error" id="has-card-error" hidden></p></div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <form data-step="summary" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">Bilgilerinizi kontrol edin</h1><p class="entry-lead">Beyanınız esastır ve e-Devlet ile doğrulanır.</p></div>
+          <div class="summary" id="summary"></div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Profili oluştur</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <div data-step="done" hidden>
+      <span class="done-mark"><svg class="ic" aria-hidden="true"><use href="#tick"/></svg></span>
+      <div class="step-head"><h1 tabindex="-1" id="done-title"></h1><p class="entry-lead" id="done-text"></p></div>
+      <div class="actions"><a class="btn" data-account-link>Hesabıma git</a><button type="button" class="btn outline" id="another">Başka profil ekle</button></div>
+    </div>
+    <p class="wizard-skip" id="wizard-skip" hidden><button class="text-link" data-skip>Kaydet, sonra tamamla</button></p>
+  </section>
+  <noscript><section class="wrap block"><noscript><p class="notice">Bu sayfa JavaScript ile çalışır. Tarayıcınızda JavaScript’i açıp sayfayı yenileyin.</p></noscript></section></noscript>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="foot-top">
+   <div>
+    <a class="brand" href="../"><span>Garanti<b>Kiram</b></span><small>Güvenli Kira, Kolay Yaşam</small></a>
+    <p>Garanti Kiram Elektronik Ticaret Hizmetleri A.Ş.</p>
+   </div>
+   <div><strong>GarantiKiram</strong><button data-panel="about">Hakkımızda</button><a href="../nasil-calisir/">Nasıl çalışır?</a><a href="../nasil-calisir/?bolum=guvenceler">Güvenceler</a></div>
+   <div><strong>Bilgi merkezi</strong><a href="../nasil-calisir/?bolum=ucretler">Ücret hesaplama</a><a href="../rehber/">Kira rehberi</a><a href="../sss/">Sıkça sorulan sorular</a></div>
+   <div><strong>Hesabım</strong><a data-guest href="../uye-ol/">Üye ol</a><a data-guest href="../giris/">Giriş yap</a><a data-member hidden href="../hesabim/">Hesabıma git</a><button data-member data-sign-out hidden>Güvenli çıkış</button></div>
+  </div>
+  <div class="foot-legal"><a href="../kvkk/">KVKK Aydınlatma Metni</a><a href="../kullanici-sozlesmesi/">Kullanıcı Sözleşmesi</a><a href="../cerez-politikasi/">Çerez Politikası</a><button data-cookies="manage">Çerez Tercihleri</button></div>
+  <div class="foot-bottom"><span>© 2026 GarantiKiram</span><span>Arayüz önizlemesi. Gerçek üyelik veya ödeme işlemi yapılmaz.</span></div>
+ </div>
+</footer>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="sheet">
+    <button class="icon-btn" id="dismiss" aria-label="Kapat"><svg class="ic"><use href="#close"/></svg></button>
+    <div class="dialog-body"></div>
+  </div>
+</dialog>
+</body>
+</html>

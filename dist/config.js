@@ -7,8 +7,8 @@
     siteUrl:'https://cagrikacmaz.github.io/garantikiram/v2/',
     // Off while this is a preview: every page asks search engines to stay away.
     searchEngines:false,
-    // Shares of the amount they apply to. The POS rate is not final yet.
-    rates: { service:.012, vat:.20, pos:.03 },
+    // Shares of the amount they apply to: the Hak Ediş, and the VAT on it and on the commission.
+    rates: { service:.01, vat:.20 },
     flags: {
       socialLogin:true,
       garantiLogin:true,

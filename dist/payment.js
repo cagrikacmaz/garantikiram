@@ -9,7 +9,7 @@ function info(options){
   const {quote:q,payday,payer}=contract;
   $('#info-lead').textContent=contract.property.text+' için ilk ödemeniz.';
   $('#info-table').innerHTML=feeTable(q,{share:'kiraci',total:'Genel Toplam'});
-  $('#info-monthly').innerHTML='Sonraki aylarda her ayın '+onDay(payday)+' kartınızdan <strong>'+money(q.monthlyPayment)+'</strong> çekilir. Bu tutar kira'+(payer==='evsahibi'?'':', GarantiKiram Hakedişi payınız')+' ve banka komisyonundan oluşur.'+(payer==='evsahibi'?' GarantiKiram Hakedişini Ev Sahibi öder.':'');
+  $('#info-monthly').innerHTML='Sonraki aylarda her ayın '+onDay(payday)+' kartınızdan <strong>'+money(q.monthlyPayment)+'</strong> çekilir. '+(payer==='evsahibi'?'GarantiKiram Hak Edişini Ev Sahibi öder.':'Bu tutar kira ile GarantiKiram Hak Edişi payınızdan oluşur.');
   showScreen('info',options);
   offerFill('info');
 }
@@ -18,14 +18,13 @@ screenOf('info').onsubmit=e=>{e.preventDefault();approve()};
 function approve(options){
   const {quote:q,start,end,payday}=contract;
   $('#approve-total').innerHTML=specs(totalRows(q));
-  $('#order-text').textContent=fillText(contractTexts.standingOrder,{start:show.date(start),end:show.date(end),day:onDay(payday)});
+  $('#approve-order').values={start:show.date(start),end:show.date(end),day:onDay(payday)};
   showScreen('approve',options);
   offerFill('approve',()=>['approve-order','approve-right','approve-texts'].forEach(id=>$('#'+id).checked=true));
 }
 screenOf('approve').onsubmit=e=>{
   e.preventDefault();
-  const ticked=id=>[id,$('#'+id).checked?'':messages.tick];
-  if(!valid([ticked('approve-order'),ticked('approve-right'),approvalField('approve-texts')]))return;
+  if(!valid(['approve-order','approve-right','approve-texts'].map(approvalField)))return;
   submitting(e.target,async()=>{
     contract=await services.payment.approve(contract.id,['duzenli-odeme','cayma','on-bilgilendirme','mesafeli-hizmet']);
     await cardScreen();

@@ -1,8 +1,8 @@
 // The second half of the simulated services: rental contracts, invitations, cards, payments,
 // properties and notices. Works on the data of mock.js and follows the same rules.
-(function (scope, {config, show, demoData, contractRules, depositAllowed, mock}) {
+(function (scope, {config, show, demoData, contractRules, mock}) {
   const {call,look,fail,signedIn,activeRole,publicView,sendCode,codeState,useCode,stamp,copy} = mock;
-  const {limits,endDate,dueDates,rolesOf,ownerShares,quoteOf,canReactivate,nextStep,correctable,correctionGoesTo} = contractRules;
+  const {limits,endDate,dueDates,rolesOf,ownerShares,quoteOf,hasDeposit,depositFault,canReactivate,nextStep,correctable,correctionGoesTo} = contractRules;
   const {addressOf} = scope.services;
   const DAY = 24 * 60 * 60 * 1000;
   const iso = (time = Date.now()) => new Date(time).toISOString();
@@ -38,9 +38,9 @@
   }
 
   // The rent can become lower than the deposit or the commission that is already there.
-  const depositFits = ({deposit,rent}) => depositAllowed(deposit.amount ?? rent * deposit.months,rent);
   const commissionFits = ({commission,rent}) => !(commission > rent);
-  const priced = contract => contract.payer && contract.rent && contract.deposit && depositFits(contract) && commissionFits(contract);
+  const priced = contract => contract.payer && contract.rent && contract.deposit && !depositFault(contract) && commissionFits(contract);
+  const approvedBy = (contract,role,id) => contract.approvals.some(item => item.id === id && item.role === role);
 
   // What happened, for the history of the contract and for the notices of the other parties.
   const note = (contract,key,role,values) => { contract.history.push({key,role,at:iso(),...values}); };
@@ -183,10 +183,10 @@
     create:call((data,id,approvals) => {
       const draft = created(data,id,'draft'), owner = draft.creator === 'evsahibi', {kiraci,emlakci,evsahibi} = draft.parties;
       if (!draft.property || !kiraci || !evsahibi || !draft.start || !draft.months || !draft.payday || !draft.rent || !draft.deposit || emlakci && !draft.commission) fail('contractMissing');
-      if (!depositFits(draft)) fail('depositTooHigh');
+      if (depositFault(draft)) fail(depositFault(draft));
       if (emlakci && !commissionFits(draft)) fail('commissionTooHigh');
       if (!draft.payer) fail('payerNeeded');
-      if (owner && !approvals.includes('depozito')) fail('depositApproval');
+      if (owner && hasDeposit(draft) && !approvals.includes('depozito')) fail('depositApproval');
       if (owner && ownerShares(draft) && !approvals.includes('cekilme')) fail('withdrawalApproval');
       const others = running(data,draft);
       if (owner) for (const other of others) if (other.status !== 'payment' && roleIn(other,signedIn(data))) cancel(data,other,'replaced','evsahibi');
@@ -238,11 +238,16 @@
       tell(data,sent,[extension.by],yes ? 'extended' : 'notExtended',sent.creator);
       return view(sent,sent.creator);
     }),
-    // Accepted: everyone approves again. Refused: what was sent stays.
-    answerCorrection:call((data,id,accept) => {
+    // Accepted: everyone approves again. Refused: what was sent stays. approvals: the deposit text,
+    // when the contract had no deposit before and the Ev Sahibi has not approved it yet.
+    answerCorrection:call((data,id,accept,approvals = []) => {
       const {contract:open,role} = mine(data,id), request = open.correction;
       if (open.status !== 'correction' || request.to !== role) fail('contractMoved');
       const {by,field,value} = request;
+      if (accept && field === 'deposit' && role === 'evsahibi' && hasDeposit({deposit:value}) && !approvedBy(open,role,'depozito')) {
+        if (!approvals.includes('depozito')) fail('depositApproval');
+        open.approvals.push(...stamp(approvals).map(item => ({...item,role})));
+      }
       open.corrections.push({...request,accepted:accept,answeredAt:iso()});
       open.correction = null;
       open.status = 'sent';
@@ -250,7 +255,7 @@
         open[field] = value;
         if (field === 'rent') {
           open.commission = Math.min(open.commission,value);
-          if (open.deposit.amount && !depositAllowed(open.deposit.amount,value)) open.deposit = {months:3};
+          if (depositFault(open)) open.deposit = {months:3};
         }
         inviteAgain(open);
       }
@@ -259,7 +264,7 @@
       tell(data,open,accept ? rolesOf(open) : [by],accept ? 'corrected' : 'notCorrected',role,{field});
       return view(open,role);
     }),
-    // The Ev Sahibi who created the contract approves the own part of the Hakediş at the end.
+    // The Ev Sahibi who created the contract approves the own part of the Hak Ediş at the end.
     approveShare:call((data,id,approvals) => {
       const {contract:open,role} = mine(data,id);
       if (nextStep(open,role) !== 'share') fail('contractMoved');
@@ -319,8 +324,8 @@
       const {found,party} = answering(data,id,role), member = signedIn(data), other = roleIn(found,member);
       if (other && other !== role) fail('oneRole');
       if (!member.profiles[role]?.complete) fail('inviteProfile');
-      if (role === 'evsahibi' && !approvals.includes('depozito')) fail('depositApprovalInvited');
-      if (role === 'evsahibi' && ownerShares(found) && !approvals.includes('hakedis-payi')) fail('shareApproval');
+      if (role === 'evsahibi' && hasDeposit(found) && !approvals.includes('depozito')) fail('depositApprovalInvited');
+      if (role === 'evsahibi' && ownerShares(found) && !approvals.includes('hak-edis-payi')) fail('shareApproval');
       Object.assign(party,{member:member.id,state:'approved',at:iso()});
       if (role === 'emlakci') party.licence = member.profiles.emlakci.licence;
       if (role === 'evsahibi') {
@@ -353,7 +358,7 @@
       if (since(1)) fail('correctionToday');
       if (since(7) >= limits.correctionsPerWeek) fail('correctionWeek');
       if (field === 'commission' && value > found.rent) fail('commissionTooHigh');
-      if (field === 'deposit' && !depositAllowed(value.amount ?? found.rent * value.months,found.rent)) fail('depositTooHigh');
+      if (field === 'deposit' && depositFault({deposit:value,rent:found.rent})) fail(depositFault({deposit:value,rent:found.rent}));
       found.status = 'correction';
       found.correction = {by:role,to:correctionGoesTo(found,field),field,value,note:text,at:iso()};
       party.state = 'correction';
@@ -461,7 +466,7 @@
   };
 
   // The document of a completed contract. Here the page is printed by the browser, the real service
-  // returns a file. GarantiKiram Hakedişi is not part of the contract, so it is left out.
+  // returns a file. GarantiKiram Hak Edişi is not part of the contract, so it is left out.
   const documents = {
     get:look((data,id) => {
       const {contract:done,role} = mine(data,id);
@@ -563,5 +568,5 @@
 })(...(typeof window !== 'undefined' ? [window.GK,window.GK] : [module.exports,(() => {
   const core = require('./mock.js');
   module.exports.services = core.services;
-  return {...require('../config.js'),...require('../rules.js'),...require('../fees.js'),...require('../contract.js'),...require('./demo-data.js'),mock:core.mock};
+  return {...require('../config.js'),...require('../rules.js'),...require('../contract.js'),...require('./demo-data.js'),mock:core.mock};
 })()]));

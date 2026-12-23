@@ -11,9 +11,9 @@
   const maxDepositMonths = 3;
 
   // rent: monthly rent
-  // depositMonths: 1, 2 or 3. depositAmount replaces it when the amount is typed in.
+  // depositMonths: 0 to 3, 0 when there is no deposit. depositAmount replaces it when it is typed in.
   // commission: agent commission without VAT, 0 when there is no agent
-  // payer: who pays the GarantiKiram Hakedişi, 'kiraci', 'evsahibi' or 'yari'
+  // payer: who pays the GarantiKiram Hak Edişi, 'kiraci', 'evsahibi' or 'yari'
   function quote({ rent, depositMonths, depositAmount, commission = 0, payer }, rates = defaults) {
     if (!(payer in tenantShares)) throw new RangeError('payer');
     const deposit = depositAmount ?? rent * depositMonths;
@@ -28,28 +28,26 @@
     const monthlyService = round(round(rent * rates.service) * (1 + rates.vat));
     const monthly = split(monthlyService, tenantShares[payer]);
 
-    const beforePos = round(deposit + rent + fee.total + first.tenant);
-    const pos = round(beforePos * rates.pos);
     return {
       rent, deposit,
       commission:fee.net, commissionVat:fee.vat, commissionTotal:fee.total,
       serviceNet, serviceVat, service,
       ownerService:first.owner, tenantService:first.tenant,
       monthlyService, ownerMonthlyService:monthly.owner, tenantMonthlyService:monthly.tenant,
-      beforePos, pos,
-      firstPayment:round(beforePos + pos),
-      monthlyPayment:round((rent + monthly.tenant) * (1 + rates.pos)),
+      firstPayment:round(deposit + rent + fee.total + first.tenant),
+      monthlyPayment:round(rent + monthly.tenant),
       ownerFirstRent:round(rent - first.owner),
       ownerMonthlyRent:round(rent - monthly.owner)
     };
   }
-  // The tenant pays the commission. It is one month's rent at most and carries no Hakediş.
+  // The tenant pays the commission. It is one month's rent at most and carries no Hak Ediş.
   function agentFee(commission, rent, rates = defaults) {
     const net = Math.min(rent, Math.max(0, commission));
     const vat = round(net * rates.vat);
     return { net, vat, total:round(net + vat) };
   }
-  const depositAllowed = (amount, rent) => amount > 0 && amount <= rent * maxDepositMonths;
+  // No deposit is allowed. A typed amount has to be above 0, which the forms check.
+  const depositAllowed = (amount, rent) => amount >= 0 && amount <= rent * maxDepositMonths;
 
   Object.assign(scope, { quote, agentFee, depositAllowed });
 })(...(typeof window !== 'undefined' ? [window.GK, window.GK.config.rates] : [module.exports, require('./config.js').config.rates]));

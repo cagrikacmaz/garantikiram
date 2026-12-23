@@ -9,7 +9,7 @@ function headingOf({status,parties}){
     draft:'Sözleşme bilgileri tamamlanmadı', ready:'Davetiyeler henüz gönderilmedi',
     sent:approved.length>1?listText(approved)+' onayladı':'Davetiyeler gönderildi',
     correction:'Düzeltme istendi', payment:'Tüm taraflar onayladı', done:'Kira sözleşmeniz hazır',
-    cancelled:'Sözleşme süreci iptal edildi', expired:'Davetiyenin süresi doldu', ended:'Kira sözleşmesi sona erdi'
+    cancelled:'Sözleşme süreci iptal edildi', expired:'Davetiyenin süresi doldu', ended:'GarantiKiram hizmeti iptal edildi'
   }[status];
 }
 // From the requirements: who is still expected, in smaller type under the heading.
@@ -41,15 +41,23 @@ const actions={
   },
   correct(contract){
     const {by,field,value,note}=contract.correction;
+    // A deposit where there was none: the text about it is read and approved with this answer.
+    const depositText=field==='deposit' && contract.me==='evsahibi' && hasDeposit({deposit:value}) && !contract.approvals.some(({id,role})=>id==='depozito' && role==='evsahibi');
     statusAction.innerHTML=actionBox(contractTexts.fields[field]+' için düzeltme istendi','<div class="specs">'+specs([
       ['İsteyen',roleName(by)+', '+escaped(contract.parties[by].name)],['Şu anki',valueText(field,contract[field],contract)],['Önerilen',valueText(field,value,contract)],...(note?[['Not',escaped(note)]]:[])
-    ])+'</div><p>Kabul ederseniz sözleşme güncellenir ve davetli taraflar yeniden onaylar. Kabul etmezseniz gönderdiğiniz bilgiler geçerli kalır.</p>',actionButton('yes','Kabul et')+actionButton('no','Kabul etme','text-link'));
-    $('#yes').onclick=e=>act(e.currentTarget,()=>services.contract.answerCorrection(contract.id,true));
+    ])+'</div><p>Kabul ederseniz sözleşme güncellenir ve davetli taraflar yeniden onaylar. Kabul etmezseniz gönderdiğiniz bilgiler geçerli kalır.</p>'+(depositText?'<p>Depozito alınacağı için “Kabul et” düğmesi önce Depozito Onay Metni’ni açar.</p>':''),actionButton('yes','Kabul et')+actionButton('no','Kabul etme','text-link'));
+    $('#yes').onclick=e=>{
+      const button=e.currentTarget, box=$('#approve-deposit');
+      const accept=()=>act(button,()=>services.contract.answerCorrection(contract.id,true,depositText?['depozito']:[]));
+      if(!depositText)return accept();
+      box.onchange=accept;
+      openApproval(box);
+    };
     $('#no').onclick=e=>act(e.currentTarget,()=>services.contract.answerCorrection(contract.id,false));
   },
   reactivate(contract){
     const until=new Date(new Date(contract.expiredAt).getTime()+limits.reactivate*86400000).toISOString();
-    statusAction.innerHTML=actionBox('Sözleşmeyi yeniden açın','<p>Sözleşme numarası ve bilgiler aynı kalır. Taraflara yeni davetiye gider. '+dayText(until)+' tarihine kadar bir kez yapabilirsiniz.</p><div class="specs">'+specs([...termRows(contract).slice(3),...moneyRows(contract),['GarantiKiram Hakedişi',contractTexts.payers[contract.payer]]])+'</div>',actionButton('yes','Yeniden etkinleştir'));
+    statusAction.innerHTML=actionBox('Sözleşmeyi yeniden açın','<p>Sözleşme numarası ve bilgiler aynı kalır. Taraflara yeni davetiye gider. '+dayText(until)+' tarihine kadar bir kez yapabilirsiniz.</p><div class="specs">'+specs([...termRows(contract).slice(3),...moneyRows(contract),['GarantiKiram Hak Edişi',contractTexts.payers[contract.payer]]])+'</div>',actionButton('yes','Yeniden etkinleştir'));
     $('#yes').onclick=async e=>{
       const button=e.currentTarget;
       button.setAttribute('aria-busy','true');
@@ -70,7 +78,7 @@ const actions={
       e.preventDefault();
       if(!shareGiven())return formError(shareForm,messages.shareApproval);
       submitting(shareForm,async()=>{
-        draw(await services.contract.approveShare(contract.id,['hakedis-payi','cayma-evsahibi','on-bilgilendirme','mesafeli-hizmet']));
+        draw(await services.contract.approveShare(contract.id,shareApprovals));
         scrollTo({top:0,behavior:'instant'});
       });
     };
@@ -85,7 +93,7 @@ function draw(contract){
   const {status,me,mine,next,quote:q,invites,history:events,correction,deadline,parties,creator}=contract;
   // The invited party answers on the page of the invitation.
   if(next==='answer')return location.replace(root+stepPage(contract));
-  const reason=['cancelled','expired'].includes(status)?closedText(contract):'';
+  const reason=['cancelled','expired','ended'].includes(status)?closedText(contract):'';
   statusHead.innerHTML='<div class="contract-top">'+statusTag(contract)+'<span>'+roleName(me)+' olarak</span></div><h1 tabindex="-1">'+headingOf(contract)+'</h1><p class="entry-lead">'+placeOf(contract)+'</p>'+(reason?'<p>'+reason+'</p>':'')+waitingLines(contract)+
     (correction && next==='waitCorrection'?'<p>'+roleName(correction.by)+' '+contractTexts.fields[correction.field].toLocaleLowerCase('tr')+' için düzeltme istedi. '+roleName(correction.to)+' yanıtladığında süreç devam eder.</p>':'')+
     (next==='waitPayment'?'<p>'+contractTexts.next.waitPayment[0]+'</p>':'');

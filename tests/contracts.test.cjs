@@ -86,7 +86,7 @@ const tests={
   async 'what a contract needs'(){
     await demo.enter('hikmet','evsahibi');
     const {id,payer}=await contract.start('evsahibi');
-    assert.equal(payer,null,'nobody is chosen to pay the Hakediş');
+    assert.equal(payer,null,'nobody is chosen to pay the Hak Ediş');
     await refuses(contract.create(id,ownerApprovals),'contractMissing');
     await contract.save(id,{...answers(),payer:null});
     await refuses(contract.create(id,ownerApprovals),'payerNeeded');
@@ -234,7 +234,7 @@ const tests={
     await openedBy('hikmet',id,'evsahibi');
     await refuses(invitation.approve(id,'evsahibi',[]),'depositApprovalInvited');
     await refuses(invitation.approve(id,'evsahibi',['depozito']),'shareApproval');
-    await invitation.approve(id,'evsahibi',['depozito','hakedis-payi']);
+    await invitation.approve(id,'evsahibi',['depozito','hak-edis-payi']);
     assert.equal(await state(id),'sent','the payment waits for everyone');
     await openedBy('elif',id,'kiraci');
     await invitation.correct(id,'kiraci',{field:'commission',value:20000});
@@ -242,7 +242,7 @@ const tests={
     await contract.answerCorrection(id,true);
     await demo.enter('hikmet','evsahibi');
     assert.equal((await contract.get(id)).next,'answer','everyone approves again after a correction');
-    await invitation.approve(id,'evsahibi',['depozito','hakedis-payi']);
+    await invitation.approve(id,'evsahibi',['depozito','hak-edis-payi']);
     await demo.enter('elif');
     await invitation.approve(id,'kiraci',[]);
     await payment.approve(id,tenantApprovals);

@@ -34,6 +34,7 @@ function nextPage(member){
   if(open)return stepPage(open);
   return member.active==='kiraci'?'hesabim/?bolum=bildirimler':'kira-sozlesmesi/';
 }
+const fillText=(text,values)=>text.replace(/\{(\w+)\}/g,(whole,key)=>key in values?values[key]:whole);
 const escaped=text=>String(text).replace(/[&<>"]/g,letter=>'&#'+letter.charCodeAt(0)+';');
 const messageOf=error=>{
   if(!messages[error.code])throw error;
@@ -118,13 +119,14 @@ const passwordFields=()=>{
 const nameFields=()=>[['first-name',$('#first-name').value.trim()?'':messages.firstName],['last-name',$('#last-name').value.trim()?'':messages.lastName]];
 
 // Legal texts: the box ticks itself once the text was read to its end and approved. A box can
-// stand for several texts, which are then read one after the other.
+// stand for several texts, which are then read one after the other. box.values: what the page
+// fills into the text.
 function openApproval(box,wanted){
   const names=box.dataset.approve.split(' '), done=box.approved||=new Set();
   const name=wanted||names.find(other=>!done.has(other))||names[0];
   const {title,note,intro,sections}=approvals[name];
   openPanel('Yasal metin',title,'<div class="legal-text" tabindex="0" role="region" aria-labelledby="dialog-title">'+
-    (note?'<p><strong>'+note+'</strong></p>':'')+(intro?'<p>'+intro+'</p>':'')+sections.map(([heading,text])=>(heading?'<h3>'+heading+'</h3>':'')+'<p>'+text+'</p>').join('')+
+    (note?'<p><strong>'+note+'</strong></p>':'')+(intro?'<p>'+intro+'</p>':'')+sections.map(([heading,text])=>(heading?'<h3>'+heading+'</h3>':'')+'<p>'+fillText(text,box.values||{})+'</p>').join('')+
     '</div><p class="fine" id="read-state" role="status">Onaylamak için metnin sonuna kadar kaydırın.</p><button class="btn" id="approve" disabled>Okudum, onaylıyorum</button>');
   const text=$('.legal-text',dialog), approve=$('#approve');
   const check=()=>{

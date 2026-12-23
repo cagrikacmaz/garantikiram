@@ -47,7 +47,7 @@ async function details(options){
   $('#details-lead').textContent=contract.invitedBy+' sizi '+roleName(me)+' olarak davet ediyor. Bilgileri inceleyip yanıtlayın.';
   $('#details').innerHTML=part('Taraflar',partyRows(contract))+part('Taşınmaz',[...propertyRows(contract),...conditionRows(contract)])+part('Kira ve süre',[...termRows(contract),...moneyRows(contract)])+
     part('Şartlar',[...contract.terms.map(id=>[contractTexts.terms[id],contractTexts.termPending]),...(contract.ownTerm?[['Ek şart',escaped(contract.ownTerm)]]:[])])+
-    part('GarantiKiram Hakedişi',[['Ödeyen',contractTexts.payers[payer]],...(me==='kiraci'?[['İlk ödemeniz',q.firstPayment],['Aylık ödemeniz',q.monthlyPayment]]:me==='evsahibi'?ownerRows(q).slice(-2):[['Komisyonunuz (KDV dahil)',q.commissionTotal]])]);
+    part('GarantiKiram Hak Edişi',[['Ödeyen',contractTexts.payers[payer]],...(me==='kiraci'?[['İlk ödemeniz',q.firstPayment],['Aylık ödemeniz',q.monthlyPayment]]:me==='evsahibi'?ownerRows(q).slice(-2):[['Komisyonunuz (KDV dahil)',q.commissionTotal]])]);
   $('#details-fees').innerHTML=feeTable(q);
   const days=daysLeft(deadline);
   $('#deadline').innerHTML='Yanıt için son gün '+dayText(deadline)+(days?', '+days+' gün kaldı.':'.')+(me==='kiraci'?extension?(extension.state==='asked'?' Ek süre talebiniz yanıt bekliyor.':''):' <button type="button" class="text-link" id="extend">Ek süre iste</button>':'');
@@ -95,26 +95,30 @@ function needAccount(){
 }
 $('[data-back]',screenOf('account')).onclick=()=>history.back();
 
-// The Ev Sahibi confirms the property and the deposit text, and the own part of the Hakediş.
+// The Ev Sahibi confirms the property, the deposit text when there is a deposit, and the own part
+// of the Hak Ediş.
 function ownerForms(){
   const {profiles}=signedIn;
   $('#owner-lead').textContent='Kira bu hesaba yatar: '+show.iban(profiles.evsahibi.iban);
+  $('#approve-deposit').closest('.approval').parentElement.hidden=!hasDeposit(contract);
   $('#share').hidden=!contract.ownerShares;
   if(contract.ownerShares)showShare(contract);
   showScreen('owner');
   offerFill('owner',()=>{
-    $('#owner-property').checked=$('#approve-deposit').checked=true;
+    $('#owner-property').checked=true;
+    $('#approve-deposit').checked=hasDeposit(contract);
     if(contract.ownerShares)fillShare();
   });
 }
 screenOf('owner').onsubmit=e=>{
   e.preventDefault();
-  if(!valid([['owner-property',$('#owner-property').checked?'':messages.tick],['approve-deposit',$('#approve-deposit').checked?'':messages.depositApprovalInvited]]))return;
+  const deposit=hasDeposit(contract);
+  if(!valid([approvalField('owner-property'),['approve-deposit',!deposit || $('#approve-deposit').checked?'':messages.depositApprovalInvited]]))return;
   if(contract.ownerShares && !shareGiven())return formError(e.target,messages.shareApproval);
   submitting(e.target,async()=>{
     const {properties=[]}=signedIn.profiles.evsahibi, {path}=contract.property;
     if(!properties.some(({address})=>address.join()===path.join()))signedIn=await services.property.add('evsahibi',{address:path,authority:'tapu'});
-    await approve(['davet-onayi','depozito',...(contract.ownerShares?['hakedis-payi','cayma-evsahibi','on-bilgilendirme','mesafeli-hizmet']:[])]);
+    await approve(['davet-onayi','mulk-beyani',...(deposit?['depozito']:[]),...(contract.ownerShares?shareApprovals:[])]);
   });
 };
 $('[data-back]',screenOf('owner')).onclick=()=>history.back();
@@ -146,7 +150,7 @@ screenOf('correct').onsubmit=e=>{
   const other=field==='deposit' && months==='other', typed=other || ['rent','commission'].includes(field);
   const value=field==='payer'?payer:field==='deposit'?(other?{amount}:{months:Number(months)}):amount;
   const same=JSON.stringify(value)===JSON.stringify(contract[field]);
-  const tooHigh=field==='commission' && amount>contract.rent?messages.commissionTooHigh:other && amount && !depositAllowed(amount,contract.rent)?messages.depositTooHigh:'';
+  const tooHigh=field==='commission' && amount>contract.rent?messages.commissionTooHigh:other && amount?messages[depositFault({deposit:value,rent:contract.rent})]||'':'';
   if(!valid([
     ['correct-deposit',field!=='deposit' || months?same && !other?messages.correctionSame:'':messages.choose],
     ['correct-payer',field!=='payer' || payer?same?messages.correctionSame:'':messages.choose],

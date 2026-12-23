@@ -148,7 +148,7 @@ const steps={
       ['T.C. kimlik no',identity.nationalId],
       ['Doğum tarihi',show.date(identity.birthDate)],
       ['Cinsiyet',identity.gender],
-      ['Kaynak',{edevlet:'<em>e-Devlet ile doğrulandı</em>',garanti:'Garanti BBVA',typed:'Beyan'}[identity.source]]
+      ['Kaynak',{garanti:'Garanti BBVA',typed:'Beyanınız'}[identity.source]]
     ],
     sample(){
       if(!member.identity){
@@ -297,15 +297,11 @@ const steps={
     title:'Onaylar',
     answered:profile=>profile.declaration,
     fill(){
-      $('#approve-agency').checked=Boolean(own().declaration);
-      pick('declaration',own().declaration?'yes':'');
+      $('#approve-agency').checked=$('#approve-declaration').checked=Boolean(own().declaration);
     },
-    read(){
-      const choice=pickedValue('declaration');
-      return valid([approvalField('approve-agency'),['declaration',choice==='yes'?'':choice?messages.declaration:messages.choose]]) && {declaration:true};
-    },
-    rows:()=>[[approvals['emlakci-sozlesmesi'].title,'Onaylandı'],['Yetki beyanı','Onaylandı']],
-    sample(){$('#approve-agency').checked=true;pick('declaration','yes')}
+    read:()=>valid([approvalField('approve-agency'),['approve-declaration',$('#approve-declaration').checked?'':messages.declaration]]) && {declaration:true},
+    rows:()=>['emlakci-sozlesmesi','yetki-beyani'].map(id=>[approvals[id].title,'Onaylandı']),
+    sample(){$('#approve-agency').checked=$('#approve-declaration').checked=true}
   },
   bank:{
     title:'Banka bilgileri',
@@ -437,7 +433,7 @@ async function wizard(current){
   summary.onsubmit=e=>{
     e.preventDefault();
     submitting(summary,async()=>{
-      member=await services.profile.complete(type,type==='emlakci'?['emlakci-sozlesmesi']:[]);
+      member=await services.profile.complete(type,type==='emlakci'?['emlakci-sozlesmesi','yetki-beyani']:[]);
       showAccount(member);
       $('#done-title').textContent=roles[type].name+' profiliniz hazır';
       // The next step: the invitation that waited for this profile, or what the role starts with.
@@ -453,24 +449,13 @@ async function wizard(current){
   };
   $('[data-back]',summary).onclick=()=>openStep(asked().at(-1)||'bank');
 
-  $('#edevlet').onclick=()=>{
-    const {title,text,preview,go:finish,back}=account.profile.edevlet;
-    openPanel('e-Devlet ile giriş',title,'<p>'+text+'</p><p class="notice">'+preview+'</p><p class="form-error" role="alert" hidden></p><button class="btn" id="edevlet-go">'+finish+'</button><button class="text-link" id="edevlet-back">'+back+'</button>');
-    $('#edevlet-back').onclick=closePanel;
-    $('#edevlet-go').onclick=()=>submitting(dialog,async()=>{
-      member=await services.profile.save(type,{identity:await services.edevlet.identity()});
-      closePanel();
-      await openStep('identity',{replace:true,edit:history.state?.edit});
-    });
-  };
   const typeAgain=async()=>{
     member={...member,identity:null};
     await openStep('identity',{replace:true,edit:history.state?.edit});
     $('#national-id').focus();
   };
   $('#identity-change').onclick=()=>{
-    if(member.identity.source!=='edevlet')return typeAgain();
-    openPanel('Kimlik bilgileri','Bilgileri değiştirmek istiyor musunuz?','<p>'+messages.edevletChange+'</p><button class="btn" id="change-go">Güncellemeye devam</button><button class="text-link" id="change-back">İptal</button>');
+    openPanel('Kimlik bilgileri','Bilgileri değiştirmek istiyor musunuz?','<p>'+messages.identityChange+'</p><button class="btn" id="change-go">Güncellemeye devam</button><button class="text-link" id="change-back">İptal</button>');
     $('#change-back').onclick=closePanel;
     $('#change-go').onclick=()=>{closePanel();typeAgain()};
   };

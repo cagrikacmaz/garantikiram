@@ -5,25 +5,23 @@ const {config}=require('../dist/config.js');
 const {approvals}=require('../dist/content/legal.js');
 const {contractTexts}=require('../dist/content/contract.js');
 
-module.exports=({page,step,input,number,picked,select,selectField,textArea,approval,address,phoneInput,emailInput,code,errorLine,describedBy,note,icon,presenter})=>{
+module.exports=({page,step,input,number,picked,select,selectField,textArea,approval,address,phoneInput,emailInput,code,errorLine,describedBy,note,duty,icon,presenter})=>{
   const {demoHelpers}=config.flags;
-  const {guide,steps:names,features,terms,termPending,checkNote,withdrawal,shareBoxes,standingOrder,withdrawalRight,withdrawalRightBox,insuranceBanner}=contractTexts;
+  const {guide,steps:names,features,terms,termPending,checkNote,insuranceBanner}=contractTexts;
   const block=(name,content)=>'    <div data-step="'+name+'" hidden>\n'+content+'    </div>\n';
   const head=(title,text='')=>'      <div class="step-head"><h1 tabindex="-1">'+title+'</h1>'+(text?'<p class="entry-lead">'+text+'</p>':'')+'</div>\n';
   const moneyInput=(id,label,text='')=>'          <div class="field" id="'+id+'-field"><label for="'+id+'">'+label+'</label><div class="money"><input type="text" inputmode="numeric" id="'+id+'" maxlength="11" autocomplete="off"'+describedBy(id,text)+'><span>TRY</span></div>'+note(id,text)+errorLine(id)+'</div>\n';
-  // A box whose text stands next to it.
-  const tick=(id,text,hidden=false)=>'            <div'+(hidden?' hidden':'')+'><div class="approval"><input type="checkbox" id="'+id+'" aria-describedby="'+id+'-error"><p><label for="'+id+'">'+text+'</label></p></div>'+errorLine(id)+'</div>\n';
   // One box for two texts, both read in the panel.
   const readBoth=id=>{
     const [first,second]=['on-bilgilendirme','mesafeli-hizmet'];
     const open=(name,suffix)=>'<button type="button" class="text-link" data-read="'+id+'" data-text="'+name+'">'+approvals[name].title+'</button>'+suffix;
     return '            <div><div class="approval"><input type="checkbox" id="'+id+'" data-approve="'+first+' '+second+'" aria-label="'+approvals[first].title+'’nu ve '+approvals[second].title+'’ni okudum ve kabul ediyorum." aria-describedby="'+id+'-error"><p>'+open(first,'’nu ve ')+open(second,'’ni ')+'<label for="'+id+'">okudum ve kabul ediyorum.</label></p></div>'+errorLine(id)+'</div>\n';
   };
-  const depositChoices=(id,label)=>picked(id,label,[['1','1 kira'],['2','2 kira'],['3','3 kira'],['other','Diğer']]);
+  const depositChoices=(id,label)=>picked(id,label,[['0','Depozito yok'],['1','1 kira'],['2','2 kira'],['3','3 kira'],['other','Diğer']]);
   const payerChoices=(id,label)=>picked(id,label,Object.entries(contractTexts.payers));
-  // The approvals of an Ev Sahibi who pays all or half of the Hakediş.
-  const share='          <div class="share" id="share">\n            <h2>Sözleşme ve Hakediş Onay Formu</h2>\n            <p class="notice"><strong>Çekilme Kısıtı Bilgilendirmesi</strong><br><span id="share-text"></span></p>\n            <div class="approvals">\n'+
-    tick('share-withdrawal',shareBoxes[0])+tick('share-right',shareBoxes[1])+readBoth('share-texts')+'            </div>\n          </div>\n';
+  // The approvals of an Ev Sahibi who pays all or half of the Hak Ediş.
+  const share='          <div class="share" id="share">\n            <h2>Sözleşme ve Hak Ediş Onay Formu</h2>\n            <div class="approvals">\n'+
+    approval('share-withdrawal','hak-edis-payi')+approval('share-right','cayma-evsahibi')+readBoth('share-texts')+'            </div>\n          </div>\n';
   // Presenter tools of a contract: the other people in it. presenter.js writes the buttons.
   const others=presenter('    <div data-demo-others hidden></div>\n');
 
@@ -55,10 +53,10 @@ module.exports=({page,step,input,number,picked,select,selectField,textArea,appro
     step('terms','Sözleşme şartları','Hazır şartlar seçili gelir. İstemediğinizin işaretini kaldırabilirsiniz.',
       '          <fieldset class="terms"><legend class="visually-hidden">Hazır şartlar</legend>'+Object.entries(terms).map(([id,title])=>'<label class="checkline"><span>'+title+'<small>'+termPending+'</small></span><input type="checkbox" name="terms" value="'+id+'"></label>').join('')+'</fieldset>\n'+
       '          <details class="more"><summary>Kendi şartınızı ekleyin (isteğe bağlı)</summary>\n'+textArea('own-term','Eklemek istediğiniz şart',{length:600})+'          </details>\n')+
-    step('payer','GarantiKiram Hakedişini kim ödeyecek?','GarantiKiram Hakedişi sözleşmenin parçası değildir. Seçiminiz ilk ödeme ve aylık kiralar için geçerlidir.',
+    step('payer','GarantiKiram Hak Edişini kim ödeyecek?','GarantiKiram Hak Edişi sözleşmenin parçası değildir. Seçiminiz ilk ödeme ve aylık kiralar için geçerlidir.',
       '          <div id="payer-table"></div>\n'+payerChoices('payer','Ödeyen taraf')+'          <div class="specs" id="payer-result" role="status" hidden></div>\n')+
     step('check','Bilgileri kontrol edin','','          <div class="summary" id="check"></div>\n          <p class="notice">'+checkNote+'</p>\n')+
-    step('approvals','Onaylarınız','','          <div class="approvals">\n'+approval('approve-deposit','depozito')+tick('approve-withdrawal',withdrawal,true)+'          </div>\n',{button:'Sözleşmeyi oluştur'})+
+    step('approvals','Onaylarınız','','          <div class="approvals">\n'+approval('approve-deposit','depozito')+approval('approve-withdrawal','cekilme',{hidden:true})+'          </div>\n',{button:'Sözleşmeyi oluştur'})+
     step('invite','Davetiyeleri gönderin','Davetiyenin nereye gideceğini seçin.','          <div class="fields" id="invite-list"></div>\n          <div class="field" role="group" id="invite" aria-label="Gönderim yolları" aria-describedby="invite-error">'+errorLine('invite')+'</div>\n          <p class="notice">Bu bir önizlemedir, mesaj gönderilmez.</p>\n',{button:'Davetiyeleri gönder',back:'<a class="text-link" data-later-link>Sonra gönder</a>'});
 
   const invitation=
@@ -68,15 +66,14 @@ module.exports=({page,step,input,number,picked,select,selectField,textArea,appro
     step('details','Kira sözleşmesi daveti','<span id="details-lead"></span>','          <div class="summary" id="details"></div>\n          <div><h2 class="sub">Ödeme rakamları</h2><div id="details-fees"></div></div>\n          <p class="fine" id="deadline"></p>\n',{button:'Onaylıyorum',back:'',after:'          <details class="more"><summary>Başka bir yanıt verin</summary><div class="options" id="other-answers"></div></details>\n'})+
     step('correct','Düzeltme isteyin','<span id="correct-left"></span>',
       '          <div class="field" role="radiogroup" id="correct-field" aria-labelledby="correct-field-label" aria-describedby="correct-field-error"><p class="label" id="correct-field-label">Neyi değiştirmek istersiniz?</p><div class="options"></div>'+errorLine('correct-field')+'</div>\n'+
-      moneyInput('correct-amount','Önerdiğiniz tutar')+'          <div id="correct-deposit-choice" hidden>\n'+depositChoices('correct-deposit','Önerdiğiniz depozito')+'          </div>\n          <div id="correct-payer-choice" hidden>\n'+payerChoices('correct-payer','Hakedişi kim ödesin?')+'          </div>\n'+
+      moneyInput('correct-amount','Önerdiğiniz tutar')+'          <div id="correct-deposit-choice" hidden>\n'+depositChoices('correct-deposit','Önerdiğiniz depozito')+'          </div>\n          <div id="correct-payer-choice" hidden>\n'+payerChoices('correct-payer','Hak Edişi kim ödesin?')+'          </div>\n'+
       textArea('correct-note','Notunuz (isteğe bağlı)',{length:300}),{button:'Talebi gönder'})+
-    step('owner','Ev Sahibi onayları','<span id="owner-lead"></span>','          <div class="approvals">\n'+tick('owner-property','Bu taşınmazın bana ait olduğunu ya da kiraya verme yetkim bulunduğunu onaylıyorum.')+approval('approve-deposit','depozito')+'          </div>\n'+share,{button:'Onaylıyorum'})+
+    step('owner','Ev Sahibi onayları','<span id="owner-lead"></span>','          <div class="approvals">\n'+approval('owner-property','mulk-beyani')+approval('approve-deposit','depozito')+'          </div>\n'+share,{button:'Onaylıyorum'})+
     block('account',head('<span id="account-title"></span>','<span id="account-text"></span>')+'      <div class="actions"><a class="btn" id="account-go"></a><a class="btn outline" id="account-other"></a></div>\n      <p class="fine"><button type="button" class="text-link" data-back>Davetiyeye dön</button></p>\n');
 
   const payment=
     step('info','Ödeme ön bilgilendirme formu','<span id="info-lead"></span>','          <div id="info-table"></div>\n          <p class="notice" id="info-monthly"></p>\n',{button:'Devam et',back:'<a class="text-link" data-status-link>Geri</a>'})+
-    step('approve','Ödeme onay formu','','          <div class="specs" id="approve-total"></div>\n          <div class="approvals">\n'+tick('approve-order','<span id="order-text"></span>')+'          </div>\n'+
-      '          <details class="more" open><summary>Cayma Hakkı Bilgilendirmesi</summary><p>'+withdrawalRight+'</p></details>\n          <div class="approvals">\n'+tick('approve-right',withdrawalRightBox)+readBoth('approve-texts')+'          </div>\n',{button:'Ödemeyi Onayla'})+
+    step('approve','Ödeme onay formu','','          <div class="specs" id="approve-total"></div>\n          <div class="approvals">\n'+approval('approve-order','duzenli-odeme')+approval('approve-right','cayma')+readBoth('approve-texts')+'          </div>\n',{button:'Ödemeyi Onayla',after:duty})+
     step('card','Hangi kartla ödeyeceksiniz?','<span id="card-lead"></span>','          <div class="field" role="radiogroup" id="pay-card" aria-label="Kart" aria-describedby="pay-card-error"><div class="options" id="card-list"></div>'+errorLine('pay-card')+'</div>\n          <p><a class="text-link" id="card-add">Kart ekle</a></p>\n',{button:'Bankaya geçin'})+
     step('pos','Garanti BBVA ödeme sayfası','','          <p class="notice"><strong>Bu bir önizlemedir.</strong> Bankanın sayfası burada açılmaz, karttan para çekilmez.</p>\n          <div class="specs" id="pos-rows"></div>\n'+
       '          <div class="field"><label for="pos-code">Bankanızdan gelen 6 haneli kod</label><input class="input code" type="text" id="pos-code" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="pos-code-note pos-code-error"><small id="pos-code-note">Önizlemede 6 haneli her kod geçer.</small>'+errorLine('pos-code')+'</div>\n',{button:'Ödemeyi tamamla',back:'<button type="button" class="text-link" data-back>Vazgeç</button>'})+
@@ -100,12 +97,12 @@ module.exports=({page,step,input,number,picked,select,selectField,textArea,appro
 
   const vars=(steps,extra={})=>()=>({steps,presenter:others,...extra});
   return [
-    page('kira-sozlesmesi','contract-form','Kira Sözleşmesi Oluştur','Kira sözleşmenizi adım adım hazırlayın, Kiracınızı ve varsa emlakçınızı davet edin.',['contract-parts.js','contract-form.js'],vars(form)),
-    page('sozlesme-durumu','contract-status','Sözleşme durumu','Kira sözleşmenizin davetiyeleri, onayları ve ödeme bilgileri.',['contract-parts.js','contract-status.js'],vars('',{share})),
-    page('davet','invitation','Kira sözleşmesi daveti','GarantiKiram kira sözleşmesi davetinizi açın ve yanıtlayın.',['contract-parts.js','invitation.js'],vars(invitation)),
+    page('kira-sozlesmesi','contract-form','Kira Sözleşmesi Oluştur','Kira sözleşmenizi adım adım hazırlayın, Kiracınızı ve varsa emlakçınızı davet edin.',['contract-parts.js','contract-form.js'],vars(form,{duty})),
+    page('sozlesme-durumu','contract-status','Sözleşme durumu','Kira sözleşmenizin davetiyeleri, onayları ve ödeme bilgileri.',['contract-parts.js','contract-status.js'],vars('',{share,duty,deposit:approval('approve-deposit','depozito')})),
+    page('davet','invitation','Kira sözleşmesi daveti','GarantiKiram kira sözleşmesi davetinizi açın ve yanıtlayın.',['contract-parts.js','invitation.js'],vars(invitation,{duty})),
     page('odeme','payment','Ödeme','Kira sözleşmenizin ilk ödemesi: ön bilgilendirme, onay ve kart.',['contract-parts.js','payment.js'],vars(payment)),
     page('kart-ekle','card-form','Kart ekle','Kira ödemeleriniz için kredi kartınızı tanımlayın.',['contract-parts.js','card.js'],vars(card)),
-    page('mulk-ekle','property-form','Taşınmaz ekle','Kiraya verilecek taşınmazı adresiyle ekleyin.',['contract-parts.js','property.js'],vars(property)),
+    page('mulk-ekle','property-form','Taşınmaz ekle','Kiraya verilecek taşınmazı adresiyle ekleyin.',['contract-parts.js','property.js'],vars(property,{duty})),
     page('sozlesme-belgesi','document','Kira sözleşmesi belgesi','Tamamlanan kira sözleşmenizin yazdırılabilir hali.',['contract-parts.js','barcode.js','document.js'],vars(''))
   ];
 };

@@ -143,6 +143,7 @@ const start={
     const texts=account.providers[name], bank=name==='garanti';
     document.title=texts.button[0]+' | GarantiKiram';
     $$('[data-provider]').forEach(node=>node.textContent=texts[node.dataset.provider]);
+    $('#match-approval').values={match:texts.matchApproval};
     $('#handoff').innerHTML=texts.steps.map(([title,text])=>'<li><strong>'+title+'</strong><small>'+text+'</small></li>').join('');
     showScreen('start',{replace:true,scroll:false});
     let given;
@@ -178,8 +179,8 @@ const start={
     const match=$('#match');
     match.onsubmit=e=>{
       e.preventDefault();
-      if(!valid([['password',$('#password').value?'':messages.passwordEmpty],['match-approval',$('#match-approval').checked?'':messages.tick]]))return;
-      submitting(match,async()=>go(nextPage(await services.provider.match($('#password').value))));
+      if(!valid([['password',$('#password').value?'':messages.passwordEmpty],approvalField('match-approval')]))return;
+      submitting(match,async()=>go(nextPage(await services.provider.match($('#password').value,['eslestirme']))));
     };
     window.GK.fillDemo=()=>{
       ['approve-kvkk','approve-terms','approve-provider','match-approval'].forEach(id=>{$('#'+id).checked=true;fieldError($('#'+id),'')});

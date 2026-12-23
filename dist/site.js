@@ -164,25 +164,24 @@ function fieldError(input,message){
 const fees=$('#fees');
 if(fees){
   const {quote, agentFee, depositAllowed}=window.GK;
-  const {service, vat, pos}=config.rates;
+  const {service, vat}=config.rates;
   const rent=$('#rent'), deposit=$('#deposit'), typedDeposit=$('#deposit-amount'), payer=$('#payer'), broker=$('#broker'), commission=$('#commission');
   let customCommission=false;
   const views={
     kiraci(q){
       return ['İlk ödeme toplamı',q.firstPayment,[
-        ['Depozito'+(deposit.value==='other'?'':' ('+deposit.value+' kira)'),q.deposit],
+        ['Depozito'+(Number(deposit.value)?' ('+deposit.value+' kira)':''),q.deposit],
         ['İlk kira',q.rent],
         ...(broker.checked?[['Emlakçı komisyonu + '+percent(vat)+' KDV',q.commissionTotal]]:[]),
-        ['GarantiKiram Hakedişi payınız ('+percent(service)+' + KDV)',q.tenantService],
-        ['Garanti BBVA POS işlem komisyonu ('+percent(pos)+')',q.pos],
-        ['Aylık ödeme (kira + hakediş payı + POS komisyonu)',q.monthlyPayment]
+        ['GarantiKiram Hak Edişi payınız ('+percent(service)+' + KDV)',q.tenantService],
+        ['Aylık ödeme (kira + hak ediş payı)',q.monthlyPayment]
       ]];
     },
     evsahibi(q){
       return ['Sonraki aylarda hesabınıza geçecek',q.ownerMonthlyRent,[
-        ['Aylık hakediş payınız',q.ownerMonthlyService],
+        ['Aylık hak ediş payınız',q.ownerMonthlyService],
         ['Depozito (hesabınıza)',q.deposit],
-        ['Hakediş payınız (ilk kiradan düşülür)',q.ownerService],
+        ['Hak Ediş payınız (ilk kiradan düşülür)',q.ownerService],
         ['İlk kiradan hesabınıza geçecek',q.ownerFirstRent]
       ]];
     },
@@ -190,7 +189,7 @@ if(fees){
       return ['Kiracıdan tahsil edilen komisyon',q.total,[
         ['Komisyon (KDV hariç)',q.net],
         ['KDV '+percent(vat),q.vat],
-        ['GarantiKiram Hakedişi','Komisyondan alınmaz']
+        ['GarantiKiram Hak Edişi','Komisyondan alınmaz']
       ]];
     }
   };

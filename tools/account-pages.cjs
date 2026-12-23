@@ -2,7 +2,7 @@
 // The membership, sign-in, welcome and profile pages. Used by build-pages.cjs.
 const {config}=require('../dist/config.js');
 const {account}=require('../dist/content/account.js');
-const {approvals}=require('../dist/content/legal.js');
+const {approvals,disclaimer}=require('../dist/content/legal.js');
 const {messages}=require('../dist/content/messages.js');
 const {contact:contactTexts}=require('../dist/content/contact.js');
 const {demoData}=require('../dist/services/demo-data.js');
@@ -31,6 +31,8 @@ module.exports=({roles,roleIds,icon,attr})=>{
     const suffix=label.match(/^\S*/)[0];
     return '            <div'+(hidden?' hidden':'')+'><div class="approval"><input type="checkbox" id="'+id+'" data-approve="'+name+'" aria-label="'+attr(approvals[name].title+label)+'" aria-describedby="'+id+'-error"><p><button type="button" class="text-link" data-read="'+id+'">'+approvals[name].title+suffix+'</button><label for="'+id+'">'+label.slice(suffix.length)+'</label></p></div>'+errorLine(id)+'</div>\n';
   };
+  // Under the forms and lists where a member types in facts or approves something.
+  const duty='    <p class="duty">'+disclaimer+'</p>\n';
   const address=id=>
     '          <div class="address" role="group" id="'+id+'" aria-label="Adres" aria-describedby="'+id+'-error">'+
     ['İl','İlçe','Mahalle','Cadde / sokak','Bina (dış kapı no)','Bağımsız bölüm (iç kapı no)'].map((label,i)=>select(id+'-'+i,label)).join('')+
@@ -101,9 +103,9 @@ module.exports=({roles,roleIds,icon,attr})=>{
     '    <div data-step="type" hidden>\n      <div class="step-head"><h1 tabindex="-1">Hangi profili oluşturmak istersiniz?</h1><p class="entry-lead">Her türden bir profil oluşturabilirsiniz. Diğerlerini sonra da ekleyebilirsiniz.</p></div>\n      <div class="options">'+
     roleIds.map(id=>'<button type="button" class="choice" data-type="'+id+'">'+icon(roles[id].icon)+'<span>'+roles[id].name+'<small>'+account.profile[id]+'</small></span></button>').join('')+'</div>\n      <p class="form-error" role="alert" hidden></p>\n    </div>\n'+
     step('kind','Kiralama türünüz hangisi?','',picked('tenant-kind','Kiracı türü',[['bireysel','Bireysel Kiralama','Evi kendi adınıza kiralıyorsunuz.'],['kurumsal','Kurumsal Kiralama','Sözleşme şirket adına yapılacak.']]))+
-    step('identity','Kimlik bilgileriniz','e-Devlet ile doldurabilir ya da kendiniz yazabilirsiniz.',
+    step('identity','Kimlik bilgileriniz','Kira sözleşmesinde beyan ettiğiniz bu bilgiler esas alınır.',
       '          <div class="known" id="identity-known" hidden><div class="specs"></div><button type="button" class="text-link" id="identity-change">Bilgileri değiştir</button></div>\n'+
-      '          <div class="fields" id="identity-typed">\n          <button type="button" class="bank" id="edevlet">'+icon('shield')+'<span><strong>e-Devlet ile giriş</strong><small>Bilgileriniz otomatik dolar</small></span>'+icon('ileri')+'</button>\n          <p class="or">ya da kendiniz yazın</p>\n'+
+      '          <div class="fields" id="identity-typed">\n'+
       input('national-id','T.C. kimlik numarası',{attributes:number(11)})+
       '          <div class="field" role="group" id="birth" aria-labelledby="birth-label" aria-describedby="birth-error"><p class="label" id="birth-label">Doğum tarihi</p><div class="date">'+select('birth-day','Gün',Array.from({length:31},(_,i)=>[i+1,i+1]),'--')+select('birth-month','Ay',months.map((name,i)=>[String(i+1),name]),'--')+select('birth-year','Yıl',[],'--')+'</div>'+errorLine('birth')+'</div>\n          </div>\n'+
       picked('gender','Cinsiyet',[['Kadın','Kadın'],['Erkek','Erkek']]))+
@@ -112,16 +114,16 @@ module.exports=({roles,roleIds,icon,attr})=>{
     step('home','Adresiniz','Yaşadığınız adresi sırayla seçin.',address('home-address'))+
     step('property','Kiraya vereceğiniz mülk','Mülkün adresini sırayla seçin.',address('property-address')+
       picked('authority','Yukarıda bilgilerini girdiğim mülkün',[['tapu','Tapu/hisse sahibiyim.'],['vekalet','Kiralanması için vekaletnamem var.']])+
-      '          <div class="field" id="document-field" hidden><label for="document">Vekaletname (PDF ya da fotoğraf)</label><input class="input file" type="file" id="document" accept=".pdf,image/*" aria-describedby="document-note document-error"><small id="document-note">Önizlemede dosya yüklenmez, yalnızca adı saklanır.</small>'+errorLine('document')+'</div>\n',{extra:later('property','Mülkü sonra ekle')})+
+      '          <div class="field" id="document-field" hidden><label for="document">Vekaletname (PDF ya da fotoğraf)</label><input class="input file" type="file" id="document" accept=".pdf,image/*" aria-describedby="document-note document-error"><small id="document-note">Önizlemede dosya yüklenmez, yalnızca adı saklanır.</small>'+errorLine('document')+'</div>\n',{extra:later('property','Mülkü sonra ekle'),after:duty})+
     step('company','Şirketiniz','',picked('company-type','Şirket türü',[['sahis','Şahıs şirketi'],['tuzel','Tüzel şirket']])+input('company-name','Şirket unvanı / işletme adı',{attributes:'autocomplete="organization"'})+
       '          <div id="licence-field">\n'+input('licence','Yetki belgesi no',{attributes:number(7),text:'Taşınmaz ticareti yetki belgenizdeki 7 haneli numara.'})+'          </div>\n')+
     step('tax','Vergi bilgileri','',input('tax-office','Vergi dairesi')+input('tax-number','Vergi no',{attributes:number(10)})+
       '          <div id="mersis-field">\n'+input('mersis','MERSİS no',{attributes:number(16)})+'          </div>\n'+input('accounting-email','Muhasebe e-postası (isteğe bağlı)',{attributes:'inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false"'}))+
     step('office','İşletme adresi','Adresi sırayla seçin.',address('office-address'))+
     step('iban','<span id="iban-title"></span>','<span id="iban-text"></span>',input('iban','IBAN',{attributes:'autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="TR00 0000 0000 0000 0000 0000 00"'})+'          <p class="verified" id="iban-verified" role="status" hidden></p>\n',{button:'IBAN’ı doğrula'})+
-    step('declarations','Onaylarınız','','          <div class="approvals">\n'+approval('approve-agency','emlakci-sozlesmesi')+'          </div>\n          <p class="notice">'+account.profile.declaration+'</p>\n'+picked('declaration','Bu beyanı onaylıyor musunuz?',[['yes','Onaylıyorum'],['no','Kabul etmiyorum']]))+
+    step('declarations','Onaylarınız','','          <div class="approvals">\n'+approval('approve-agency','emlakci-sozlesmesi')+approval('approve-declaration','yetki-beyani')+'          </div>\n',{after:duty})+
     step('bank','Banka bilgileriniz','',picked('customer','Garanti BBVA müşterisi misiniz?',yesNo)+picked('has-card','Kredi kartı kullanıyor musunuz?',yesNo))+
-    step('summary','Bilgilerinizi kontrol edin','Beyanınız esastır ve e-Devlet ile doğrulanır.','          <div class="summary" id="summary"></div>\n',{button:'Profili oluştur'})+
+    step('summary','Bilgilerinizi kontrol edin','Beyanınız esastır. Kira sözleşmelerinizde bu bilgiler kullanılır.','          <div class="summary" id="summary"></div>\n',{button:'Profili oluştur'})+
     '    <div data-step="done" hidden>\n      <span class="done-mark">'+icon('tick')+'</span>\n      <div class="step-head"><h1 tabindex="-1" id="done-title"></h1><p class="entry-lead" id="done-text"></p></div>\n      <div class="actions"><a class="btn" data-account-link>Hesabıma git</a><button type="button" class="btn outline" id="another">Başka profil ekle</button></div>\n    </div>\n';
 
   // Ways to reach us that are filled in config.js.
@@ -159,6 +161,7 @@ module.exports=({roles,roleIds,icon,attr})=>{
     page('devam-et','provider','Başka bir hesapla devam et','GarantiKiram’a Garanti BBVA, Google ya da Apple hesabınızla üye olun veya giriş yapın.',['membership.js'],()=>({
       names, password:passwordInput('password','GarantiKiram şifreniz','current-password'),
       approvals:joinApprovals+approval('approve-provider','saglayici-eki')+marketing,
+      matchApproval:approval('match-approval','eslestirme'),
       presenter:presenter('    <div><p>Dönen hesap</p><label><input type="radio" name="demo-account" value="new" checked>Yeni kişi</label><label><input type="radio" name="demo-account" value="known">Örnek hesaplardan biri</label></div>\n')
     })),
     page('kredi-karti','card','Kredi kartı','GarantiKiram üyeliğinizde kredi kartı sorusu.',['membership.js'],()=>({
@@ -171,6 +174,6 @@ module.exports=({roles,roleIds,icon,attr})=>{
     })),
     page('profil','profile','Hesabımı Tamamla','Kiracı, Ev Sahibi ya da Emlakçı profilinizi adım adım oluşturun.',['profile.js'],()=>({steps})),
     page('hesabim','account','Hesabım','GarantiKiram hesabınız: kira sözleşmeleriniz, ödemeleriniz ve hesap bilgileriniz.',['contract-parts.js','profile.js','panel.js']),
-    ...contractPages({page,step,input,number,picked,select,selectField,textArea,approval,address,phoneInput,emailInput,code,errorLine,describedBy,note,icon,presenter})
+    ...contractPages({page,step,input,number,picked,select,selectField,textArea,approval,address,phoneInput,emailInput,code,errorLine,describedBy,note,duty,icon,presenter})
   ];
 };

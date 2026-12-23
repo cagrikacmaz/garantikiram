@@ -13,7 +13,7 @@ config.flags.demoHelpers=true;
 const {messages}=require('../dist/content/messages.js');
 const {demoData}=require('../dist/services/demo-data.js');
 const {services}=require('../dist/services/mock.js');
-const {member,provider,profile,bank,address,edevlet,contact,demo}=services;
+const {member,provider,profile,bank,address,contact,demo}=services;
 
 async function refuses(promise,code){
   await assert.rejects(promise,error=>{
@@ -153,29 +153,27 @@ const tests={
     await enter(phone(form.value),form.password);
     await refuses(profile.choose('kefil'),'choose');
     assert.equal((await profile.choose('emlakci')).progress,30);
-    await profile.save('emlakci',{identity:{nationalId:'11*******11'},licence:'3400127'});
+    await profile.save('emlakci',{identity:{nationalId:'11*******11',source:'typed'},licence:'3400127'});
     await refuses(profile.complete('emlakci'),'licenceTaken');
     await profile.save('emlakci',{licence:'3400999'});
     await demo.setFailing(true);
-    await refuses(profile.complete('emlakci'),'edevletMismatch');
+    await refuses(profile.complete('emlakci'),'connection');
     await demo.setFailing(false);
     const done=await profile.complete('emlakci',['emlakci-sozlesmesi']);
-    assert.deepEqual([done.progress,done.identity.source,done.profiles.emlakci.complete],[80,'edevlet',true]);
+    assert.deepEqual([done.progress,done.identity.source,done.profiles.emlakci.complete],[80,'typed',true],'the declaration of the member counts');
     await refuses(profile.choose('emlakci'),'profileExists');
     for(const type of ['kiraci','evsahibi']){await profile.choose(type);await profile.complete(type);}
     assert.equal(Object.keys((await member.current()).profiles).length,3);
   },
-  async 'address, IBAN and e-Devlet'(){
+  async 'address and IBAN'(){
     const path=[];
     for(let i=0;i<6;i++)path.push((await address.options(path))[0]);
     assert.match((await address.find(path)).code,/^\d{10}$/);
     await bank.checkIban(demoData.samples.iban);
     await refuses(bank.checkIban('TR00'),'ibanInvalid');
-    assert.equal((await edevlet.identity()).source,'edevlet');
     await demo.setFailing(true);
     await refuses(address.find(path),'addressNotFound');
     await refuses(bank.checkIban(demoData.samples.iban),'ibanName');
-    await refuses(edevlet.identity(),'edevletMismatch');
   },
   async 'sample accounts and reset'(){
     for(const {id,role} of demoData.members)assert.ok((await demo.enter(id)).profiles[role].complete);

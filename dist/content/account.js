@@ -99,15 +99,7 @@
         emlakci:'Artık kira sözleşmesi başlatabilirsiniz.',
         evsahibi:'Artık kira sözleşmesi başlatabilirsiniz.',
         invited:['Sırada davetiyeniz var.','Davetiyeye dön']
-      },
-      edevlet:{
-        title:'e-Devlet’e yönlendirileceksiniz',
-        text:'Canlı sistemde bu adımda resmi e-Devlet Kapısı açılır. GarantiKiram e-Devlet şifrenizi görmez.',
-        preview:'Bu bir önizlemedir. e-Devlet sayfası açılmaz, kimlik bilgisi istenmez. Devam ettiğinizde doğrulama tamamlanmış sayılır ve örnek bilgiler gelir.',
-        go:'Doğrulamayı tamamla',
-        back:'Vazgeç'
-      },
-      declaration:'Portföyümdeki taşınmazlar için Türkiye Borçlar Kanunu m.520’ye uygun şekilde yetki aldığımı beyan ederim. Yetki kontrolüm için gerektiğinde e-Devlet üzerinden kontrol yapılmasına açık rıza veriyorum.'
+      }
     },
 
     // The site was left open. Draft

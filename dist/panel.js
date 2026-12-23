@@ -58,7 +58,7 @@ const sections={
   },
   async odemeler(member){
     const {rows,next}=await services.payment.list(member.active), tenant=member.active==='kiraci';
-    const share=rows.some(row=>row.share), shareName=tenant?'GarantiKiram Hakedişi':'Kiradan düşülen GarantiKiram Hakedişi';
+    const share=rows.some(row=>row.share), shareName=tenant?'GarantiKiram Hak Edişi':'Kiradan düşülen GarantiKiram Hak Edişi';
     panelBody.innerHTML=(next.length?'<div class="next-payments">'+next.map(row=>'<div class="progress-card"><p>'+(tenant?'Sıradaki ödemeniz':'Hesabınıza geçecek sıradaki kira')+'</p><strong>'+money(row.total)+'</strong><p>'+show.date(row.date)+' · '+escaped(row.place)+'</p></div>').join('')+'</div>':'')+
       (rows.length
         ? '<table class="data-table"><thead><tr>'+['Tarih','Taşınmaz','Kira tutarı',...(share?[shareName]:[]),tenant?'Karttan çekilen':'Hesaba geçen','Durum'].map(text=>'<th scope="col">'+text+'</th>').join('')+'</tr></thead><tbody>'+
@@ -145,12 +145,20 @@ const sections={
     panelBody.innerHTML=progressCard(member)+heading('Profilleriniz')+'<div class="profile-list" id="profile-list"></div>'+heading('Hesap bilgileriniz')+'<div class="specs" id="account-details"></div>';
     myDetails(member);
   },
-  async policeler(){
-    panelBody.innerHTML=emptyState(contractTexts.empty.policies,'<button class="btn outline" data-insurance>Sigorta sitesine geçin</button>');
+  // What comes with the contracts of this profile, then what can be bought from the company.
+  async policeler(member){
+    const {included,optional,includedTitle,optionalTitle,paid,own,company}=contractTexts.insurance;
+    const covered=(await services.contract.list(member.active)).filter(({status})=>status==='done');
+    const firm=member.active==='kiraci' && member.profiles.kiraci?.kind==='kurumsal';
+    const list=firm?[]:included[member.active]||[];
+    const line=([name,text],place)=>'<li><strong>'+name+'</strong><span>'+text+'</span>'+(place?'<small>'+place+'</small>':'')+'</li>';
+    panelBody.innerHTML=heading(includedTitle)+
+      (firm?'<p class="panel-lead">'+company+'</p>':covered.length?'<p class="panel-lead">'+paid+'</p><ul class="record-list">'+covered.flatMap(contract=>list.map(item=>line(item,placeOf(contract)))).join('')+'</ul>':emptyState(contractTexts.empty.policies))+
+      heading(optionalTitle)+'<p class="panel-lead">'+own+'</p><ul class="record-list">'+optional.map(item=>line(item)).join('')+'</ul><button class="btn outline" data-insurance>Sigorta sitesine geçin</button>';
   },
   async izinler(member){
     const {text,note,...channels}=contractTexts.marketing;
-    panelBody.innerHTML='<p class="panel-lead">'+text+'</p><div class="switches">'+['phone','email'].map(id=>'<label class="checkline"><span>'+channels[id][0]+'<small>'+channels[id][1]+'</small></span><input type="checkbox" role="switch" id="allow-'+id+'" data-approve="ileti-onayi"'+(member.marketing[id]?' checked':'')+'></label><p class="field-error" id="allow-'+id+'-error" hidden></p>').join('')+'</div><p class="form-error" role="alert" hidden></p><p class="notice">'+note+'</p>';
+    panelBody.innerHTML='<p class="panel-lead">'+text+'</p><div class="switches">'+['phone','email'].map(id=>'<label class="checkline"><span>'+channels[id][0]+'<small>'+channels[id][1]+'</small></span><input type="checkbox" role="switch" id="allow-'+id+'" data-approve="ileti-onayi"'+(member.marketing[id]?' checked':'')+'></label><p class="field-error" id="allow-'+id+'-error" hidden></p>').join('')+'</div><p class="form-error" role="alert" hidden></p><p class="notice">'+note+'</p>'+dutyNote;
     // Switching on asks for the text first, switching off works at once.
     for(const id of ['phone','email']){
       const box=$('#allow-'+id);
@@ -162,7 +170,7 @@ const sections={
     const contracts=hasProfile(member)?await services.contract.list(member.active):[];
     const own=contracts.filter(({approvals:given})=>given?.length).map(contract=>({...contract,given:contract.approvals.filter(item=>item.role===contract.me).map(({role,...item})=>item)})).filter(({given})=>given.length);
     panelBody.innerHTML=heading('Üyelik ve profil')+approvalList([...member.approvals,...['phone','email'].filter(id=>id in member.marketing).map(id=>({id:'ileti-onayi',at:member.marketingAt,off:!member.marketing[id]}))])+
-      own.map(contract=>heading(placeOf(contract))+approvalList(contract.given)).join('');
+      own.map(contract=>heading(placeOf(contract))+approvalList(contract.given)).join('')+dutyNote;
   }
 };
 

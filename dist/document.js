@@ -1,7 +1,7 @@
 'use strict';
 // The printed contract, one A4 page. "PDF indir" opens the print window of the browser. The real
 // service returns a file instead, see document.download in services/contracts.js.
-// GarantiKiram Hakedişi is not part of the contract, so nothing on this page mentions it.
+// GarantiKiram Hak Edişi is not part of the contract, so nothing on this page mentions it.
 const paper=$('#paper');
 const logo='<p class="brand"><span>Garanti<b>Kiram</b></span><small>Güvenli Kira, Kolay Yaşam</small></p>';
 const paperPart=(title,rows,style='')=>'<section><h2>'+title+'</h2><dl class="'+style+'">'+rows.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl></section>';
@@ -16,7 +16,7 @@ function draw(found){
     paperPart('Taşınmazın durumu',conditionRows(found),'two')+
     paperPart('Kira ve süre',[
       [rentLabel({parties:{kiraci:parties.find(({role})=>role==='kiraci')}}),money(rent)],
-      ['Depozito',money(deposit.total)+(deposit.amount?'':' ('+deposit.months+' kira)')],
+      ['Depozito',deposit.total?money(deposit.total)+(deposit.amount?'':' ('+deposit.months+' kira)'):texts.noDeposit],
       ['Ödeme günü','Her ayın '+payday+'. günü'],
       ['Süre',months+' ay'],['Başlangıç',show.date(start)],['Bitiş',show.date(end)]
     ],'two')+

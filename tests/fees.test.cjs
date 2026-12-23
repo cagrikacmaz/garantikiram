@@ -5,21 +5,27 @@ function check(input,expected){
   const result=quote(input);
   for(const [key,value] of Object.entries(expected))assert.equal(result[key],value,key+' '+JSON.stringify(input));
 }
-// The first case is the worked example of the product requirements.
+// The first six cases are the worked examples of the product requirements of 23.12.2026.
 const cases=[
   [{rent:30000,depositMonths:3,commission:30000,payer:'kiraci'},
-    {serviceNet:1440,serviceVat:288,service:1728,tenantService:1728,ownerService:0,commissionTotal:36000,beforePos:157728,pos:4731.84,firstPayment:162459.84,monthlyPayment:31344.96,ownerFirstRent:30000,ownerMonthlyRent:30000}],
-  [{rent:30000,depositMonths:3,payer:'evsahibi'},
-    {ownerService:1728,tenantService:0,ownerMonthlyService:432,firstPayment:123600,monthlyPayment:30900,ownerFirstRent:28272,ownerMonthlyRent:29568}],
-  [{rent:15499,depositMonths:2,payer:'yari'},
-    {service:669.55,ownerService:334.77,tenantService:334.78,monthlyService:223.19,ownerMonthlyService:111.59,tenantMonthlyService:111.60,firstPayment:48236.73,monthlyPayment:16078.92,ownerFirstRent:15164.23,ownerMonthlyRent:15387.41}],
-  [{rent:30749,depositMonths:1,commission:20000,payer:'yari'},
-    {commissionTotal:24000,service:885.58,ownerService:442.79,tenantService:442.79,ownerMonthlyService:221.39,tenantMonthlyService:221.40,firstPayment:88519.01,monthlyPayment:31899.51}],
+    {serviceNet:1200,serviceVat:240,service:1440,tenantService:1440,ownerService:0,commissionTotal:36000,firstPayment:157440,monthlyPayment:30360,ownerFirstRent:30000,ownerMonthlyRent:30000}],
+  [{rent:30000,depositMonths:2,commission:30000,payer:'kiraci'},
+    {service:1080,firstPayment:127080,monthlyPayment:30360,ownerFirstRent:30000,ownerMonthlyRent:30000}],
+  // Without a deposit the Hak Ediş is taken on the first rent only.
+  [{rent:30000,depositMonths:0,commission:30000,payer:'kiraci'},
+    {deposit:0,serviceNet:300,service:360,firstPayment:66360,monthlyPayment:30360,ownerFirstRent:30000,ownerMonthlyRent:30000}],
+  [{rent:30000,depositMonths:2,commission:0,payer:'evsahibi'},
+    {service:1080,ownerService:1080,tenantService:0,ownerMonthlyService:360,firstPayment:90000,monthlyPayment:30000,ownerFirstRent:28920,ownerMonthlyRent:29640}],
+  [{rent:30000,depositMonths:3,commission:0,payer:'yari'},
+    {service:1440,ownerService:720,tenantService:720,firstPayment:120720,monthlyPayment:30180,ownerFirstRent:29280,ownerMonthlyRent:29820}],
+  [{rent:33333,depositMonths:2,commission:33333,payer:'yari'},
+    {service:1199.99,ownerService:599.99,tenantService:600,firstPayment:140598.60,monthlyPayment:33533,ownerFirstRent:32733.01,ownerMonthlyRent:33133}],
+  // An amount that was typed in instead of a number of months.
   [{rent:25000,depositAmount:40000,payer:'kiraci'},
-    {service:936,firstPayment:67914.08,monthlyPayment:26120.80}],
+    {serviceNet:650,service:780,firstPayment:65780,monthlyPayment:25300}],
   // Whole kuruş: when the owner pays all of it, nothing may be left for the tenant.
-  [{rent:10500,depositMonths:1,payer:'evsahibi'},
-    {service:302.40,ownerService:302.40,tenantService:0,monthlyService:151.20,ownerMonthlyService:151.20,tenantMonthlyService:0,firstPayment:21630,monthlyPayment:10815,ownerFirstRent:10197.60,ownerMonthlyRent:10348.80}]
+  [{rent:10575,depositMonths:1,payer:'evsahibi'},
+    {service:253.80,ownerService:253.80,tenantService:0,monthlyService:126.90,ownerMonthlyService:126.90,tenantMonthlyService:0,firstPayment:21150,monthlyPayment:10575,ownerFirstRent:10321.20,ownerMonthlyRent:10448.10}]
 ];
 for(const [input,expected] of cases)check(input,expected);
 
@@ -29,14 +35,17 @@ assert.equal(agentFee(60000,30000).total,36000);
 assert.equal(agentFee(0,30000).total,0);
 assert.equal(depositAllowed(90000,30000),true);
 assert.equal(depositAllowed(90001,30000),false);
-assert.equal(depositAllowed(0,30000),false);
+assert.equal(depositAllowed(0,30000),true);
+assert.equal(depositAllowed(-1,30000),false);
 assert.throws(()=>quote({rent:30000,depositAmount:90001,payer:'kiraci'}),RangeError);
 assert.throws(()=>quote({rent:30000,depositMonths:3}),RangeError);
+// There is no charge for the card payment.
+assert.ok(!Object.keys(quote({rent:30000,depositMonths:3,payer:'kiraci'})).some(key=>/pos/i.test(key.replace('deposit',''))));
 
 // For every rent the two shares add up to the fee and differ by one kuruş at most.
 let count=0;
 const kurus=value=>Math.round(value*100);
-for(let rent=5000;rent<=100000;rent+=7)for(const depositMonths of [1,2,3])for(const payer of ['kiraci','evsahibi','yari']){
+for(let rent=5000;rent<=100000;rent+=7)for(const depositMonths of [0,1,2,3])for(const payer of ['kiraci','evsahibi','yari']){
   const r=quote({rent,depositMonths,payer});
   for(const [total,owner,tenant] of [[r.service,r.ownerService,r.tenantService],[r.monthlyService,r.ownerMonthlyService,r.tenantMonthlyService]]){
     const [t,o,k]=[total,owner,tenant].map(kurus);

@@ -112,18 +112,21 @@
     <p class="crumb"><a href="../hesabim/">Hesabım</a><span aria-hidden="true">/</span><span>Sözleşme durumu</span></p>
     <div id="status-head"></div>
     <div id="status-action"></div>
+    <div hidden>
+            <div><div class="approval"><input type="checkbox" id="approve-deposit" data-approve="depozito" aria-label="Depozito Onay Metni’ni okudum ve kabul ediyorum." aria-describedby="approve-deposit-error"><p><button type="button" class="text-link" data-read="approve-deposit">Depozito Onay Metni’ni</button><label for="approve-deposit"> okudum ve kabul ediyorum.</label></p></div><p class="field-error" id="approve-deposit-error" hidden></p></div>
+    </div>
     <form id="share-form" novalidate hidden>
           <div class="share" id="share">
-            <h2>Sözleşme ve Hakediş Onay Formu</h2>
-            <p class="notice"><strong>Çekilme Kısıtı Bilgilendirmesi</strong><br><span id="share-text"></span></p>
+            <h2>Sözleşme ve Hak Ediş Onay Formu</h2>
             <div class="approvals">
-            <div><div class="approval"><input type="checkbox" id="share-withdrawal" aria-describedby="share-withdrawal-error"><p><label for="share-withdrawal">Sözleşmeyi ve hakediş paylaşımını onayladıktan sonra Kiracının onayı olmadan süreçten çekilemeyeceğimi okudum, anladım ve kabul ediyorum.</label></p></div><p class="field-error" id="share-withdrawal-error" hidden></p></div>
-            <div><div class="approval"><input type="checkbox" id="share-right" aria-describedby="share-right-error"><p><label for="share-right">Ödemeyi onayladıktan sonra GarantiKiram aracılık hizmeti için cayma hakkımı kullanamayacağımı kabul ediyorum.</label></p></div><p class="field-error" id="share-right-error" hidden></p></div>
+            <div><div class="approval"><input type="checkbox" id="share-withdrawal" data-approve="hak-edis-payi" aria-label="Çekilme Kısıtı Bilgilendirmesi’ni okudum, onaylıyorum." aria-describedby="share-withdrawal-error"><p><button type="button" class="text-link" data-read="share-withdrawal">Çekilme Kısıtı Bilgilendirmesi’ni</button><label for="share-withdrawal"> okudum, onaylıyorum.</label></p></div><p class="field-error" id="share-withdrawal-error" hidden></p></div>
+            <div><div class="approval"><input type="checkbox" id="share-right" data-approve="cayma-evsahibi" aria-label="Cayma Hakkı Bilgilendirmesi’ni okudum, onaylıyorum." aria-describedby="share-right-error"><p><button type="button" class="text-link" data-read="share-right">Cayma Hakkı Bilgilendirmesi’ni</button><label for="share-right"> okudum, onaylıyorum.</label></p></div><p class="field-error" id="share-right-error" hidden></p></div>
             <div><div class="approval"><input type="checkbox" id="share-texts" data-approve="on-bilgilendirme mesafeli-hizmet" aria-label="Ön Bilgilendirme Formu’nu ve Mesafeli Hizmet Sözleşmesi’ni okudum ve kabul ediyorum." aria-describedby="share-texts-error"><p><button type="button" class="text-link" data-read="share-texts" data-text="on-bilgilendirme">Ön Bilgilendirme Formu</button>’nu ve <button type="button" class="text-link" data-read="share-texts" data-text="mesafeli-hizmet">Mesafeli Hizmet Sözleşmesi</button>’ni <label for="share-texts">okudum ve kabul ediyorum.</label></p></div><p class="field-error" id="share-texts-error" hidden></p></div>
             </div>
           </div>
           <p class="form-error" role="alert" hidden></p>
           <button class="btn">Onaylıyorum</button>
+    <p class="duty">GarantiKiram’da kullanıcıların girdiği tüm bilgi, beyan ve belgelerin (mülk, taraf, kira ve ödeme bilgileri, yüklenen belgeler) doğru, eksiksiz ve güncel olmasından ve bunlarla ilgili yasal yükümlülüklerden bilgiyi giren kullanıcı sorumludur. Bu bilgi, beyan ve belgelerin yanlışlığından, eksikliğinden veya mevzuata aykırılığından GarantiKiram sorumlu değildir. Sorularınız için ilgili tarafla (Ev Sahibi, Kiracı ya da Emlakçı) iletişime geçebilirsiniz.</p>
     </form>
     <div class="details" id="status-body"></div>
   </section>

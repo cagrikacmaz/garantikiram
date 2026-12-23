@@ -2,8 +2,9 @@
 // code, so the same file runs in the browser and in Node. Uses fees.js.
 //
 // status: draft (being filled in), ready (created, not sent), sent, correction, payment, done,
-// cancelled, expired, ended. A contract is "Beklemede" from draft to payment.
-(function (scope, {quote}) {
+// cancelled, expired, ended. A contract is "Beklemede" from draft to payment. ended: the
+// GarantiKiram service is over, the rental contract between the parties stays valid.
+(function (scope, {quote,depositAllowed}) {
   const DAY = 24 * 60 * 60 * 1000;
   // In days: to open an invitation, to answer it, the extra time, the longest wait in total and how
   // long an expired contract can be opened again. Then how many corrections a party may ask for.
@@ -29,7 +30,7 @@
   }
 
   const rolesOf = contract => ['evsahibi','kiraci','emlakci'].filter(role => contract.parties[role]);
-  // The Ev Sahibi pays all or half of the GarantiKiram Hakedişi.
+  // The Ev Sahibi pays all or half of the GarantiKiram Hak Edişi.
   const ownerShares = contract => Boolean(contract.payer) && contract.payer !== 'kiraci';
   const quoteOf = (contract,payer = contract.payer) => quote({
     rent:contract.rent,
@@ -39,6 +40,13 @@
     payer
   });
 
+  // deposit: {months} from 0 to 3, or {amount} when it was typed in. Zero months is "Depozito yok".
+  const hasDeposit = ({deposit}) => (deposit.amount ?? deposit.months) > 0;
+  // The key of the message when a deposit cannot be used, nothing when it is fine.
+  function depositFault({deposit,rent}) {
+    if (deposit.amount !== undefined && !(deposit.amount > 0)) return 'depositAmount';
+    return depositAllowed(deposit.amount ?? rent * deposit.months,rent) ? '' : 'depositTooHigh';
+  }
   const canReactivate = (contract,now = Date.now()) => contract.status === 'expired' && !contract.reactivated && now - new Date(contract.expiredAt) < limits.reactivate * DAY;
 
   // What a party has to do now. The names are keys of the texts in content/contract.js.
@@ -64,5 +72,5 @@
   const correctable = (contract,role) => role === 'emlakci' ? [] : ['rent','deposit',...(role === 'kiraci' ? [...(contract.parties.emlakci ? ['commission'] : []),'payer'] : [])];
   const correctionGoesTo = (contract,field) => field === 'commission' ? 'emlakci' : field === 'payer' ? 'evsahibi' : contract.creator;
 
-  Object.assign(scope,{contractRules:{limits,endDate,dueDates,rolesOf,ownerShares,quoteOf,canReactivate,nextStep,correctable,correctionGoesTo}});
+  Object.assign(scope,{contractRules:{limits,endDate,dueDates,rolesOf,ownerShares,quoteOf,hasDeposit,depositFault,canReactivate,nextStep,correctable,correctionGoesTo}});
 })(...(typeof window !== 'undefined' ? [window.GK,window.GK] : [module.exports,require('./fees.js')]));

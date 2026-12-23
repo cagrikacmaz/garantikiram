@@ -13,7 +13,9 @@ const setAmount=(id,value)=>{$('#'+id).value=value?digits.format(value):''};
 
 // The screens in their order, and the step of the progress line each one belongs to.
 const stepNumbers={property:1,tenant:2,agent:2,term:3,rent:3,deposit:3,condition:4,terms:5,payer:6,check:7,approvals:7,invite:8};
-const order=()=>Object.keys(stepNumbers).filter(name=>isOwner() || !['agent','approvals'].includes(name));
+// The texts an Ev Sahibi approves here: one about the deposit, one about paying the Hak Ediş.
+const needsApprovals=()=>isOwner() && (hasDeposit(current) || current.ownerShares);
+const order=()=>Object.keys(stepNumbers).filter(name=>name==='agent'?isOwner():name!=='approvals' || Boolean(current.deposit && needsApprovals()));
 
 // The contacts of everyone in the contract except the party that is being filled in.
 const taken=role=>[contactsOf(member),...Object.entries(current.parties).filter(([id])=>id!==role && id!==current.creator).map(([,party])=>party.typed)];
@@ -166,7 +168,7 @@ const steps={
       }
       // A lower rent can make the other two amounts too high. They are asked again then.
       const {deposit,commission}=current;
-      return {rent,payday,...(isOwner()?{iban}:{}),...(deposit?.amount && !depositAllowed(deposit.amount,rent)?{deposit:null}:{}),...(commission>rent?{commission:null}:{})};
+      return {rent,payday,...(isOwner()?{iban}:{}),...(deposit && depositFault({deposit,rent})?{deposit:null}:{}),...(commission>rent?{commission:null}:{})};
     },
     sample(){setAmount('rent',samples.rent);$('#payday').value='5'}
   },
@@ -176,7 +178,7 @@ const steps={
       const {deposit,rent,commission}=current;
       $$('input[name=deposit]').forEach(input=>{
         const text=$('span',input.parentElement), months=Number(input.value);
-        text.innerHTML=months?months+' kira<small>'+money(months*rent)+'</small>':'Diğer<small>Tutarı kendiniz yazın</small>';
+        text.innerHTML=input.value==='other'?'Diğer<small>Tutarı kendiniz yazın</small>':months?months+' kira<small>'+money(months*rent)+'</small>':'Depozito yok<small>Kiracıdan depozito alınmaz</small>';
       });
       pick('deposit',deposit?(deposit.amount?'other':String(deposit.months)):'');
       setAmount('deposit-amount',deposit?.amount);
@@ -189,7 +191,7 @@ const steps={
       const choice=pickedValue('deposit'), other=choice==='other', amount=amountOf('deposit-amount'), withAgent=Boolean(current.parties.emlakci), commission=amountOf('commission');
       const good=valid([
         ['deposit',choice?'':messages.choose],
-        ['deposit-amount',!other?'':!amount?messages.depositAmount:depositAllowed(amount,current.rent)?'':messages.depositTooHigh],
+        ['deposit-amount',other?messages[depositFault({deposit:{amount},rent:current.rent})]:''],
         ['commission',!withAgent?'':!commission?messages.commission:commission>current.rent?messages.commissionTooHigh:'']
       ]);
       return good && {deposit:other?{amount}:{months:Number(choice)},...(withAgent?{commission}:{})};
@@ -230,7 +232,7 @@ const steps={
     },
     table(){
       const payer=pickedValue('payer'), q=quoteOf(current,payer||'kiraci'), result=$('#payer-result');
-      $('#payer-table').innerHTML=feeTable(q,{pos:Boolean(payer)});
+      $('#payer-table').innerHTML=feeTable(q);
       result.hidden=!payer;
       if(payer)result.innerHTML=specs([
         ['Kiracının ilk ödemesi',q.firstPayment],['Kiracının aylık ödemesi',q.monthlyPayment],
@@ -256,31 +258,31 @@ const steps={
         part('term','Süre',dates.slice(0,3))+part('rent','Kira',[...dates.slice(3),...(isOwner()?[['Kiranın yatacağı hesap',show.iban(current.iban)]]:[])])+part('deposit',current.parties.emlakci?'Depozito ve komisyon':'Depozito',moneyRows(current))+
         part('condition','Taşınmaz durumu',conditionRows(current))+
         part('terms','Şartlar',[...current.terms.map(id=>[contractTexts.terms[id],'Eklendi']),...(current.ownTerm?[['Eklediğiniz şart',escaped(current.ownTerm)]]:[]),...(current.terms.length || current.ownTerm?[]:[['Şartlar','Eklenmedi']])])+
-        part('payer','Ödeme rakamları',[['GarantiKiram Hakedişi',contractTexts.payers[current.payer]],['Kiracının ilk ödemesi',q.firstPayment]]);
+        part('payer','Ödeme rakamları',[['GarantiKiram Hak Edişi',contractTexts.payers[current.payer]],['Kiracının ilk ödemesi',q.firstPayment]]);
       $$('[data-edit]').forEach(button=>button.onclick=()=>openStep(button.dataset.edit,{edit:true}));
-      $('.btn',screenOf('check')).textContent=isOwner()?'Bilgiler doğru, devam et':'Sözleşmeyi oluştur';
+      $('.btn',screenOf('check')).textContent=needsApprovals()?'Bilgiler doğru, devam et':'Sözleşmeyi oluştur';
     },
     async read(){
       steps.check.seen=true;
-      if(isOwner())return {};
+      if(needsApprovals())return {};
       await create([]);
     }
   },
   approvals:{
     answered:()=>false,
     fill(){
-      $('#approve-deposit').checked=$('#approve-withdrawal').checked=false;
-      $('#approve-withdrawal').closest('.approval').parentElement.hidden=!current.ownerShares;
+      for(const [id,shown] of steps.approvals.boxes()){
+        $('#'+id).checked=false;
+        $('#'+id).closest('.approval').parentElement.hidden=!shown;
+      }
     },
+    boxes:()=>[['approve-deposit',hasDeposit(current),'depozito',messages.depositApproval],['approve-withdrawal',current.ownerShares,'cekilme',messages.withdrawalApproval]],
     async read(){
-      const share=current.ownerShares;
-      if(!valid([['approve-deposit',$('#approve-deposit').checked?'':messages.depositApproval],['approve-withdrawal',!share || $('#approve-withdrawal').checked?'':messages.withdrawalApproval]]))return;
-      await create(['depozito',...(share?['cekilme']:[])]);
+      const wanted=steps.approvals.boxes().filter(([,shown])=>shown);
+      if(!valid(wanted.map(([id,,,message])=>[id,$('#'+id).checked?'':message])))return;
+      await create(wanted.map(([,,text])=>text));
     },
-    sample(){
-      $('#approve-deposit').checked=true;
-      $('#approve-withdrawal').checked=current.ownerShares;
-    }
+    sample(){steps.approvals.boxes().forEach(([id,shown])=>{$('#'+id).checked=shown})}
   },
   invite:{
     answered:()=>false,

@@ -1,12 +1,12 @@
 // Stand-in for every service the site will talk to: membership, codes by SMS and e-mail, Garanti
-// BBVA, Google and Apple sign-in, e-Devlet, UAVT addresses and the IBAN check. Rental contracts,
-// cards and payments are in contracts.js, next to this file. The pages only call window.GK.services,
-// so the real site replaces this folder. Every function returns a promise.
+// BBVA, Google and Apple sign-in, UAVT addresses and the IBAN check. Rental contracts, cards and
+// payments are in contracts.js, next to this file. The pages only call window.GK.services, so the
+// real site replaces this folder. Every function returns a promise.
 // A failed call throws a ServiceError; its code is a key of content/messages.js.
 //
 // Everything stays in this browser, under one localStorage key. Nothing is sent anywhere.
 (function (scope, {config, rules, show, demoData}) {
-  const KEY = 'gk-demo', VERSION = 2;
+  const KEY = 'gk-demo', VERSION = 3;
   const SECOND = 1000, MINUTE = 60 * SECOND;
   const CODE = {life:180 * SECOND, resend:60 * SECOND, attempts:3, sends:5};
   const LOCK = {after:5, warnAt:3, time:15 * MINUTE};
@@ -237,12 +237,13 @@
       return {status:owner ? 'match' : 'new',account:copy(given)};
     }),
     // A known member confirms the link with the password.
-    match:call((data,password) => {
+    match:call((data,password,approvals = []) => {
       const {name,account,member:id} = data.connecting || fail('connection');
       const found = data.members.find(item => item.id === id), given = demoData.accounts[name][account];
       if (!found || data.failing || found.password !== fingerprint(password)) fail('signInPassword');
       if (given.nationalId && found.identity && found.identity.nationalId !== given.nationalId) fail('garantiFailed');
       found.links[name] = given.subject;
+      found.approvals.push(...stamp(approvals));
       data.session = found.id;
       data.connecting = null;
       return publicView(data,found);
@@ -274,10 +275,6 @@
     })
   };
 
-  const edevlet = {
-    // Comes back from e-Devlet with the identity of the member.
-    identity:call(data => data.failing ? fail('edevletMismatch') : {...demoData.edevlet,source:'edevlet'})
-  };
 
   // UAVT: the choices of the next level for the levels picked so far, then the code of the address.
   const address = {
@@ -329,11 +326,11 @@
       for (const [name,value] of Object.entries(fields)) (PERSONAL.includes(name) ? current : current.profiles[type])[name] = value;
       return publicView(data,current);
     }),
+    // What the member typed in counts, it is not checked anywhere.
     complete:call((data,type,approvals = []) => {
       const current = signedIn(data), draft = current.profiles[type];
-      if (data.failing) fail('edevletMismatch');
+      if (data.failing) fail('connection');
       if (draft.licence && data.members.some(other => other !== current && other.profiles.emlakci?.complete && other.profiles.emlakci.licence === draft.licence)) fail('licenceTaken');
-      current.identity.source = 'edevlet';
       current.approvals.push(...stamp(approvals));
       Object.assign(draft,{complete:true,at:new Date().toISOString()});
       return publicView(data,current);
@@ -369,7 +366,7 @@
     async reset() { try { localStorage.removeItem(KEY); } catch {} }
   };
 
-  scope.services = {member,provider,edevlet,address,addressOf,bank,profile,contact,demo};
+  scope.services = {member,provider,address,addressOf,bank,profile,contact,demo};
   // For contracts.js only.
   scope.mock = {call,look,fail,signedIn,activeRole,publicView,sendCode,codeState,useCode,stamp,copy,read,write,upkeep,summary};
 })(...(typeof window !== 'undefined' ? [window.GK,window.GK] : [module.exports,{...require('../config.js'),...require('../rules.js'),...require('./demo-data.js')}]));

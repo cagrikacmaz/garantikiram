@@ -28,9 +28,8 @@ const example={rent:30000,depositMonths:3,commission:30000};
 const tenant=quote({...example,payer:'kiraci'});
 const owner=quote({...example,commission:0,payer:'evsahibi'});
 const values={
-  hakedis:percent(config.rates.service),
+  serviceRate:percent(config.rates.service),
   kdv:percent(config.rates.vat),
-  pos:percent(config.rates.pos),
   rent:money(tenant.rent),
   deposit:money(tenant.deposit),
   depositAndRent:money(tenant.deposit+tenant.rent),
@@ -38,8 +37,6 @@ const values={
   commissionVat:money(tenant.commissionVat),
   commissionTotal:money(tenant.commissionTotal),
   service:money(tenant.tenantService),
-  posAmount:money(tenant.pos),
-  serviceAndPos:money(tenant.tenantService+tenant.pos),
   firstPayment:money(tenant.firstPayment),
   monthlyExtra:money(tenant.monthlyPayment-tenant.rent),
   monthlyPayment:money(tenant.monthlyPayment),
@@ -98,11 +95,11 @@ function rolePage(id){
     const field=(label,control,extra='')=>'          <div class="field"'+extra+'>'+label+control+'</div>\n';
     const amount=(name,label,value)=>field('<label for="'+name+'">'+label+'</label>','<div class="money"><input type="text" inputmode="numeric" id="'+name+'" value="'+value+'" maxlength="11" autocomplete="off" aria-describedby="'+name+'-error"><span>TRY</span></div><p class="field-error" id="'+name+'-error" hidden></p>');
     const choice=(name,label,options)=>field('<label for="'+name+'">'+label+'</label>','<select id="'+name+'">'+options.map(([value,text])=>'<option value="'+value+'"'+(value===options.selected?' selected':'')+'>'+text+'</option>').join('')+'</select>');
-    const deposits=[['1','1 kira'],['2','2 kira'],['3','3 kira'],['other','Diğer']];
+    const deposits=[['0','Depozito yok'],['1','1 kira'],['2','2 kira'],['3','3 kira'],['other','Diğer']];
     deposits.selected='3';
     const payers=[['kiraci','Kiracı'],['evsahibi','Ev Sahibi'],['yari','%50 - %50']];
     let fields=amount('rent','Aylık kira','30.000');
-    if(id!=='emlakci')fields+=choice('deposit','Depozito',deposits)+amount('deposit-amount','Depozito tutarı','').replace('class="field"','class="field" id="deposit-other" hidden')+choice('payer','GarantiKiram Hakedişini kim ödeyecek?',payers);
+    if(id!=='emlakci')fields+=choice('deposit','Depozito',deposits)+amount('deposit-amount','Depozito tutarı','').replace('class="field"','class="field" id="deposit-other" hidden')+choice('payer','GarantiKiram Hak Edişini kim ödeyecek?',payers);
     if(id==='kiraci')fields+='          <label class="checkline field"><span>Emlakçı var</span><input role="switch" type="checkbox" id="broker" checked></label>\n';
     if(id!=='evsahibi')fields+=amount('commission','Emlakçı komisyonu, KDV hariç','30.000').replace('class="field"','class="field" id="commission-line"').replace('<p class="field-error"','<small id="commission-hint">En fazla 1 aylık kira; daha düşük girilebilir.</small><p class="field-error"');
     const side=roleIds.find(other=>config.roles[other].banner!==config.roles[id].banner)||id;
@@ -188,7 +185,7 @@ const questions=()=>({
   }),
   page:'faq',
   title:'Sıkça sorulan sorular | GarantiKiram',
-  description:'Kira sözleşmesi, kredi kartıyla kira ödemesi, GarantiKiram Hakedişi, depozito, sigorta ve emlakçı komisyonu hakkında sorular ve yanıtlar.',
+  description:'Kira sözleşmesi, kredi kartıyla kira ödemesi, GarantiKiram Hak Edişi, depozito, sigorta ve emlakçı komisyonu hakkında sorular ve yanıtlar.',
   pageScripts:['faq.js'],
   topics:faq.map(([title],i)=>'<button type="button" data-topic="'+(i+1)+'" aria-pressed="false">'+title+'</button>').join(''),
   groups:faq.map(([title,items],i)=>'<section class="faq" data-group="'+(i+1)+'"><h2>'+title+'</h2><div class="accordions">'+accordions(items.map(item=>[item.q,item.a]))+'</div></section>').join('')

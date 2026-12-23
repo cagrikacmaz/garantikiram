@@ -343,6 +343,7 @@ textarea.input{display:block;height:auto;min-height:140px;padding-block:14px;lin
 .form-error a{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .fine{font-size:.96rem}
 .fine+.fine{margin-top:-12px}
+.duty{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;line-height:1.6;color:var(--muted)}
 .approvals{display:grid;gap:14px;padding-top:20px;border-top:1px solid var(--line)}
 .approval{display:flex;gap:13px;align-items:flex-start}
 .approval input,.presenter input[type=radio]{accent-color:var(--green)}

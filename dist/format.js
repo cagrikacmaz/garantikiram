@@ -1,4 +1,4 @@
-// Amounts and rates as they are written on the site: 30.000,00 TRY and %1,2.
+// Amounts and rates as they are written on the site: 30.000,00 TRY and %1.
 (function (scope) {
   const amount = new Intl.NumberFormat('tr-TR', { minimumFractionDigits:2, maximumFractionDigits:2 });
   const rate = new Intl.NumberFormat('tr-TR', { maximumFractionDigits:2 });

@@ -6,7 +6,8 @@
     // What the cards show for each status in contract.js, and the colour of the label.
     statuses:{
       draft:['Beklemede','waiting'], ready:['Beklemede','waiting'], sent:['Beklemede','waiting'], correction:['Beklemede','waiting'], payment:['Beklemede','waiting'],
-      done:['Tamamlandı','done'], cancelled:['İptal','stopped'], expired:['Süresi doldu','stopped'], ended:['Sona erdi','closed']
+      // ended: the GarantiKiram service is over (HIZMET_IPTAL). The rental contract itself goes on.
+      done:['Tamamlandı','done'], cancelled:['İptal','stopped'], expired:['Süresi doldu','stopped'], ended:['Hizmet iptal edildi','closed']
     },
     // From the requirements
     invitationStates:{none:'Davetiye bekliyor', sent:'Davetiye Gönderildi', correction:'Düzeltme Talep Edildi', approved:'Onayladı', rejected:'Reddetti', notMine:'Bana ait değil'},
@@ -22,7 +23,7 @@
       correct:['Sizden bir düzeltme istendi.','Talebi yanıtlayın','sozlesme-durumu/?no={id}'],
       waitCorrection:['Düzeltme talebinin yanıtı bekleniyor.','Durumu görün','sozlesme-durumu/?no={id}'],
       pay:['Tüm taraflar onayladı. Sıra ilk ödemede.','Ödemeye geçin','odeme/?no={id}'],
-      share:['Tüm taraflar onayladı. Hakediş payınız için onayınız gerekiyor.','Onay formunu açın','sozlesme-durumu/?no={id}'],
+      share:['Tüm taraflar onayladı. Hak Ediş payınız için onayınız gerekiyor.','Onay formunu açın','sozlesme-durumu/?no={id}'],
       waitPayment:['Tüm taraflar onayladı. Kiracının ödemesi bekleniyor.','Durumu görün','sozlesme-durumu/?no={id}'],
       document:['','Sözleşmeyi görün','sozlesme-belgesi/?no={id}'],
       reactivate:['Davetiyenin süresi doldu. Sözleşmeyi bir kez yeniden açabilirsiniz.','Yeniden etkinleştir','sozlesme-durumu/?no={id}'],
@@ -34,15 +35,16 @@
     // Why a contract was closed.
     closed:{
       rejected:'{name} davetiyeyi reddetti.', notMine:'{name} “Bu davet bana ait değil” yanıtını verdi.', stopped:'{role} kararı ile iptal',
-      replaced:'Ev Sahibi aynı taşınmaz için başka bir sözleşmeyle devam ediyor.', expired:'Davetiyeye süresi içinde yanıt verilmedi.'
+      replaced:'Ev Sahibi aynı taşınmaz için başka bir sözleşmeyle devam ediyor.', expired:'Davetiyeye süresi içinde yanıt verilmedi.',
+      ended:'GarantiKiram hizmeti iptal edildi. Kira sözleşmeniz geçerliliğini korur, kira doğrudan Ev Sahibine ödenir.'
     },
     history:{
       created:'Sözleşme başlatıldı', completed:'Sözleşme bilgileri tamamlandı', sent:'Davetiyeler gönderildi', opened:'Davetiye açıldı', approved:'Onaylandı',
-      allApproved:'Tüm taraflar onayladı', shareApproved:'Hakediş payı onaylandı', correctionAsked:'Düzeltme istendi', corrected:'Düzeltme kabul edildi', notCorrected:'Düzeltme kabul edilmedi',
+      allApproved:'Tüm taraflar onayladı', shareApproved:'Hak Ediş payı onaylandı', correctionAsked:'Düzeltme istendi', corrected:'Düzeltme kabul edildi', notCorrected:'Düzeltme kabul edilmedi',
       extensionAsked:'Ek süre istendi', extended:'Ek süre verildi', notExtended:'Ek süre verilmedi', rejected:'Davetiye reddedildi', notMine:'Davetiye bana ait değil denildi',
-      stopped:'Süreç iptal edildi', replaced:'Başka bir sözleşmeyle devam edildi', expired:'Davetiyenin süresi doldu', reactivated:'Yeniden etkinleştirildi', paid:'İlk ödeme yapıldı', ended:'Sözleşme sona erdi'
+      stopped:'Süreç iptal edildi', replaced:'Başka bir sözleşmeyle devam edildi', expired:'Davetiyenin süresi doldu', reactivated:'Yeniden etkinleştirildi', paid:'İlk ödeme yapıldı', ended:'GarantiKiram hizmeti iptal edildi'
     },
-    fields:{rent:'Aylık kira', deposit:'Depozito', commission:'Emlakçı komisyonu', payer:'GarantiKiram Hakedişini ödeyen'},
+    fields:{rent:'Aylık kira', deposit:'Depozito', commission:'Emlakçı komisyonu', payer:'GarantiKiram Hak Edişini ödeyen'},
 
     // Kira Sözleşmesi Oluştur
     guide:{
@@ -69,7 +71,6 @@
       emlakci:'Bu UAVT Adres Kodu için devam eden bir sözleşme süreci var. Devam etmeniz halinde Ev Sahibine bildirim gönderilecektir. Onaylıyor musunuz?'
     },
     checkNote:'Kiracıdan tahsil edilecek ödemelerde ve GarantiKiram tarafından sunulacak diğer tekliflerde, kira sözleşmenizde yukarıda belirttiğiniz bilgiler esas alınacaktır. Onaylamadan önce lütfen bilgilerin doğruluğunu kontrol ediniz.',
-    withdrawal:'GarantiKiram hakediş bedelinin “Ev Sahibi öder” veya “%50 - %50” seçeneğiyle ödenmesi taraflarca onaylanıp ödemeler başladıktan sonra, Kiracının onayı olmadan süreçten çekilemeyeceğimi okudum, anladım ve kabul ediyorum.',
     // Ready terms of step 5. The texts wait for the legal team.
     terms:{kullanim:'Kullanım şekli', artis:'Kira artış hükümleri', kiraci:'Kiracının yükümlülükleri', evsahibi:'Ev Sahibinin yükümlülükleri'},
     termPending:'Bu şartın metni Hukuk ekibi tarafından hazırlanacaktır.',
@@ -86,12 +87,8 @@
 
     // The invitation page. From the requirements
     notice:'Bu kira sözleşmesi daveti, {name} tarafından kişisel bilgileriniz sisteme girilerek oluşturulmuştur. Daveti açtığınızda sözleşmenin taraflarını, kiraya verilen taşınmazın bilgilerini ve mali koşulları görüntüleyebilirsiniz. Davete yanıt vermek için 7 gününüz bulunmaktadır. Bu süreyi ek süre talebinde bulunarak en fazla 21 güne kadar uzatabilirsiniz. 21 gün içinde yanıt verilmemesi hâlinde bilgileriniz sistemden otomatik olarak silinecektir. Bilgileriniz, {kvkk} kapsamında yalnızca bu davetin yürütülmesi amacıyla işlenmekte ve saklanmaktadır.',
-    shareNotice:'Bu kira sürecinde GarantiKiram Hakediş Bedelinin {share} sizin ödemeniz şeklinde giriş yapılıp taraflarca onaylandığı için Kiracının onayı olmadan süreçten çekilemezsiniz. GarantiKiram hakedişi ödemesinden çekilmek istemeniz durumunda talebiniz Kiracıya iletilir ve Kiracı onaylarsa süreç sona erer. Kiracının ödemesi tamamlandıktan sonra süreçten çekilemezsiniz. Bu aşamadan sonraki hak ve yükümlülükleriniz kira sözleşmesine ve 6098 sayılı Türk Borçlar Kanunu hükümlerine tabidir.',
+    // The part of the Ev Sahibi, as the approval of it says it.
     shares:{evsahibi:'tamamını', yari:'%50’sini'},
-    shareBoxes:[
-      'Sözleşmeyi ve hakediş paylaşımını onayladıktan sonra Kiracının onayı olmadan süreçten çekilemeyeceğimi okudum, anladım ve kabul ediyorum.',
-      'Ödemeyi onayladıktan sonra GarantiKiram aracılık hizmeti için cayma hakkımı kullanamayacağımı kabul ediyorum.'
-    ],
     refuse:{
       rejected:['Davetiyeyi reddetmek istiyor musunuz?','Sözleşme süreci kapanır ve daveti gönderen bilgilendirilir. Bu işlem geri alınamaz.','Reddet'],
       notMine:['Bu davet size ait değil mi?','Davetiye kapanır ve daveti gönderen bilgilendirilir. İletişim bilginiz 7 gün içinde silinir.','Bana ait değil']
@@ -105,11 +102,6 @@
       gone:['Davetiye bulunamadı','Bağlantıyı mesajdaki haliyle açtığınızdan emin olun.']
     },
 
-    // Payment. From the requirements
-    standingOrder:'Düzenli Ödeme Talimatı: {start} - {end} tarihleri arasında aylık kira bedeli ödemelerimin ve GarantiKiram hakediş bedelinin her ayın {day} kayıtlı kartlarımdan çekilmesine onay veriyorum.',
-    // The requirements name the fee differently here. The site uses one name for it everywhere.
-    withdrawalRight:'Ödemeyi onaylayana kadar, herhangi bir gerekçe göstermeden ve hiçbir bedel ödemeden kira sözleşmesi sürecinden çekilebilirsiniz. “Ödemeyi Onayla” butonuna bastığınızda GarantiKiram’ın aracılık hizmeti, onayınızla birlikte cayma süresi dolmadan ifa edilmiş olur. Bu nedenle depozito, ilk kira, varsa emlakçı komisyonu ve GarantiKiram Hakedişi ödemeleriniz tamamlandıktan sonra aracılık hizmetine ilişkin cayma hakkınızı kullanamazsınız. GarantiKiram kira sözleşmesinin tarafı değildir. Kira sözleşmesinin sona ermesi ve depozitonun iadesi, kira sözleşmesi ve 6098 sayılı Türk Borçlar Kanunu hükümlerine tabidir. Ödeme sonrasında taşınmazın teslim edilmemesi hâlinde iade koşulları İptal ve İade Koşulları sayfasında yer almaktadır. Süreçte satın aldığınız sigorta ürünleri, sigorta şirketinin poliçe koşullarına ve ilgili mevzuattaki cayma hükümlerine tabidir.',
-    withdrawalRightBox:'GarantiKiram aracılık hizmetinin onayımla cayma süresi dolmadan ifa edileceğini ve ödemelerin tamamlanmasıyla bu hizmete ilişkin cayma hakkımı kaybedeceğimi okudum, anladım ve kabul ediyorum.',
     insuranceBanner:'Size özel GarantiKiram Sigorta teklifleri',
     ownerPays:'Ev Sahibi kartla ödeme yapmaz. Tutarlar IBAN’ınıza aktarılır.',
 
@@ -156,10 +148,27 @@
       commissions:['Henüz komisyon kaydı yok','Taraf olduğunuz sözleşmenin ilk ödemesi yapıldığında komisyonunuz burada görünür.'],
       invitations:['Bekleyen davetiyeniz yok','Ev Sahibi ya da Emlakçı sizi davet ettiğinde davetiyeniz burada görünür.'],
       notices:['Bildiriminiz yok','Sözleşmelerinizle ilgili gelişmeler burada görünür.'],
-      policies:['Kayıtlı poliçeniz yok','Sigorta işlemleri GarantiKiramsigorta.com.tr üzerinden yapılır. Aldığınız poliçeler burada görünür.']
+      policies:['Kayıtlı poliçeniz yok','GarantiKiram’da tamamlanan bir kira sözleşmeniz olduğunda poliçeleriniz burada görünür.']
+    },
+    // What comes with a contract, by role, and what is bought from the insurance company. Cover
+    // limits and claim rules are not settled yet, so nothing is said about them.
+    insurance:{
+      included:{
+        evsahibi:[
+          ['Kira Güvence Sigortası','GarantiKiram’da yapılan her kira sözleşmesinde Ev Sahibi için düzenlenir.'],
+          ['Hukuki Koruma Sigortası','GarantiKiram’da yapılan her kira sözleşmesinde Ev Sahibi için düzenlenir.']
+        ],
+        kiraci:[['Kira Ödeyen Ferdi Kaza Sigortası','Bireysel Kiracı için düzenlenir ve kişiye özeldir.']]
+      },
+      optional:[['DASK','Zorunlu deprem sigortası'],['Konut Sigortası','Ev Sahibi için konut, Kiracı için eşya']],
+      includedTitle:'Pakete dahil', optionalTitle:'İsteğe bağlı',
+      paid:'Primlerini GarantiKiram öder, sizden ödeme alınmaz.',
+      own:'Bedelini sigorta şirketinin kendi sayfasında ödersiniz. GarantiKiram ödemelerinize eklenmez.',
+      // From the requirements
+      company:'Kira Ödeyen Ferdi Kaza Sigortası kişiye özeldir; şirketler bu sigortadan yararlanamaz.'
     },
     // From the requirements
-    cardsText:'Buradaki kart bilgileriniz kira sözleşmesi kapsamında yapılması gereken ödemeler (depozito, ilk kira, aylık kira ve seçildiyse GarantiKiram Hakedişi) için kullanılacaktır.',
+    cardsText:'Buradaki kart bilgileriniz kira sözleşmesi kapsamında yapılması gereken ödemeler (depozito, ilk kira, aylık kira ve seçildiyse GarantiKiram Hak Edişi) için kullanılacaktır.',
     cardsTextAgent:'Buradaki kartlarınız GarantiKiram’a yapılacak ödemeler için kullanılır.',
     marketing:{
       text:'Kampanya ve tanıtım mesajları için izinlerinizi buradan açıp kapatabilirsiniz.',
@@ -193,6 +202,8 @@
       sample:'Bu belge örnektir, hukuki geçerliliği yoktur.',
       title:'Kira Sözleşmesi',
       barcode:'GK Sözleşme Barkod Numarası',
+      // From the requirements
+      noDeposit:'Depozito alınmamıştır.',
       footer:'Bu belge GarantiKiram önizlemesinde örnek bilgilerle hazırlanmıştır.'
     }
   };

@@ -13,7 +13,7 @@
         'Aylık kiranız, sözleşmedeki ödeme gününde kartınızdan otomatik çekilir.'
       ],
       // Draft
-      guarantee:'Pakete dahil Kira Ödeyen Ferdi Kaza Sigortası, maluliyet ya da vefat halinde 12 aya kadar kirayı karşılar.',
+      guarantee:'Bireysel Kiracılar için Kira Ödeyen Ferdi Kaza Sigortası pakete dahildir. Primini GarantiKiram öder.',
       more:'Kiracı için nasıl çalıştığını görün',
       // Draft
       card:'Depozitoyu, komisyonu ve kirayı kredi kartıyla ödemek isteyenler için.',
@@ -25,16 +25,16 @@
         intro:'Depozitonuzu, ilk kiranızı ve emlakçı komisyonunu kartınızla ödeyin. Kira sözleşmenizi GarantiKiram’da onaylayın, aylık kiranız kartınızdan otomatik çekilsin.'
       },
       steps:[
-        ['Üye olun, Kiracı profilinizi oluşturun; bilgileriniz e-Devlet ile doğrulansın',
-          'user','Kiracı profili',[['Üyelik','Tamamlandı'],['Kiracı tipi','Bireysel'],['e-Devlet','Doğrulandı']],'Profil hazır'],
+        ['Üye olun, Kiracı profilinizi oluşturun',
+          'user','Kiracı profili',[['Üyelik','Tamamlandı'],['Kiracı tipi','Bireysel'],['Kredi kartı','Var']],'Profil hazır'],
         ['Ev Sahibinizden ya da Emlakçınızdan gelen davetiyeyi inceleyin',
           'anahtar','Gelen davetiye',[['Konut','Kadıköy / İstanbul'],['Süre','12 ay'],['Aylık kira','{rent}']],'Davetiye alındı'],
         ['Koşulları onaylayın ya da düzeltme isteyin',
-          'page','Sözleşme koşulları',[['Depozito','{deposit}'],['Ödeme günü','Her ayın 5’i'],['Hakediş','Kiracı öder']],'Koşullar onaylandı'],
+          'page','Sözleşme koşulları',[['Depozito','{deposit}'],['Ödeme günü','Her ayın 5’i'],['Hak Ediş','Kiracı öder']],'Koşullar onaylandı'],
         ['Depozito, ilk kira ve komisyonu kredi kartınızla ödeyin',
-          'card','İlk ödeme',[['Depozito ve ilk kira','{depositAndRent}'],['Emlakçı komisyonu + KDV','{commissionTotal}'],['Hakediş ve POS komisyonu','{serviceAndPos}'],['Toplam','{firstPayment}']],'Ödeme alındı'],
+          'card','İlk ödeme',[['Depozito ve ilk kira','{depositAndRent}'],['Emlakçı komisyonu + KDV','{commissionTotal}'],['Hak Ediş + KDV','{service}'],['Toplam','{firstPayment}']],'Ödeme alındı'],
         ['Aylık kiranız her ay kartınızdan otomatik çekilsin',
-          'card','Aylık ödeme',[['Kira','{rent}'],['Hakediş ve POS komisyonu','{monthlyExtra}'],['Kartınızdan çekilen','{monthlyPayment}']],'Otomatik ödeme açık']
+          'card','Aylık ödeme',[['Kira','{rent}'],['Hak Ediş + KDV','{monthlyExtra}'],['Kartınızdan çekilen','{monthlyPayment}']],'Otomatik ödeme açık']
       ],
       benefits:[
         'Depozito, ilk kira ve komisyonu tek yerden kredi kartıyla ödeyin',
@@ -45,13 +45,12 @@
       // Draft
       guarantees:[
         ['Depozito iadesinde','Depozito, ödeme sonrası “depozito” açıklamasıyla Ev Sahibinin kiranın yattığı hesabına aktarılır. İadesi Kiracı ile Ev Sahibi arasındadır, GarantiKiram iadeye aracılık etmez.'],
-        ['Maluliyet ya da vefat halinde','Pakete dahil Kira Ödeyen Ferdi Kaza Sigortası, Kiracının maluliyeti ya da vefatı halinde 12 aya kadar kirayı karşılar. Kişiye özeldir, şirketler bu sigortadan yararlanamaz.'],
-        ['Kira ödenmezse','Kira Güvence Sigortası isteğe bağlıdır, yalnızca Ev Sahibi ve Kiracıya açıktır. Teminat ve başvuru koşulları poliçede yer alır.'],
+        ['Maluliyet ya da vefat halinde','Kira Ödeyen Ferdi Kaza Sigortası pakete dahildir, primini GarantiKiram öder. Kişiye özeldir, şirketler bu sigortadan yararlanamaz.'],
         ['Kart bilgilerinde','Kart GarantiPay altyapısında saklanır. GarantiKiram kart numarasını görmez, yalnızca maskeli kart bilgisi gösterilir.']
       ],
       fee:{
-        figure:'{hakedis} + KDV',
-        lines:['Seçime göre hakedişin tamamı, yarısı ya da hiçbiri','Kiracı payı kartınızdan tahsil edilir','Emlakçı komisyonu en fazla 1 aylık kira + KDV']
+        figure:'{serviceRate} + KDV',
+        lines:['Seçime göre hak edişin tamamı, yarısı ya da hiçbiri','Kiracı payı kartınızdan tahsil edilir','Emlakçı komisyonu en fazla 1 aylık kira + KDV']
       },
       // Draft
       join:['Kiracı profilinizi oluşturun','Üye olurken yalnızca ad, soyad, cep telefonu ya da e-posta ve şifre istenir.']
@@ -68,7 +67,7 @@
         'Portföyünüzü, sözleşmelerinizi ve komisyonlarınızı tek panelden izlersiniz. Panel kullanımı ücretsizdir.'
       ],
       // Draft
-      guarantee:'Komisyonunuz Kiracının kartından tahsil edilir, üzerinden GarantiKiram Hakedişi alınmaz.',
+      guarantee:'Komisyonunuz Kiracının kartından tahsil edilir, üzerinden GarantiKiram Hak Edişi alınmaz.',
       more:'Emlakçı için nasıl çalıştığını görün',
       // Draft
       card:'Kira sözleşmesini başlatıp komisyonunu tek panelden izlemek isteyenler için.',
@@ -80,8 +79,8 @@
         intro:'Taşınmazlarınızı portföyünüze ekleyin, kira sözleşmesini başlatın, iki tarafı da davet edin. Komisyonunuz Kiracının kartından tahsil edilsin.'
       },
       steps:[
-        ['Üye olun, Emlakçı profilinizi oluşturun; bilgileriniz e-Devlet ile doğrulansın',
-          'user','Emlakçı profili',[['Üyelik','Tamamlandı'],['Yetki belgesi no','Girildi'],['e-Devlet','Doğrulandı']],'Profil hazır'],
+        ['Üye olun, Emlakçı profilinizi oluşturun',
+          'user','Emlakçı profili',[['Üyelik','Tamamlandı'],['Yetki belgesi no','Girildi'],['IBAN','Eklendi']],'Profil hazır'],
         ['Portföyünüze taşınmazlarınızı ekleyin, Ev Sahibinden kiralama yetkisi alın',
           'ev','Portföy',[['Taşınmaz','Daire'],['Adres','Kadıköy / İstanbul'],['Kiralama yetkisi','Onaylandı']],'Taşınmaz eklendi'],
         ['Kira sözleşmesini başlatın, Ev Sahibini ve Kiracıyı davet edin',
@@ -93,20 +92,20 @@
       ],
       benefits:[
         'Yeni kayıt dakikalar içinde, kağıt işi yok',
-        'Bilgileriniz e-Devlet ile doğrulanır',
+        'Onayların kimde beklediğini görürsünüz',
         'Komisyonunuz Kiracının kartından tahsil edilir',
         'Portföy ve komisyon takibiniz tek ekranda'
       ],
       // Draft
       guarantees:[
-        ['Komisyon tahsilatında','Komisyon Kiracının kartından tahsil edilir ve üzerinden GarantiKiram Hakedişi alınmaz. Emlakçının faturası doğrulanınca hesabına aktarılır.'],
+        ['Komisyon tahsilatında','Komisyon Kiracının kartından tahsil edilir ve üzerinden GarantiKiram Hak Edişi alınmaz. Emlakçının faturası doğrulanınca hesabına aktarılır.'],
         ['Kiralama yetkisinde','Ev Sahibinin verdiği yetki taşınmaz bazında, tarih ve saatiyle kaydedilir. Komisyon yalnızca sözleşmede taraf olan yetkili Emlakçıya ödenir.'],
         ['Depozito iadesinde','Depozito Ev Sahibinin hesabına aktarılır. İadesi Kiracı ile Ev Sahibi arasındadır, GarantiKiram iadeye aracılık etmez.'],
-        ['Sigortada','Kira Güvence Sigortası isteğe bağlıdır, yalnızca Ev Sahibi ve Kiracıya açıktır. Kira Ödeyen Ferdi Kaza Sigortası pakete dahildir ve Kiracı içindir.']
+        ['Sigortada','Kira Güvence ve Hukuki Koruma sigortaları Ev Sahibi için, Kira Ödeyen Ferdi Kaza Sigortası bireysel Kiracı için pakete dahildir. Primlerini GarantiKiram öder.']
       ],
       fee:{
         figure:'Komisyondan kesinti yok',
-        lines:['Emlakçı komisyonu üzerinden hakediş alınmaz','Panel kullanımı ücretsiz']
+        lines:['Emlakçı komisyonu üzerinden hak ediş alınmaz','Panel kullanımı ücretsiz']
       },
       // Draft
       join:['Emlakçı profilinizi oluşturun','Üye olurken yalnızca ad, soyad, cep telefonu ya da e-posta ve şifre istenir.']
@@ -115,7 +114,7 @@
     evsahibi: {
       name:'Ev Sahibi', tab:'Ev Sahibiyim', icon:'ev',
       title:['Kira gelirinizi','güvenceye alın.'],
-      story:'Sözleşmenizi dijitalde hazırlayın. Kiracınız kredi kartıyla ödesin, kiranız her ay hesabınıza geçsin. Dilerseniz kira alacağınızı sigortalayın.',
+      story:'Sözleşmenizi dijitalde hazırlayın. Kiracınız kredi kartıyla ödesin, kiranız her ay hesabınıza geçsin. Kira Güvence Sigortanız pakete dahil.',
       // Draft
       about:[
         'Kira sözleşmesini dijital ortamda hazırladığınız, Kiracınızı ve Emlakçınızı davet ettiğiniz kiralama platformu.',
@@ -123,7 +122,7 @@
         'Mülklerinizi, sözleşmelerinizi ve kira ödemelerinizi tek panelden izlersiniz.'
       ],
       // Draft
-      guarantee:'Dilerseniz Kira Güvence Sigortası ile ödenmeyen kiraya karşı güvence alırsınız.',
+      guarantee:'Kira Güvence ve Hukuki Koruma sigortalarınız pakete dahildir. Primlerini GarantiKiram öder.',
       more:'Ev Sahibi için nasıl çalıştığını görün',
       // Draft
       card:'Kirasını her ay banka hesabına almak isteyenler için.',
@@ -135,16 +134,16 @@
         intro:'Kira sözleşmesini dijital ortamda hazırlayın, Kiracınızı davet edin. Kiracınız kartıyla ödesin, kiranız her ay banka hesabınıza geçsin.'
       },
       steps:[
-        ['Üye olun, Ev Sahibi profilinizi oluşturun; bilgileriniz e-Devlet ile doğrulansın',
-          'user','Ev Sahibi profili',[['Üyelik','Tamamlandı'],['Banka hesabı','Eklendi'],['e-Devlet','Doğrulandı']],'Profil hazır'],
+        ['Üye olun, Ev Sahibi profilinizi oluşturun',
+          'user','Ev Sahibi profili',[['Üyelik','Tamamlandı'],['Mülk','Eklendi'],['Banka hesabı','Eklendi']],'Profil hazır'],
         ['Mülkünüzü UAVT adresiyle ekleyin; isterseniz Emlakçınıza kiralama yetkisi verin',
           'ev','Mülk',[['Taşınmaz','Daire'],['Adres','Kadıköy / İstanbul'],['Emlakçı yetkisi','Verildi']],'Mülk eklendi'],
-        ['Kira sözleşmesini oluşturun: kira, depozito, ödeme günü ve GarantiKiram Hakedişini kimin ödeyeceği',
-          'page','Kira sözleşmesi',[['Aylık kira','{rent}'],['Depozito','{deposit}'],['Ödeme günü','Her ayın 5’i'],['Hakediş','Ev Sahibi öder']],'Sözleşme hazır'],
+        ['Kira sözleşmesini oluşturun: kira, depozito, ödeme günü ve GarantiKiram Hak Edişini kimin ödeyeceği',
+          'page','Kira sözleşmesi',[['Aylık kira','{rent}'],['Depozito','{deposit}'],['Ödeme günü','Her ayın 5’i'],['Hak Ediş','Ev Sahibi öder']],'Sözleşme hazır'],
         ['Kiracınızı ve varsa Emlakçınızı SMS, WhatsApp, e-posta ya da Telegram ile davet edin',
           'user','Davetiyeler',[['Kiracı','SMS ile gönderildi'],['Emlakçı','WhatsApp ile gönderildi']],'Davetiyeler gönderildi'],
         ['Kiracınız onaylayıp kartıyla ödesin; kiranız her ay hesabınıza aktarılsın',
-          'card','Aylık kira',[['Kira','{rent}'],['Hakediş payınız','{ownerMonthlyService}'],['Hesabınıza geçen','{ownerMonthlyRent}']],'Kira aktarıldı']
+          'card','Aylık kira',[['Kira','{rent}'],['Hak Ediş payınız','{ownerMonthlyService}'],['Hesabınıza geçen','{ownerMonthlyRent}']],'Kira aktarıldı']
       ],
       benefits:[
         'Kira her ay aynı gün hesabınızda',
@@ -154,13 +153,13 @@
       ],
       // Draft
       guarantees:[
-        ['Kira ödenmezse','İsteğe bağlı Kira Güvence Sigortası, ödenmeyen kiraya karşı poliçe koşullarına göre güvence sağlar. Yalnızca Ev Sahibi ve Kiracıya açıktır, hasar başvurusu sigorta şirketine yapılır.'],
+        ['Kira ödenmezse','Kira Güvence ve Hukuki Koruma sigortaları her Ev Sahibi için pakete dahildir. Primlerini GarantiKiram öder, poliçeyi sigorta şirketi düzenler.'],
         ['Kart çekilemezse','Kayıtlı kartlar 3 gün üst üste, günde 2 kez yeniden denenir. Kiracı ve Ev Sahibi aynı anda bilgilendirilir.'],
-        ['Kiracının maluliyeti ya da vefatında','Pakete dahil Kira Ödeyen Ferdi Kaza Sigortası 12 aya kadar kirayı karşılar. Kişiye özeldir, kiracı bir şirketse geçerli değildir.'],
+        ['Kiracının maluliyeti ya da vefatında','Kira Ödeyen Ferdi Kaza Sigortası bireysel Kiracı için pakete dahildir. Kişiye özeldir, kiracı bir şirketse geçerli değildir.'],
         ['Depozito iadesinde','Depozito, ödeme sonrası Ev Sahibinin hesabına aktarılır. Saklanması ve sözleşme sona erdiğinde iadesi Ev Sahibinin sorumluluğundadır, GarantiKiram iadeye aracılık etmez.']
       ],
       fee:{
-        figure:'{hakedis} + KDV',
+        figure:'{serviceRate} + KDV',
         lines:['Depozito, ilk kira ve her aylık kira üzerinden','Ev Sahibi, Kiracı ya da %50 - %50 ödenebilir','Ev Sahibi payı kendisine ödenecek tutardan düşülür']
       },
       // Draft

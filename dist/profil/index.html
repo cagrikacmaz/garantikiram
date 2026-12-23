@@ -123,11 +123,9 @@
           <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
     </form>
     <form data-step="identity" novalidate hidden>
-          <div class="step-head"><h1 tabindex="-1">Kimlik bilgileriniz</h1><p class="entry-lead">e-Devlet ile doldurabilir ya da kendiniz yazabilirsiniz.</p></div>
+          <div class="step-head"><h1 tabindex="-1">Kimlik bilgileriniz</h1><p class="entry-lead">Kira sözleşmesinde beyan ettiğiniz bu bilgiler esas alınır.</p></div>
           <div class="known" id="identity-known" hidden><div class="specs"></div><button type="button" class="text-link" id="identity-change">Bilgileri değiştir</button></div>
           <div class="fields" id="identity-typed">
-          <button type="button" class="bank" id="edevlet"><svg class="ic" aria-hidden="true"><use href="#shield"/></svg><span><strong>e-Devlet ile giriş</strong><small>Bilgileriniz otomatik dolar</small></span><svg class="ic" aria-hidden="true"><use href="#ileri"/></svg></button>
-          <p class="or">ya da kendiniz yazın</p>
           <div class="field"><label for="national-id">T.C. kimlik numarası</label><input class="input" type="text" id="national-id" inputmode="numeric" maxlength="11" autocomplete="off" aria-describedby="national-id-error"><p class="field-error" id="national-id-error" hidden></p></div>
           <div class="field" role="group" id="birth" aria-labelledby="birth-label" aria-describedby="birth-error"><p class="label" id="birth-label">Doğum tarihi</p><div class="date"><div class="field"><label for="birth-day">Gün</label><select id="birth-day"><option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></div><div class="field"><label for="birth-month">Ay</label><select id="birth-month"><option value="">--</option><option value="1">Ocak</option><option value="2">Şubat</option><option value="3">Mart</option><option value="4">Nisan</option><option value="5">Mayıs</option><option value="6">Haziran</option><option value="7">Temmuz</option><option value="8">Ağustos</option><option value="9">Eylül</option><option value="10">Ekim</option><option value="11">Kasım</option><option value="12">Aralık</option></select></div><div class="field"><label for="birth-year">Yıl</label><select id="birth-year"><option value="">--</option></select></div></div><p class="field-error" id="birth-error" hidden></p></div>
           </div>
@@ -168,6 +166,7 @@
           <div class="field" id="document-field" hidden><label for="document">Vekaletname (PDF ya da fotoğraf)</label><input class="input file" type="file" id="document" accept=".pdf,image/*" aria-describedby="document-note document-error"><small id="document-note">Önizlemede dosya yüklenmez, yalnızca adı saklanır.</small><p class="field-error" id="document-error" hidden></p></div>
           <p class="form-error" role="alert" hidden></p>
           <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-later="property">Mülkü sonra ekle</button><button type="button" class="text-link" data-back>Geri</button></div>
+    <p class="duty">GarantiKiram’da kullanıcıların girdiği tüm bilgi, beyan ve belgelerin (mülk, taraf, kira ve ödeme bilgileri, yüklenen belgeler) doğru, eksiksiz ve güncel olmasından ve bunlarla ilgili yasal yükümlülüklerden bilgiyi giren kullanıcı sorumludur. Bu bilgi, beyan ve belgelerin yanlışlığından, eksikliğinden veya mevzuata aykırılığından GarantiKiram sorumlu değildir. Sorularınız için ilgili tarafla (Ev Sahibi, Kiracı ya da Emlakçı) iletişime geçebilirsiniz.</p>
     </form>
     <form data-step="company" novalidate hidden>
           <div class="step-head"><h1 tabindex="-1">Şirketiniz</h1></div>
@@ -207,11 +206,11 @@
           <div class="step-head"><h1 tabindex="-1">Onaylarınız</h1></div>
           <div class="approvals">
             <div><div class="approval"><input type="checkbox" id="approve-agency" data-approve="emlakci-sozlesmesi" aria-label="Emlakçı Uzak Mesafe Hizmet Sözleşmesi’ni okudum, onaylıyorum." aria-describedby="approve-agency-error"><p><button type="button" class="text-link" data-read="approve-agency">Emlakçı Uzak Mesafe Hizmet Sözleşmesi’ni</button><label for="approve-agency"> okudum, onaylıyorum.</label></p></div><p class="field-error" id="approve-agency-error" hidden></p></div>
+            <div><div class="approval"><input type="checkbox" id="approve-declaration" data-approve="yetki-beyani" aria-label="Yetki Beyanı’nı okudum, onaylıyorum." aria-describedby="approve-declaration-error"><p><button type="button" class="text-link" data-read="approve-declaration">Yetki Beyanı’nı</button><label for="approve-declaration"> okudum, onaylıyorum.</label></p></div><p class="field-error" id="approve-declaration-error" hidden></p></div>
           </div>
-          <p class="notice">Portföyümdeki taşınmazlar için Türkiye Borçlar Kanunu m.520’ye uygun şekilde yetki aldığımı beyan ederim. Yetki kontrolüm için gerektiğinde e-Devlet üzerinden kontrol yapılmasına açık rıza veriyorum.</p>
-          <div class="field" role="radiogroup" id="declaration" aria-labelledby="declaration-label" aria-describedby="declaration-error"><p class="label" id="declaration-label">Bu beyanı onaylıyor musunuz?</p><div class="options"><label class="choice"><input type="radio" name="declaration" value="yes"><span>Onaylıyorum</span></label><label class="choice"><input type="radio" name="declaration" value="no"><span>Kabul etmiyorum</span></label></div><p class="field-error" id="declaration-error" hidden></p></div>
           <p class="form-error" role="alert" hidden></p>
           <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
+    <p class="duty">GarantiKiram’da kullanıcıların girdiği tüm bilgi, beyan ve belgelerin (mülk, taraf, kira ve ödeme bilgileri, yüklenen belgeler) doğru, eksiksiz ve güncel olmasından ve bunlarla ilgili yasal yükümlülüklerden bilgiyi giren kullanıcı sorumludur. Bu bilgi, beyan ve belgelerin yanlışlığından, eksikliğinden veya mevzuata aykırılığından GarantiKiram sorumlu değildir. Sorularınız için ilgili tarafla (Ev Sahibi, Kiracı ya da Emlakçı) iletişime geçebilirsiniz.</p>
     </form>
     <form data-step="bank" novalidate hidden>
           <div class="step-head"><h1 tabindex="-1">Banka bilgileriniz</h1></div>
@@ -221,7 +220,7 @@
           <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
     </form>
     <form data-step="summary" novalidate hidden>
-          <div class="step-head"><h1 tabindex="-1">Bilgilerinizi kontrol edin</h1><p class="entry-lead">Beyanınız esastır ve e-Devlet ile doğrulanır.</p></div>
+          <div class="step-head"><h1 tabindex="-1">Bilgilerinizi kontrol edin</h1><p class="entry-lead">Beyanınız esastır. Kira sözleşmelerinizde bu bilgiler kullanılır.</p></div>
           <div class="summary" id="summary"></div>
           <p class="form-error" role="alert" hidden></p>
           <div class="step-actions"><button class="btn">Profili oluştur</button><button type="button" class="text-link" data-back>Geri</button></div>

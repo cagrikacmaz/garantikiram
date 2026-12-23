@@ -105,7 +105,7 @@
         phone:{value:'05000000001',verified:true}, email:{value:'elif.kaya@ornek.com',verified:true},
         card:'yes', cards:[{id:'kart-elif',name:'Kira kartım',last:'1111',brand:'Visa',until:'12/29'}], customer:true,
         approvals:[{id:'kvkk',at:'2026-07-14T09:12:00.000Z'},{id:'kullanici-sozlesmesi',at:'2026-07-14T09:12:00.000Z'}],
-        identity:{nationalId:'23*******12',birthDate:'1992-07-08',gender:'Kadın',source:'edevlet'},
+        identity:{nationalId:'23*******12',birthDate:'1992-07-08',gender:'Kadın',source:'typed'},
         address:home.elif,
         profiles:{kiraci:{complete:true,kind:'bireysel'}}
       },
@@ -114,7 +114,7 @@
         phone:{value:'05000000002',verified:true}, email:{value:'hikmet.aydin@ornek.com',verified:true},
         card:'yes', customer:true,
         approvals:[{id:'kvkk',at:'2025-10-02T07:40:00.000Z'},{id:'kullanici-sozlesmesi',at:'2025-10-02T07:40:00.000Z'}],
-        identity:{nationalId:'12*******01',birthDate:'1968-03-21',gender:'Erkek',source:'edevlet'},
+        identity:{nationalId:'12*******01',birthDate:'1968-03-21',gender:'Erkek',source:'typed'},
         address:home.hikmet,
         // The second profile shows the switch between profiles and the empty page of a Kiracı.
         profiles:{
@@ -126,8 +126,8 @@
         id:'derya', firstName:'Derya', lastName:'Şahin', role:'emlakci',
         phone:{value:'05000000003',verified:true}, email:{value:'derya.sahin@ornek.com',verified:true},
         card:'yes', customer:false,
-        approvals:[{id:'kvkk',at:'2026-09-21T11:05:00.000Z'},{id:'kullanici-sozlesmesi',at:'2026-09-21T11:05:00.000Z'},{id:'emlakci-sozlesmesi',at:'2026-09-21T11:20:00.000Z'}],
-        identity:{nationalId:'34*******23',birthDate:'1986-04-12',gender:'Kadın',source:'edevlet'},
+        approvals:[{id:'kvkk',at:'2026-09-21T11:05:00.000Z'},{id:'kullanici-sozlesmesi',at:'2026-09-21T11:05:00.000Z'},{id:'emlakci-sozlesmesi',at:'2026-09-21T11:20:00.000Z'},{id:'yetki-beyani',at:'2026-09-21T11:20:00.000Z'}],
+        identity:{nationalId:'34*******23',birthDate:'1986-04-12',gender:'Kadın',source:'typed'},
         address:null,
         profiles:{emlakci:{
           complete:true, companyType:'sahis', companyName:'Moda Emlak Danışmanlık', licence:'3400127',
@@ -170,7 +170,6 @@
         known:{subject:'a-2',firstName:'Elif',lastName:'Kaya',email:'elif.kaya@ornek.com'}
       }
     },
-    edevlet:{nationalId:'56*******45',birthDate:'1990-05-17',gender:'Kadın'},
     // Typed into the forms by the presenter tools.
     samples:{
       signUp:{firstName:'Deniz',lastName:'Yalın',phone:'05000000005',email:'deniz.yalin@ornek.com'},

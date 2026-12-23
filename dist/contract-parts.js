@@ -1,9 +1,8 @@
 'use strict';
 // What the panel and the pages of a rental contract share: labels, cards, rows and the fee table.
-const {contractRules, quote, depositAllowed}=window.GK;
-const {limits, endDate, quoteOf}=contractRules;
+const {contractRules, disclaimer}=window.GK;
+const {limits, endDate, quoteOf, hasDeposit, depositFault}=contractRules;
 const contractId=new URLSearchParams(location.search).get('no');
-const fillText=(text,values)=>text.replace(/\{(\w+)\}/g,(whole,key)=>key in values?values[key]:whole);
 const roleName=id=>roles[id].name;
 const clock=new Intl.DateTimeFormat('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const timeText=at=>clock.format(new Date(at));
@@ -13,6 +12,8 @@ const daysLeft=at=>Math.max(0,Math.ceil((new Date(at)-Date.now())/86400000));
 const onDay=day=>day+'’'+(day%10===0?{10:'unda',20:'sinde'}[day]:['inde','sinde','ünde','ünde','inde','sında','sinde','inde','unda'][day%10-1]);
 const listText=words=>words.length>1?words.slice(0,-1).join(', ')+' ve '+words.at(-1):words[0];
 
+// Under every list of approvals, as on the forms.
+const dutyNote='<p class="duty">'+disclaimer+'</p>';
 const tag=([text,tone])=>'<span class="tag '+tone+'">'+text+'</span>';
 const statusTag=contract=>tag(contractTexts.statuses[contract.status]);
 const linkButton=(path,text,style='btn')=>'<a class="'+style+'" href="'+root+path+'">'+text+'</a>';
@@ -43,10 +44,10 @@ const agentSearch={
 // The next step of the signed-in party: the sentence, the button and where it leads.
 function nextOf(contract){
   const [text,button]=contractTexts.next[contract.next];
-  return {text:contract.next==='closed' || contract.status==='cancelled'?closedText(contract):text,button,page:stepPage(contract)};
+  return {text:contract.next==='closed' || ['cancelled','ended'].includes(contract.status)?closedText(contract):text,button,page:stepPage(contract)};
 }
 function closedText({cancelled,status,parties,next}){
-  if(status==='expired')return contractTexts.closed.expired;
+  if(['expired','ended'].includes(status))return contractTexts.closed[status];
   if(status!=='cancelled' || !cancelled)return next==='closed'?'':contractTexts.next[next][0];
   const {reason,by}=cancelled;
   return fillText(contractTexts.closed[reason],{name:escaped(parties?.[by]?.name||roleName(by)),role:roleName(by)});
@@ -69,19 +70,18 @@ function contractCard(contract){
     (opened && !['draft','ready'].includes(contract.status) && !page.startsWith('sozlesme-durumu')?linkButton('sozlesme-durumu/?no='+contract.id,'Ayrıntılar','text-link'):'')+'</div></article>';
 }
 
-// Amounts of the first payment. share: whose part of the Hakediş the table shows, nothing for the
-// whole of it. pos: false until it is known who pays.
-function feeTable(q,{share,payer,pos=true,total}={}){
-  const {service,vat,pos:posRate}=config.rates;
+// Amounts of the first payment. share: whose part of the Hak Ediş the table shows, nothing for the
+// whole of it. total: the name of the last row, nothing to leave it out.
+function feeTable(q,{share,total}={}){
+  const {service,vat}=config.rates;
   const own=share==='kiraci'?q.tenantService:share==='evsahibi'?q.ownerService:q.service, half=own!==q.service;
   const rows=[
     ['Depozito',q.deposit,'',q.deposit],
     ['İlk kira',q.rent,'',q.rent],
     ...(q.commission?[['Emlakçı komisyonu',q.commission,percent(vat)+' KDV: '+money(q.commissionVat),q.commissionTotal]]:[]),
     ...(own?[half
-      ? ['GarantiKiram Hakedişi, %50 payınız','','KDV dahil',own]
-      : ['GarantiKiram Hakedişi ('+percent(service)+')',q.serviceNet,percent(vat)+' KDV: '+money(q.serviceVat),q.service]]:[]),
-    ['Garanti BBVA POS işlem komisyonu ('+percent(posRate)+')',pos?q.pos:'','',pos?q.pos:'Seçiminizden sonra hesaplanır']
+      ? ['GarantiKiram Hak Edişi, %50 payınız','','KDV dahil',own]
+      : ['GarantiKiram Hak Edişi ('+percent(service)+')',q.serviceNet,percent(vat)+' KDV: '+money(q.serviceVat),q.service]]:[])
   ];
   const cell=(label,value)=>'<td data-label="'+label+'"'+(value===''?' class="none"':typeof value==='number'?' class="amount"':'')+'>'+(typeof value==='number'?money(value):value||'')+'</td>';
   return '<table class="fee-table"><thead><tr>'+['Ödeme kalemi','Tutar','Vergiler','Toplam'].map(text=>'<th scope="col">'+text+'</th>').join('')+'</tr></thead><tbody>'+
@@ -92,11 +92,14 @@ function feeTable(q,{share,payer,pos=true,total}={}){
 const ownerRows=q=>[
   ['Depozito',q.deposit],
   ['İlk kira',q.rent],
-  ...(q.ownerService?[['İlk kiradan düşülen GarantiKiram Hakedişi (KDV dahil)',-q.ownerService]]:[]),
+  ...(q.ownerService?[['İlk kiradan düşülen GarantiKiram Hak Edişi (KDV dahil)',-q.ownerService]]:[]),
   ['Hesabınıza geçecek toplam',Math.round((q.deposit+q.ownerFirstRent)*100)/100],
   ['Sonraki aylarda hesabınıza geçecek',q.ownerMonthlyRent]
 ];
-const depositText=({deposit,rent})=>money(deposit.amount??deposit.months*rent)+(deposit.amount?'':' ('+deposit.months+' kira)');
+const depositText=contract=>{
+  const {deposit,rent}=contract;
+  return hasDeposit(contract)?money(deposit.amount??deposit.months*rent)+(deposit.amount?'':' ('+deposit.months+' kira)'):'Depozito yok';
+};
 const valueText=(field,value,contract)=>field==='payer'?contractTexts.payers[value]:field==='deposit'?depositText({...contract,deposit:value}):money(value);
 const rentLabel=contract=>contract.parties.kiraci?.kind==='kurumsal'?'Net kira tutarı':'Aylık kira';
 const termRows=contract=>[
@@ -120,8 +123,8 @@ const propertyRows=({property})=>[['Adres',escaped(property.text)],['UAVT Adres 
 const partyRows=contract=>Object.entries(contract.parties).map(([id,party])=>[roleName(id),'<b>'+escaped(party.name)+'</b>'+[party.phone,party.email].filter(Boolean).map(text=>'<small>'+text+'</small>').join('')+(party.licence?'<small>Yetki belgesi no '+party.licence+'</small>':'')+(['draft','ready'].includes(contract.status)?'':'<small>'+(id===contract.creator?'Sözleşmeyi oluşturan':partyState(party))+'</small>')]);
 // The approvals that were given in a contract or a membership.
 const approvalList=items=>'<ul class="record-list">'+items.map(({id,at,role:by,off})=>{
-  const {title,ref,version,step}=approvals[id];
-  return '<li><strong>'+title+'</strong><span>'+ref+' · Sürüm: '+version+' · '+step+(by?' · '+roleName(by):'')+'</span><small>'+(at?timeText(at)+' · ':'')+(off?'Kapalı':'Onaylandı')+'</small></li>';
+  const {title,version,step}=approvals[id];
+  return '<li><strong>'+title+'</strong><span>Sürüm: '+version+' · '+step+(by?' · '+roleName(by):'')+'</span><small>'+(at?timeText(at)+' · ':'')+(off?'Kapalı':'Onaylandı')+'</small></li>';
 }).join('')+'</ul>';
 
 // Every fact of a contract, for the status page and for Kira Sözleşmelerim.
@@ -133,7 +136,7 @@ function contractDetails(contract){
     ...(contract.property?propertyRows(contract):[]),
     ...(contract.start?termRows(contract):[]),
     ...(contract.deposit?moneyRows(contract):[]),
-    ...(payer?[['GarantiKiram Hakedişi',contractTexts.payers[payer]]]:[]),
+    ...(payer?[['GarantiKiram Hak Edişi',contractTexts.payers[payer]]]:[]),
     ...(q && me==='kiraci'?[['Aylık kart çekimi',q.monthlyPayment]]:[]),
     ...(q && me==='evsahibi'?[['Her ay hesabınıza geçen',q.ownerMonthlyRent]]:[]),
     ...(q && me==='emlakci'?[['Komisyonunuz (KDV dahil)',q.commissionTotal]]:[])
@@ -161,11 +164,14 @@ function showContact(id,party){
 }
 const contactsOf=member=>({phone:member.phone?.value,email:member.email?.value});
 
-// The approvals of an Ev Sahibi who pays all or half of the Hakediş. All three boxes are needed.
+// The approvals of an Ev Sahibi who pays all or half of the Hak Ediş. All three boxes are needed.
 const shareBoxes=()=>$$('#share input');
+const shareApprovals=['hak-edis-payi','cayma-evsahibi','on-bilgilendirme','mesafeli-hizmet'];
 function showShare({payer}){
-  $('#share-text').textContent=fillText(contractTexts.shareNotice,{share:contractTexts.shares[payer]});
-  shareBoxes().forEach(box=>box.checked=false);
+  shareBoxes().forEach(box=>{
+    box.checked=false;
+    box.values={share:contractTexts.shares[payer]};
+  });
 }
 const shareGiven=()=>shareBoxes().every(box=>box.checked);
 const fillShare=()=>shareBoxes().forEach(box=>box.checked=true);

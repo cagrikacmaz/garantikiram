@@ -180,7 +180,7 @@
     </form>
     <form data-step="deposit" novalidate hidden>
           <div class="step-head"><h1 tabindex="-1">Depozito ne kadar?</h1></div>
-          <div class="field" role="radiogroup" id="deposit" aria-labelledby="deposit-label" aria-describedby="deposit-error"><p class="label" id="deposit-label">Depozito</p><div class="options"><label class="choice"><input type="radio" name="deposit" value="1"><span>1 kira</span></label><label class="choice"><input type="radio" name="deposit" value="2"><span>2 kira</span></label><label class="choice"><input type="radio" name="deposit" value="3"><span>3 kira</span></label><label class="choice"><input type="radio" name="deposit" value="other"><span>Diğer</span></label></div><p class="field-error" id="deposit-error" hidden></p></div>
+          <div class="field" role="radiogroup" id="deposit" aria-labelledby="deposit-label" aria-describedby="deposit-error"><p class="label" id="deposit-label">Depozito</p><div class="options"><label class="choice"><input type="radio" name="deposit" value="0"><span>Depozito yok</span></label><label class="choice"><input type="radio" name="deposit" value="1"><span>1 kira</span></label><label class="choice"><input type="radio" name="deposit" value="2"><span>2 kira</span></label><label class="choice"><input type="radio" name="deposit" value="3"><span>3 kira</span></label><label class="choice"><input type="radio" name="deposit" value="other"><span>Diğer</span></label></div><p class="field-error" id="deposit-error" hidden></p></div>
           <div class="field" id="deposit-amount-field"><label for="deposit-amount">Depozito tutarı</label><div class="money"><input type="text" inputmode="numeric" id="deposit-amount" maxlength="11" autocomplete="off" aria-describedby="deposit-amount-note deposit-amount-error"><span>TRY</span></div><small id="deposit-amount-note">En fazla 3 aylık kira.</small><p class="field-error" id="deposit-amount-error" hidden></p></div>
           <div class="field" id="commission-field"><label for="commission">Emlakçı komisyonu, KDV hariç</label><div class="money"><input type="text" inputmode="numeric" id="commission" maxlength="11" autocomplete="off" aria-describedby="commission-note commission-error"><span>TRY</span></div><small id="commission-note">En fazla 1 aylık kira. Tamamını Kiracı öder.</small><p class="field-error" id="commission-error" hidden></p></div>
           <p class="form-error" role="alert" hidden></p>
@@ -215,7 +215,7 @@
           <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
     </form>
     <form data-step="payer" novalidate hidden>
-          <div class="step-head"><h1 tabindex="-1">GarantiKiram Hakedişini kim ödeyecek?</h1><p class="entry-lead">GarantiKiram Hakedişi sözleşmenin parçası değildir. Seçiminiz ilk ödeme ve aylık kiralar için geçerlidir.</p></div>
+          <div class="step-head"><h1 tabindex="-1">GarantiKiram Hak Edişini kim ödeyecek?</h1><p class="entry-lead">GarantiKiram Hak Edişi sözleşmenin parçası değildir. Seçiminiz ilk ödeme ve aylık kiralar için geçerlidir.</p></div>
           <div id="payer-table"></div>
           <div class="field" role="radiogroup" id="payer" aria-labelledby="payer-label" aria-describedby="payer-error"><p class="label" id="payer-label">Ödeyen taraf</p><div class="options"><label class="choice"><input type="radio" name="payer" value="evsahibi"><span>Ev Sahibi tarafından ödenecek</span></label><label class="choice"><input type="radio" name="payer" value="kiraci"><span>Kiracı tarafından ödenecek</span></label><label class="choice"><input type="radio" name="payer" value="yari"><span>%50-%50 ödenecek</span></label></div><p class="field-error" id="payer-error" hidden></p></div>
           <div class="specs" id="payer-result" role="status" hidden></div>
@@ -233,7 +233,7 @@
           <div class="step-head"><h1 tabindex="-1">Onaylarınız</h1></div>
           <div class="approvals">
             <div><div class="approval"><input type="checkbox" id="approve-deposit" data-approve="depozito" aria-label="Depozito Onay Metni’ni okudum ve kabul ediyorum." aria-describedby="approve-deposit-error"><p><button type="button" class="text-link" data-read="approve-deposit">Depozito Onay Metni’ni</button><label for="approve-deposit"> okudum ve kabul ediyorum.</label></p></div><p class="field-error" id="approve-deposit-error" hidden></p></div>
-            <div hidden><div class="approval"><input type="checkbox" id="approve-withdrawal" aria-describedby="approve-withdrawal-error"><p><label for="approve-withdrawal">GarantiKiram hakediş bedelinin “Ev Sahibi öder” veya “%50 - %50” seçeneğiyle ödenmesi taraflarca onaylanıp ödemeler başladıktan sonra, Kiracının onayı olmadan süreçten çekilemeyeceğimi okudum, anladım ve kabul ediyorum.</label></p></div><p class="field-error" id="approve-withdrawal-error" hidden></p></div>
+            <div hidden><div class="approval"><input type="checkbox" id="approve-withdrawal" data-approve="cekilme" aria-label="Çekilme Kısıtı Onayı’nı okudum, onaylıyorum." aria-describedby="approve-withdrawal-error"><p><button type="button" class="text-link" data-read="approve-withdrawal">Çekilme Kısıtı Onayı’nı</button><label for="approve-withdrawal"> okudum, onaylıyorum.</label></p></div><p class="field-error" id="approve-withdrawal-error" hidden></p></div>
           </div>
           <p class="form-error" role="alert" hidden></p>
           <div class="step-actions"><button class="btn">Sözleşmeyi oluştur</button><button type="button" class="text-link" data-back>Geri</button></div>
@@ -247,6 +247,7 @@
           <div class="step-actions"><button class="btn">Davetiyeleri gönder</button><a class="text-link" data-later-link>Sonra gönder</a></div>
     </form>
     <p class="wizard-skip" id="wizard-skip" hidden><a class="text-link" href="../hesabim/">Kaydet ve çık</a></p>
+    <p class="duty">GarantiKiram’da kullanıcıların girdiği tüm bilgi, beyan ve belgelerin (mülk, taraf, kira ve ödeme bilgileri, yüklenen belgeler) doğru, eksiksiz ve güncel olmasından ve bunlarla ilgili yasal yükümlülüklerden bilgiyi giren kullanıcı sorumludur. Bu bilgi, beyan ve belgelerin yanlışlığından, eksikliğinden veya mevzuata aykırılığından GarantiKiram sorumlu değildir. Sorularınız için ilgili tarafla (Ev Sahibi, Kiracı ya da Emlakçı) iletişime geçebilirsiniz.</p>
   </section>
   <noscript><section class="wrap block"><noscript><p class="notice">Bu sayfa JavaScript ile çalışır. Tarayıcınızda JavaScript’i açıp sayfayı yenileyin.</p></noscript></section></noscript>
 </main>

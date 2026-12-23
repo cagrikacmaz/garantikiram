@@ -34,12 +34,12 @@ Durum: tamamlandı. Etiket: `v2-faz1`.
 
 Bu bölüm D-01, D-02, D-03, D-04, D-05, D-06 ve D-12 maddelerini birlikte karşılıyor.
 
-- GarantiKiram Hakedişi %1 + KDV yerine %1,2 + KDV oldu. (PRD §8.4)
-- Hakedişi kimin ödeyeceği zorunlu seçim: Ev Sahibi, Kiracı ya da %50 - %50. Paylaşım tam kuruşla yapılıyor. (PRD §8.4)
+- GarantiKiram Hak Edişi %1 + KDV yerine %1,2 + KDV oldu. (PRD §8.4)
+- Hak Edişi kimin ödeyeceği zorunlu seçim: Ev Sahibi, Kiracı ya da %50 - %50. Paylaşım tam kuruşla yapılıyor. (PRD §8.4)
 - Garanti BBVA POS komisyonu Kiracının ödemesinde ayrı satır olarak görünüyor. (PRD §8.4)
 - Depozito 1, 2, 3 kira ya da elle yazılan tutar olabiliyor, üst sınır 3 aylık kira. (PRD §8.4)
 - Depozito artık "blokeli" değil, ödeme sonrası Ev Sahibinin hesabına aktarılıyor. (D-04, PRD §11.2)
-- Emlakçı komisyonunun üst sınırı bir aylık kira + KDV. Komisyonu Kiracı ödüyor, Emlakçıdan Hakediş alınmıyor. (PRD §8.4)
+- Emlakçı komisyonunun üst sınırı bir aylık kira + KDV. Komisyonu Kiracı ödüyor, Emlakçıdan Hak Ediş alınmıyor. (PRD §8.4)
 - Emlakçı panelinin yıllık ücreti kalktı, panel ücretsiz. (PRD §6.5)
 - Hesaplamadan sigorta primi çıkarıldı. (D-08, D-09)
 - Tutarlar "30.000,00 TRY" biçiminde yazılıyor. (PRD §8.4)
@@ -134,7 +134,7 @@ Durum: tamamlandı. Etiket: `v2-faz3`.
 - Sekiz adım, her ekranda tek konu. İlerleme görünüyor, geri dönülebiliyor, yarım kalan sözleşme kaldığı yerden açılıyor. (toplantı)
 - Taşınmaz, UAVT adresi doğrulanmış mülklerden ya da yetkili portföyden seçiliyor. (PRD §8.3)
 - Aynı taşınmazda devam eden süreç varsa önce soruluyor, onaylanırsa eskisi iptal oluyor. (PRD §8.2)
-- Hakedişi ödeyecek taraf seçili gelmiyor, seçilmeden devam edilemiyor. (D-02, PRD §8.4)
+- Hak Edişi ödeyecek taraf seçili gelmiyor, seçilmeden devam edilemiyor. (D-02, PRD §8.4)
 - Depozito Onay Metni ve çekilme kısıtı ayrı ayrı onaylanıyor. (PRD §8.5)
 
 ### Davet ve onay
@@ -142,7 +142,7 @@ Durum: tamamlandı. Etiket: `v2-faz3`.
 - Davetiye SMS, WhatsApp, Telegram ve e-posta için hazırlanıyor, mesaj önizleniyor. (PRD §9.1)
 - Davet edilen kişi önce bilgilendirmeyi görüyor, telefonuna ya da e-postasına gelen kodla giriyor. Onaydan önce adlar ve iletişim bilgileri maskeli. (PRD §9.2)
 - Dört yanıt var: Onay, Ret, Düzeltme talebi, "Bu davet bana ait değil". (PRD §9.3)
-- Düzeltmede kira, depozito, komisyon ya da Hakedişi ödeyen değiştirilebiliyor. En fazla üç talep, günde bir. (PRD §9.4)
+- Düzeltmede kira, depozito, komisyon ya da Hak Edişi ödeyen değiştirilebiliyor. En fazla üç talep, günde bir. (PRD §9.4)
 - Davetiyeyi açmak için 7 gün, yanıt için 7 gün, bir kez ek süre. Süresi dolan sözleşme bir kez yeniden açılabiliyor. (PRD §9.5)
 - Üye olmayan davetli üyelik ve profilden sonra davetiyesine dönüyor. (PRD §9.3)
 
@@ -152,13 +152,13 @@ Durum: tamamlandı. Etiket: `v2-faz3`.
 - GarantiPay ile kart ekleme ve Garanti BBVA ödeme sayfası, örnek ekran olarak. Kart bilgisi saklanmıyor, yalnızca örnek kartlar kabul ediliyor. (PRD §11.1, §16.2)
 - Ödeme alınamazsa kart seçimine dönülüyor, sözleşme bozulmuyor. (PRD §11.2)
 - Ödeme başarılı ekranında tutarlar, kullanılan kart ve sigorta yönlendirmesi var. (PRD §11.3)
-- Ev Sahibi, hesabına geçecek tutarı ve Hakediş kesintisini ayrı ekranda görüyor. (PRD §10, §11.2)
+- Ev Sahibi, hesabına geçecek tutarı ve Hak Ediş kesintisini ayrı ekranda görüyor. (PRD §10, §11.2)
 
 ### Kira sözleşmesi belgesi
 
 - İlk ödemeden sonra oluşuyor, Kira Sözleşmelerim'den açılıyor, tek sayfa A4 olarak PDF kaydedilebiliyor. (PRD §11.3)
 - GK Sözleşme Barkod Numarası yazıyla ve barkod olarak yer alıyor. (PRD §11.3)
-- GarantiKiram Hakedişi belgede yer almıyor. (D-01)
+- GarantiKiram Hak Edişi belgede yer almıyor. (D-01)
 - Belgede tek logo var, ikinci logonun yeri ayar dosyasında kapalı duruyor. (toplantı)
 
 ### Yapı

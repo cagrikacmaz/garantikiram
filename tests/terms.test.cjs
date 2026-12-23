@@ -7,10 +7,12 @@ const lower=text=>text.toLocaleLowerCase('tr');
 
 // Compared in lower case, with Turkish rules.
 const phrases=[
-  'kontrat','mülk sahibi','mülk sahipleri','hizmet bedeli',
+  'kontrat','mülk sahibi','mülk sahipleri',
   'kira alacak sigortası','alacak garanti sigortası','ferdi kaza / hayat','hayat sigortası',
-  'blokeli','bloke hesap','%4,2','depozito yok','depozitosuz','olarak başla',
-  'e-devlet üzerinden onay','e-devlet’te onayla','15 usd'
+  'blokeli','bloke hesap','%4,2','olarak başla','15 usd',
+  // Dropped with the requirements of 23.12.2026.
+  '%1,2','pos işlem','pos komisyon','banka komisyon','banka işlem komisyon','kart komisyon',
+  'e-devlet ile','e-devlet üzerinden','e-devlet’te onayla','e-devlet’te kayıtlı'
 ];
 const patterns=[
   ['TL as a currency',/(?<![\p{L}_])TL(?![\p{L}\p{N}_])/u],
@@ -20,6 +22,11 @@ const patterns=[
   // Not the file names, which keep the words of the first version.
   ['e-Kira',/e-kira(?!-)/iu],
   ['em dash',/\u2014/],
+  // Hak Ediş is two words, with every ending and in the names used in the code.
+  ['old spelling of Hak Ediş',/haked[iİ][şs]/iu],
+  // The service of GarantiKiram is cancelled, the rental contract does not end with it.
+  ['old name of the status',/Sona erdi(?!\p{L})/u],
+  ['Kira Güvence is included',/Kira Güvence[^.<|]*isteğe bağlı|isteğe bağlı[^.<|]*Kira Güvence/iu],
   ['sen: verb',/\p{L}(?:(?<!(?<!\p{L})[Vv])ersin|arsın|ırsın|irsin|ursun|ürsün|diğin|dığın|duğun|düğün|tiğin|tığın)(?!\p{L})/u],
   ['sen: possessive',/(?<!\p{L})(?:[Pp]rofilini|[Rr]olünü|[Kk]iranı|[Kk]iran|[Dd]epozitonu|[Ss]özleşmeni|[Pp]ortföyünü|[Kk]iracını|[Ee]mlakçını|[Kk]iracın|[Kk]artınla|[Dd]ilersen|[Ii̇İ]stersen)(?!\p{L})/u],
   ['sen: request',/(?<![\p{L}-])(?:gör|öde|seç|incele|izle)(?=[<.,;'’ ]|$)/u]
@@ -33,6 +40,9 @@ function findings(text){
 const samples=[
   ['Kira KONTRATI',true],['30.000 TL',true],['30.000TL',true],['30.000 ₺',true],['HTML, TLS, ATL',false],
   ['Örnek Sigorta ile',true],['Kira Güvence Sigortası',false],['Kiracı olarak başla',true],['E-DEVLET ÜZERİNDEN ONAY',true],['30.000,00 TRY',false],
+  ['GarantiKiram Hakedişini',true],['HAKEDİŞ',true],['GarantiKiram Hak Edişini',false],['hak ediş payınız',false],['Banka işlem komisyonu (%3)',true],
+  ['Durum: Sona erdi',true],['sözleşme sona erdiğinde',false],['Sözleşmeyi e-Devlet’te mi onaylıyoruz?',false],
+  ['Kira Güvence Sigortası, isteğe bağlı',true],['Kira Güvence pakete dahildir. DASK isteğe bağlıdır.',false],['Depozito yok',false],
   ['Kiranı kartınla öde',true],['Onayları takip edersin.',true],['Kiranızı kartınızla ödeyin',false],['kiranız çekilsin',false],['hata versin',false],['Adımları gör</a>',true]
 ];
 for(const [text,expected] of samples){

@@ -2,9 +2,32 @@
 
 Mobil ve masaüstü için Türkçe ön yüz prototipi. Yayınlanan dosyaların tamamı `dist` dizinindedir. Çatı, paket veya dış kaynak kullanılmaz.
 
-Canlı önizleme: https://cagrikacmaz.github.io/garantikiram/
+| Sürüm | Adres | Kaynak |
+|---|---|---|
+| v1, canlı | https://cagrikacmaz.github.io/garantikiram/ | `main` dalı |
+| v2, önizleme | https://cagrikacmaz.github.io/garantikiram/v2/ | `v2` dalı |
 
-`main` dalına yapılan her gönderimde GitHub Actions testleri çalıştırır, testler geçerse `dist` dizinini GitHub Pages'e yükler.
+## v1 ve v2
+
+- **v1** `main` dalındadır. Yayındaki hâli `v1-canli` etiketiyle işaretlidir.
+- **v2** `v2` dalında, aynı dosya yolları üzerinde gelişir. Depoda ayrı bir v2 klasörü yoktur, adresteki `/v2/` yalnızca yayın sırasında oluşur.
+- İki sürüm arasındaki bütün farklar: https://github.com/cagrikacmaz/garantikiram/compare/v1-canli...v2
+
+Kısaca değişenler:
+
+- Tek sayfalık site, her rol, rehber yazısı ve hukuki metin için ayrı adresi olan sayfalara ayrıldı. Ana sayfa sadeleşti.
+- Ücret hesabı yeni oranlara geçti ve tam kuruşla çalışıyor.
+- Üyelik, iki adımlı giriş, karşılama ve üç rol için profil ekranları eklendi.
+
+Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
+
+## Aşamalar
+
+| Aşama | Kapsam | Durum | Etiket |
+|---|---|---|---|
+| Faz 1 | Tanıtım sitesi: ana sayfa, rol sayfaları, ücret hesaplama, rehber, SSS, hukuki sayfalar | Tamamlandı | `v2-faz1` |
+| Faz 2 | Üyelik, giriş, karşılama, profil | Tamamlandı | `v2-faz2` |
+| Faz 3 | Panel, kira sözleşmesi, davet, ödeme, PDF | Başlamadı | |
 
 ## Yerelde açma
 
@@ -33,6 +56,22 @@ Site http://localhost:4173/ ve http://localhost:4173/garantikiram/ adreslerinde 
 
 `/kredi-karti/`, `/hosgeldin/`, `/profil/` ve `/hesabim/` yalnızca giriş yapan üyeye açılır, ziyaretçiler Giriş sayfasına yönlenir. Kira sözleşmesi, davet ve ödeme ekranları henüz yoktur. "Kira Sözleşmesi Oluştur" düğmesi bunu söyleyen bir pencere açar.
 
+## Klasörler
+
+```
+dist/                 Yayınlanan site. HTML dosyaları üretilir, elle düzenlenmez
+  assets/             Görseller, yazı tipi, ikon
+  content/            Metinler: roller, rehber, sorular, üyelik, mesajlar, hukuki metinler
+  services/           Sunucunun yerini tutan sahte servisler ve örnek hesaplar
+  *.js, style.css     Ayarlar, kurallar, ücret hesabı, davranış, görünüm
+templates/            Sayfa şablonları ve ortak parçalar
+tools/                Sayfa üretimi ve yerel sunucu
+tests/                Testler
+.github/workflows/    GitHub Actions iş akışı
+DEGISIKLIKLER.md      v1'den v2'ye değişiklik listesi
+BENI-OKU.txt          Siteyi açmak için kısa anlatım
+```
+
 ## Değişiklik yapma
 
 HTML dosyaları elle düzenlenmez, `templates` ve `dist/content` içeriğinden üretilir. Metin, ayar veya şablon değişikliğinden sonra:
@@ -49,7 +88,7 @@ node tools/build-pages.cjs
 - `dist/account.js`, `dist/membership.js`, `dist/profile.js`: üyelik ve profil ekranlarının davranışı. Ekranların alanları `tools/account-pages.cjs` içinde tanımlıdır.
 - `dist/site.js`, `dist/style.css`: davranış ve görünüm.
 
-## Sahte servisler
+## Sahte servisler: neler gerçek değil
 
 Sayfalar yalnızca `GK.services` işlevlerini çağırır: üyelik ve kod, Garanti BBVA, Google ve Apple girişi, e-Devlet, UAVT adresi, IBAN kontrolü, profil kaydı. Gerçek sisteme geçişte bu tek dosya değişir. Her işlev bir söz (promise) döndürür. Hata, `dist/content/messages.js` içindeki mesajın adını taşır.
 
@@ -88,8 +127,21 @@ Hiçbir bilgi sunucuya gönderilmez ve çerez yerleştirilmez. Tarayıcının ye
 
 Sekme açık kaldığı sürece iki kayıt daha durur: `gk-uyelik` (yarım kalan üyelik formu, şifresiz) ve `gk-giris` (Giriş sayfasına taşınan telefon ya da e-posta).
 
+## Önizlemeyi yayınlama
+
+Yayını yalnızca `main` dalındaki iş akışı yapar. İki dalın da testlerini çalıştırır, `main` dalının `dist` dizinini kök adrese, `v2` dalınınkini `/v2/` altına tek pakette yükler. Testlerden biri kalırsa yayın değişmez.
+
+`v2` dalına gönderim yapmak önizlemeyi kendiliğinden yenilemez, yalnızca testleri çalıştırır. Yenilemek için GitHub'da Actions, "Deploy to GitHub Pages", "Run workflow" yolu izlenir ve dal olarak `main` seçilir. Komut satırından:
+
+```
+gh workflow run deploy.yml --ref main
+```
+
+`v2` dalındaki `deploy.yml` yalnızca test çalıştırır, yayın yetkisi yoktur.
+
 ## Yayın öncesi
 
+- `v2`, `main` dalına alınırken `deploy.yml` tek sürüm yayınlayacak biçimde yeniden düzenlenmeli.
 - `demoHelpers` kapatılmalı, `dist/services/mock.js` gerçek servislerle değiştirilmeli.
 - Google ve Apple düğmeleri, şirketlerin güncel marka kurallarıyla karşılaştırılmalı.
 - `templates/layout.html` içindeki `noindex,nofollow` satırı kaldırılmalı. Bağlantı testi bu satırı zorunlu tutar, o kontrol de silinmeli.
@@ -98,4 +150,4 @@ Sekme açık kaldığı sürece iki kayıt daha durur: `gk-uyelik` (yarım kalan
 - Sigorta sitesi açıldığında `insuranceSiteLive` değeri `true` yapılmalı.
 - Logo, iletilen düşük çözünürlüklü referans üzerinden tipografik olarak dizildi. Nihai vektör logo ile değiştirilebilir.
 
-Tipografi Inter Variable, SIL OFL 1.1. Lisans dosyası `dist/assets/OFL.txt` içinde. Giriş görseli proje için üretildi. Konut ve rehber fotoğrafları, sağlanan site arşivinden alındı.
+Tipografi Inter Variable, SIL OFL 1.1. Lisans dosyası `dist/assets/OFL.txt` içinde. Giriş görseli bu proje için hazırlandı. Konut ve rehber fotoğrafları, sağlanan site arşivinden alındı.

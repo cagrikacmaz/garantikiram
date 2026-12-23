@@ -175,6 +175,8 @@
       signUp:{firstName:'Deniz',lastName:'Yalın',phone:'05000000005',email:'deniz.yalin@ornek.com'},
       contact:{name:'Deniz Yalın',phone:'05000000005',email:'',role:'kiraci',topic:'odeme',message:'Kiramı her ay hangi gün ödeyeceğimi nereden görebilirim?'},
       tenant:{firstName:'Elif',lastName:'Kaya',phone:'05000000001',email:'elif.kaya@ornek.com',kind:'bireysel'},
+      // A contract that is running already and moves to GarantiKiram.
+      transfer:{property:home.flat, start:'2025-03-01', months:12, renewal:'tufe', rent:30000, payday:5, file:'kira-sozlesmesi-2025.pdf', note:'Kira son artıştan sonra 32.000 TRY oldu.', reason:'Kiramı hesabıma havale olarak almak istiyorum.'},
       contractProperty:home.flat, agent:'Moda Emlak', rent:30000, correction:28000, newProperty:home.seaside, portfolio:home.studio,
       owner:{name:'Hikmet Aydın',phone:'05000000002',email:'hikmet.aydin@ornek.com'},
       nationalId:'56789012345', birthDate:['17','5','1990'], gender:'Kadın',

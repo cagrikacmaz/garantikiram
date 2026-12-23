@@ -9,6 +9,13 @@
       // ended: the GarantiKiram service is over (HIZMET_IPTAL). The rental contract itself goes on.
       done:['Tamamlandı','done'], cancelled:['İptal','stopped'], expired:['Süresi doldu','stopped'], ended:['Hizmet iptal edildi','closed']
     },
+    // For a contract that was already running and is moved to GarantiKiram. While an invitation is
+    // open the label says who is expected.
+    transferStatuses:{
+      draft:['Taslak','waiting'], evsahibi:['Ev Sahibi onayı bekleniyor','waiting'], kiraci:['Kiracı onayı bekleniyor','waiting'], correction:['Düzeltme istendi','waiting'], payment:['İlk ödeme bekleniyor','waiting'],
+      done:['Aktif','done'], moveRejected:['Reddedildi','stopped'], moveStopped:['İptal','stopped'], ownerFirst:['Ev Sahibinin talebiyle kapandı','stopped'], replaced:['İptal','stopped'],
+      expired:['Yanıtsız','stopped'], ended:['Hizmet iptal edildi','closed']
+    },
     // From the requirements
     invitationStates:{none:'Davetiye bekliyor', sent:'Davetiye Gönderildi', correction:'Düzeltme Talep Edildi', approved:'Onayladı', rejected:'Reddetti', notMine:'Bana ait değil'},
     invitationTones:{none:'closed', sent:'waiting', correction:'waiting', approved:'done', rejected:'stopped', notMine:'stopped'},
@@ -27,7 +34,15 @@
       waitPayment:['Tüm taraflar onayladı. Kiracının ödemesi bekleniyor.','Durumu görün','sozlesme-durumu/?no={id}'],
       document:['','Sözleşmeyi görün','sozlesme-belgesi/?no={id}'],
       reactivate:['Davetiyenin süresi doldu. Sözleşmeyi bir kez yeniden açabilirsiniz.','Yeniden etkinleştir','sozlesme-durumu/?no={id}'],
-      closed:['','Ayrıntıları görün','sozlesme-durumu/?no={id}']
+      closed:['','Ayrıntıları görün','sozlesme-durumu/?no={id}'],
+      // A contract that is moved here. "confirm" is from the requirements.
+      moveDraft:['Taşıma formu yarım kaldı.','Kaldığınız yerden devam edin','sozlesme-tasima/?no={id}'],
+      waitAnswer:['Davetiye gönderildi. {other} onayı bekleniyor.','Durumu görün','sozlesme-durumu/?no={id}'],
+      moveCorrect:['{other} düzeltme istedi. Bilgileri düzeltip davetiyeyi yeniden gönderin.','Formu açın','sozlesme-tasima/?no={id}'],
+      confirm:['Ev sahibiniz sözleşmenizin GarantiKiram’a taşınmasını onayladı. Kart ve ödeme onaylarınızı tamamlayarak süreci başlatın.','Ödeme onayına geçin','odeme/?no={id}'],
+      confirmOwn:['Taşıma talebini onayladınız. Kart ve ödeme onaylarınızı tamamlayarak süreci başlatın.','Ödeme onayına geçin','odeme/?no={id}'],
+      waitConfirm:['Taşıma onaylandı. Kiracının kart ve ödeme onayı bekleniyor.','Durumu görün','sozlesme-durumu/?no={id}'],
+      active:['','Ayrıntıları görün','sozlesme-durumu/?no={id}']
     },
     payers:{evsahibi:'Ev Sahibi tarafından ödenecek', kiraci:'Kiracı tarafından ödenecek', yari:'%50-%50 ödenecek'},
     purposes:{konut:'Konut', isyeri:'İşyeri'},
@@ -36,15 +51,56 @@
     closed:{
       rejected:'{name} davetiyeyi reddetti.', notMine:'{name} “Bu davet bana ait değil” yanıtını verdi.', stopped:'{role} kararı ile iptal',
       replaced:'Ev Sahibi aynı taşınmaz için başka bir sözleşmeyle devam ediyor.', expired:'Davetiyeye süresi içinde yanıt verilmedi.',
+      moveRejected:'{name} taşıma talebini reddetti. Gerekçe: “{text}” Kira sözleşmeniz geçerliliğini korur, kira doğrudan Ev Sahibine ödenir.',
+      moveStopped:'{role} talebi geri çekti. Kira sözleşmeniz geçerliliğini korur, kira doğrudan Ev Sahibine ödenir.',
+      moveExpired:'Davetiyeye süresi içinde yanıt verilmedi. Kira sözleşmeniz geçerliliğini korur, kira doğrudan Ev Sahibine ödenir.',
+      ownerFirst:'Ev Sahibi bu sözleşme için kendi taşıma talebini açtı. Onun davetiyesiyle devam edersiniz.',
       ended:'GarantiKiram hizmeti iptal edildi. Kira sözleşmeniz geçerliliğini korur, kira doğrudan Ev Sahibine ödenir.'
     },
     history:{
+      moveStarted:'Taşıma talebi başlatıldı', moveSent:'Davetiye gönderildi', moveRejected:'Reddedildi', moveStopped:'Talep geri çekildi', moveActive:'Düzenli ödeme onaylandı, sözleşme aktif', ownerFirst:'Ev Sahibinin talebiyle kapandı',
       created:'Sözleşme başlatıldı', completed:'Sözleşme bilgileri tamamlandı', sent:'Davetiyeler gönderildi', opened:'Davetiye açıldı', approved:'Onaylandı',
       allApproved:'Tüm taraflar onayladı', shareApproved:'Hak Ediş payı onaylandı', correctionAsked:'Düzeltme istendi', corrected:'Düzeltme kabul edildi', notCorrected:'Düzeltme kabul edilmedi',
       extensionAsked:'Ek süre istendi', extended:'Ek süre verildi', notExtended:'Ek süre verilmedi', rejected:'Davetiye reddedildi', notMine:'Davetiye bana ait değil denildi',
       stopped:'Süreç iptal edildi', replaced:'Başka bir sözleşmeyle devam edildi', expired:'Davetiyenin süresi doldu', reactivated:'Yeniden etkinleştirildi', paid:'İlk ödeme yapıldı', ended:'GarantiKiram hizmeti iptal edildi'
     },
-    fields:{rent:'Aylık kira', deposit:'Depozito', commission:'Emlakçı komisyonu', payer:'GarantiKiram Hak Edişini ödeyen'},
+    fields:{
+      rent:'Aylık kira', deposit:'Depozito', commission:'Emlakçı komisyonu', payer:'GarantiKiram Hak Edişini ödeyen',
+      property:'Taşınmaz adresi', payday:'Kira ödeme günü', start:'Başlangıç tarihi', months:'Sözleşme dönemi', renewal:'Kira yenileme şekli', renewalDate:'İlk kira yenileme tarihi', file:'Eski sözleşme PDF’i'
+    },
+
+    // The first question of an Ev Sahibi and a Kiracı. From the requirements
+    startChoices:{
+      new:['Yeni kira sözleşmesi','Bilgileri siz girersiniz, diğer taraflar davetiyeyle katılır.'],
+      move:['Mevcut kira sözleşmesini GarantiKiram’a taşı','Süren sözleşmenizde yalnızca ödeme GarantiKiram’a geçer.']
+    },
+    // Mevcut kira sözleşmesini taşıma. The first note, the messages and the choices are from the
+    // requirements.
+    transfer:{
+      info:{
+        kiraci:'Mevcut sözleşmenizi taşıdığınızda depozito ve emlakçı komisyonu ödemezsiniz. Ev sahibinizin onayından sonra aylık kiranızı GarantiKiram üzerinden kartla ödemeye başlarsınız.',
+        evsahibi:'Mevcut sözleşmenizi taşıdığınızda depozito ve emlakçı komisyonu alınmaz. Kiracınızın onayından sonra aylık kira Kiracınızın kartından çekilir ve hesabınıza aktarılır.'
+      },
+      steps:['Taşınmaz','Karşı taraf','Kira','Süre ve yenileme','Eski sözleşme','Hak Ediş','Önizleme'],
+      terms:{6:'6 ay', 12:'1 yıl', 24:'2 yıl'},
+      renewals:{tufe:'TÜFE', oran:'Sabit oran', tutar:'Sabit tutar', diger:'Diğer'},
+      invitation:{
+        evsahibi:'Kiracınız {name} mevcut kira sözleşmenizi GarantiKiram’a taşımak istiyor. İncelemek ve onaylamak için: {link}',
+        kiraci:'Ev Sahibiniz {name} mevcut kira sözleşmenizi GarantiKiram’a taşımak istiyor. İncelemek ve onaylamak için: {link}'
+      },
+      notice:'Bu taşıma talebi, {name} tarafından kişisel bilgileriniz sisteme girilerek oluşturulmuştur. Daveti açtığınızda taşınacak kira sözleşmesinin bilgilerini ve eski sözleşmeyi görüntüleyebilirsiniz. Davete yanıt vermek için 7 gününüz bulunmaktadır. Bilgileriniz, {kvkk} kapsamında yalnızca bu davetin yürütülmesi amacıyla işlenmekte ve saklanmaktadır.',
+      answered:{
+        correction:['Düzeltme talebiniz iletildi','Bilgiler düzeltilip gönderildiğinde talep yeniden onayınıza gelir.'],
+        rejected:['Taşıma talebini reddettiniz','Gerekçeniz karşı tarafa iletildi. Kira sözleşmeniz geçerliliğini korur, kira doğrudan Ev Sahibine ödenir.'],
+        cancelled:['Bu taşıma talebi kapandı','Kira sözleşmeniz geçerliliğini korur. Sorunuz varsa daveti gönderenle görüşün.']
+      },
+      // The day of the first charge, on both payment forms. From the requirements
+      charge:{today:'İlk çekim: bugün, onayla birlikte.', later:'Onay anında karttan çekim yapılmaz. İlk çekim: {date}.'},
+      retry:'3 gün boyunca, günde 2 kez yeniden denenir',
+      active:'Sözleşmeniz GarantiKiram’da aktif. Kiranız sözleşmenizdeki ödeme gününde kartınızdan çekilir.',
+      activeToday:'Sözleşmeniz GarantiKiram’da aktif. İlk kiranız bugün kartınızdan çekildi.',
+      oldContract:'Bu bir önizlemedir. Dosya yüklenmediği için yalnızca formdaki bilgiler gösterilir. Canlı sistemde burada eski sözleşmenin tüm sayfaları açılır.'
+    },
 
     // Kira Sözleşmesi Oluştur
     guide:{
@@ -130,13 +186,16 @@
     },
     companyDetails:'Şirket Bilgilerim',
     start:{
-      title:'Yeni kira sözleşmesi',
-      text:'Bilgileri siz girersiniz, diğer taraflar davetiyeyle katılır.',
-      button:'Kira Sözleşmesi Oluştur'
+      button:'Kira Sözleşmesi Oluştur',
+      evsahibi:['Kira sözleşmesi','Yeni bir sözleşme hazırlayın ya da mevcut sözleşmenizi GarantiKiram’a taşıyın.'],
+      emlakci:['Yeni kira sözleşmesi','Bilgileri siz girersiniz, diğer taraflar davetiyeyle katılır.'],
+      kiraci:['Kirada mı oturuyorsunuz?','Mevcut kira sözleşmenizi GarantiKiram’a taşıyın, kiranızı kartla ödeyin.'],
+      none:['Kira sözleşmesi','']
     },
+    transfers:{open:'Taşıma talepleri', contracts:'Kira sözleşmeleri'},
     empty:{
       contracts:{
-        kiraci:['Henüz kira sözleşmeniz yok','Ev Sahibi ya da Emlakçı sizi davet ettiğinde davetiyeniz burada görünür.'],
+        kiraci:['Henüz kira sözleşmeniz yok','Ev Sahibi ya da Emlakçı sizi davet ettiğinde davetiyeniz burada görünür. Mevcut sözleşmenizi siz de taşıyabilirsiniz.'],
         evsahibi:['Henüz kira sözleşmeniz yok','İlk sözleşmenizi birkaç adımda oluşturabilirsiniz.'],
         emlakci:['Henüz kira sözleşmeniz yok','Yetkili olduğunuz bir taşınmaz için sözleşme başlatabilirsiniz.'],
         none:['Henüz kira sözleşmeniz yok','Profilinizi tamamladığınızda sözleşmeleriniz burada görünür.']
@@ -146,7 +205,7 @@
       properties:['Kayıtlı mülkünüz yok','Kira sözleşmesi oluşturmak için önce mülkünüzü ekleyin.'],
       portfolio:['Portföyünüz boş','Taşınmazı ekleyin, Ev Sahibinden yetki isteyelim.'],
       commissions:['Henüz komisyon kaydı yok','Taraf olduğunuz sözleşmenin ilk ödemesi yapıldığında komisyonunuz burada görünür.'],
-      invitations:['Bekleyen davetiyeniz yok','Ev Sahibi ya da Emlakçı sizi davet ettiğinde davetiyeniz burada görünür.'],
+      invitations:['Bekleyen davetiyeniz yok','Biri sizi bir kira sözleşmesine davet ettiğinde davetiyeniz burada görünür.'],
       notices:['Bildiriminiz yok','Sözleşmelerinizle ilgili gelişmeler burada görünür.'],
       policies:['Kayıtlı poliçeniz yok','GarantiKiram’da tamamlanan bir kira sözleşmeniz olduğunda poliçeleriniz burada görünür.']
     },
@@ -161,6 +220,8 @@
         kiraci:[['Kira Ödeyen Ferdi Kaza Sigortası','Bireysel Kiracı için düzenlenir ve kişiye özeldir.']]
       },
       optional:[['DASK','Zorunlu deprem sigortası'],['Konut Sigortası','Ev Sahibi için konut, Kiracı için eşya']],
+      // The optional step before the payment is approved. What is included has no price there.
+      step:['Kira Güvence Sigortası ve Hukuki Koruma Sigortası (Ev Sahibi)','Kira Ödeyen Ferdi Kaza Sigortası (bireysel Kiracı)'],
       includedTitle:'Pakete dahil', optionalTitle:'İsteğe bağlı',
       paid:'Primlerini GarantiKiram öder, sizden ödeme alınmaz.',
       own:'Bedelini sigorta şirketinin kendi sayfasında ödersiniz. GarantiKiram ödemelerinize eklenmez.',
@@ -177,6 +238,16 @@
     },
     notices:{
       invited:['invitation','{name} sizi kira sözleşmesine davet etti.'],
+      moveInvited:['invitation','{name} mevcut kira sözleşmenizi GarantiKiram’a taşımak istiyor.'],
+      // From the requirements
+      moveOwnerApproved:['message','Ev sahibiniz sözleşmenizin GarantiKiram’a taşınmasını onayladı. Kart ve ödeme onaylarınızı tamamlayarak süreci başlatın.'],
+      moveTenantApproved:['message','Kiracınız taşıma talebini onayladı. Kart ve ödeme onayları bekleniyor.'],
+      moveCorrection:['alert','{name} taşıma talebinde düzeltme istedi.'],
+      moveRejected:['alert','{name} taşıma talebini reddetti. Gerekçe: {text}'],
+      moveStopped:['alert','{name} taşıma talebini geri çekti. Kira sözleşmeniz geçerliliğini korur.'],
+      moveExpired:['alert','Taşıma talebiniz yanıtsız kaldı. Kira sözleşmeniz geçerliliğini korur.'],
+      moveActive:['message','Düzenli ödeme onaylandı. Taşınan kira sözleşmesi aktif.'],
+      ownerFirst:['alert','Taşıma talebiniz Ev Sahibinin talebiyle kapandı.'],
       approved:['message','{name} sözleşmeyi onayladı.'],
       allApproved:['message','Tüm taraflar sözleşmeyi onayladı. Sıra ilk ödemede.'],
       paid:['message','İlk ödeme yapıldı. Kira sözleşmeniz hazır.'],

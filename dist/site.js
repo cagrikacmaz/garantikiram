@@ -259,13 +259,13 @@ $$('[data-panel]').forEach(b=>b.onclick=()=>{
   openPanel('GarantiKiram',title,html.replaceAll('{root}',root).replaceAll('{role}',role));
 });
 // Also for the buttons that the panel and the payment page write later.
-document.addEventListener('click',e=>{
-  if(!e.target.closest('[data-insurance]'))return;
+document.addEventListener('click',e=>{if(e.target.closest('[data-insurance]'))openInsurance()});
+function openInsurance(){
   const {title,body:text,go,notReady}=insurancePanel;
   openPanel('GarantiKiram · Sigorta',title,text+(config.insuranceSiteLive
     ? '<a class="btn" href="https://'+config.insuranceSite.toLowerCase()+'/" target="_blank" rel="noopener noreferrer">'+go+'</a>'
     : '<p class="fine">'+notReady+'</p>'));
-});
+}
 
 // Cookie choice. No cookie is set, only the choice itself is stored in the browser.
 const band=$('#cookie-band');

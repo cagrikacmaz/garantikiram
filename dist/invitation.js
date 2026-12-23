@@ -15,19 +15,19 @@ function say([title,text],{button='Ana sayfaya dön',page='',done=false}={}){
   showScreen('message',{replace:true,scroll:false});
   offerFill('message');
 }
-const answered=contractTexts.answered;
+const answered=contractTexts.answered, moveAnswered={...answered,...transferTexts.answered};
 
 async function openInvitation(){
   signedIn=await session;
   let found;
   try{found=await services.invitation.peek(invited.id,invited.role)}catch{return say(answered.gone)}
-  const {status,state,by,opened,known}=found;
+  const {status,state,by,opened,known,transfer}=found, answers=transfer?moveAnswered:answered;
   if(status==='expired')return say(['Davetiyenin süresi doldu',messages.inviteExpired]);
-  if(answered[state] && (state!=='approved' || !known || !signedIn))return say(answered[state],{done:state==='approved'});
+  if(answers[state] && (state!=='approved' || !known || !signedIn))return say(answers[state],{done:state==='approved'});
   if(state==='approved')return location.replace(root+'sozlesme-durumu/?no='+invited.id);
-  if(status!=='sent')return say(status==='correction'?['Sözleşmede düzeltme bekleniyor','Düzeltme yanıtlandığında davetiyeniz yeniden açılır.']:answered.cancelled);
+  if(status!=='sent')return say(status==='correction'?['Sözleşmede düzeltme bekleniyor','Düzeltme yanıtlandığında davetiyeniz yeniden açılır.']:answers.cancelled);
   if(opened && known)return details({replace:true});
-  $('#notice-text').innerHTML=fillText(contractTexts.notice,{name:escaped(by),kvkk:'<button type="button" class="text-link" data-text-only="kvkk">KVKK Aydınlatma Metni</button>'});
+  $('#notice-text').innerHTML=fillText(transfer?transferTexts.notice:contractTexts.notice,{name:escaped(by),kvkk:'<button type="button" class="text-link" data-text-only="kvkk">KVKK Aydınlatma Metni</button>'});
   showScreen('notice',{replace:true,scroll:false});
 }
 screenOf('notice').onsubmit=e=>{
@@ -40,10 +40,12 @@ screenOf('notice').onsubmit=e=>{
   });
 };
 
+const part=(title,rows)=>'<section><h2>'+title+'</h2><div class="specs">'+specs(rows)+'</div></section>';
+const otherAnswer=(id,title,small)=>'<button type="button" class="choice" data-answer="'+id+'"><span>'+title+'<small>'+small+'</small></span></button>';
 async function details(options){
   contract=await services.invitation.get(invited.id,invited.role);
-  const part=(title,rows)=>'<section><h2>'+title+'</h2><div class="specs">'+specs(rows)+'</div></section>';
-  const {quote:q,payer,deadline,me,creator,corrections,extension}=contract;
+  if(contract.transfer)return moveDetails(options);
+  const {quote:q,payer,deadline,me,corrections,extension}=contract;
   $('#details-lead').textContent=contract.invitedBy+' sizi '+roleName(me)+' olarak davet ediyor. Bilgileri inceleyip yanıtlayın.';
   $('#details').innerHTML=part('Taraflar',partyRows(contract))+part('Taşınmaz',[...propertyRows(contract),...conditionRows(contract)])+part('Kira ve süre',[...termRows(contract),...moneyRows(contract)])+
     part('Şartlar',[...contract.terms.map(id=>[contractTexts.terms[id],contractTexts.termPending]),...(contract.ownTerm?[['Ek şart',escaped(contract.ownTerm)]]:[])])+
@@ -52,13 +54,63 @@ async function details(options){
   const days=daysLeft(deadline);
   $('#deadline').innerHTML='Yanıt için son gün '+dayText(deadline)+(days?', '+days+' gün kaldı.':'.')+(me==='kiraci'?extension?(extension.state==='asked'?' Ek süre talebiniz yanıt bekliyor.':''):' <button type="button" class="text-link" id="extend">Ek süre iste</button>':'');
   if($('#extend'))$('#extend').onclick=()=>askFirst({label:'Davetiye',title:'Ek süre istensin mi?',text:'Daveti gönderen kabul ederse yanıt süreniz '+limits.extra+' gün uzar. Ek süre bir kez istenebilir.',yes:'Ek süre iste',work:async()=>{await services.invitation.extend(invited.id,invited.role);await details({replace:true})}});
-  const other=(id,title,small)=>'<button type="button" class="choice" data-answer="'+id+'"><span>'+title+'<small>'+small+'</small></span></button>';
-  $('#other-answers').innerHTML=(contractRules.correctable(contract,me).length?other('correct','Düzeltme iste','Bir tutarı ya da ödeyen tarafı değiştirmeyi önerirsiniz. Kalan hakkınız: '+corrections.left):'')+other('rejected','Reddet','Sözleşme süreci kapanır.')+other('notMine','Bu davet bana ait değil','Davetiye kapanır, bilgileriniz silinir.');
+  $('#other-answers').innerHTML=(contractRules.correctable(contract,me).length?otherAnswer('correct','Düzeltme iste','Bir tutarı ya da ödeyen tarafı değiştirmeyi önerirsiniz. Kalan hakkınız: '+corrections.left):'')+otherAnswer('rejected','Reddet','Sözleşme süreci kapanır.')+otherAnswer('notMine','Bu davet bana ait değil','Davetiye kapanır, bilgileriniz silinir.');
   $$('[data-answer]').forEach(button=>button.onclick=()=>button.dataset.answer==='correct'?correct():refuse(button.dataset.answer));
   showScreen('details',options);
   offerFill('details');
   document.dispatchEvent(new Event('gk-contract'));
 }
+// A contract that is moved here: the facts, the old contract and what will be paid every month.
+function moveDetails(options){
+  const {payer,deadline,me}=contract, days=daysLeft(deadline);
+  $('#details-title').textContent='Mevcut kira sözleşmenizi taşıma talebi';
+  $('#details-lead').textContent=(me==='evsahibi'?'Kiracınız ':'Ev Sahibiniz ')+contract.invitedBy+' mevcut kira sözleşmenizi GarantiKiram’a taşımak istiyor.';
+  $('#details').innerHTML=part('Taraflar',partyRows(contract))+part('Taşınmaz',propertyRows(contract))+part('Sözleşme bilgileri',transferRows(contract))+
+    part('Eski sözleşme',[[escaped(contract.file),fileButton]])+part('GarantiKiram Hak Edişi',[['Ödeyen',contractTexts.payers[payer]]]);
+  $('#details-fees').innerHTML='<div class="specs">'+specs(regularRows(contract))+'</div><p class="fine">'+chargeText(contract)+'</p>';
+  $('[data-old-contract]').onclick=()=>showOldContract(contract);
+  $('#deadline').textContent='Yanıt için son gün '+dayText(deadline)+(days?', '+days+' gün kaldı.':'.');
+  $('#other-answers').innerHTML=otherAnswer('mark','Düzeltme istiyorum','Yanlış bilgileri işaretlersiniz, form geri gönderilir.')+otherAnswer('reason','Reddediyorum','Gerekçenizi yazarsınız. Kira sözleşmeniz geçerliliğini korur.');
+  $$('[data-answer]').forEach(button=>button.onclick=()=>({mark,reason})[button.dataset.answer]());
+  showScreen('details',options);
+  offerFill('details');
+  document.dispatchEvent(new Event('gk-contract'));
+}
+const samples=window.GK.demoData.samples.transfer;
+function mark(){
+  const {property,rent,payday,start,months,renewal,renewalDate,file,payer}=contract;
+  const now={property:escaped(property.text),rent:money(rent),payday:'Her ayın '+payday+'. günü',start:show.date(start),months:termText(months),renewal:transferTexts.renewals[renewal],renewalDate:show.date(renewalDate),file:escaped(file),payer:contractTexts.payers[payer]};
+  $('#mark-list').innerHTML=services.transfer.correctable.map(name=>'<label class="checkline"><span>'+contractTexts.fields[name]+'<small>'+now[name]+'</small></span><input type="checkbox" name="mark" value="'+name+'"></label>').join('');
+  showScreen('mark');
+  offerFill('mark',()=>{
+    $('input[name=mark][value=rent]').checked=true;
+    $('#mark-note').value=samples.note;
+  });
+}
+screenOf('mark').onsubmit=e=>{
+  e.preventDefault();
+  const fields=$$('input[name=mark]:checked').map(box=>box.value), note=$('#mark-note').value.trim();
+  if(!valid([['mark-fields',fields.length?'':messages.correctionFields],['mark-note',note?'':messages.correctionNote]]))return;
+  submitting(e.target,async()=>{
+    await services.transfer.correct(invited.id,invited.role,{fields,note});
+    say(moveAnswered.correction,{done:true});
+  });
+};
+function reason(){
+  showScreen('reason');
+  offerFill('reason',()=>{$('#refuse-reason').value=samples.reason});
+}
+screenOf('reason').onsubmit=e=>{
+  e.preventDefault();
+  const text=$('#refuse-reason').value.trim();
+  if(!valid([['refuse-reason',text?'':messages.refuseReason]]))return;
+  submitting(e.target,async()=>{
+    await services.transfer.refuse(invited.id,invited.role,text);
+    say(moveAnswered.rejected);
+  });
+};
+for(const name of ['mark','reason'])$('[data-back]',screenOf(name)).onclick=()=>history.back();
+
 function refuse(reason){
   const [title,text,yes]=contractTexts.refuse[reason];
   askFirst({label:'Davetiye',title,text,yes,work:async()=>{
@@ -73,13 +125,14 @@ screenOf('details').onsubmit=e=>{
   submitting(e.target,async()=>{
     if(!signedIn?.profiles[contract.me]?.complete)return needAccount();
     if(contract.me==='evsahibi')return ownerForms();
-    await approve(['davet-onayi']);
+    await approve(contract.transfer?[]:['davet-onayi']);
   });
 };
-async function approve(given){
-  await services.invitation.approve(invited.id,invited.role,given);
+// A Kiracı who approves a contract that is moved here goes on with the card and the approvals.
+async function approve(given,iban){
+  const answer=await (contract.transfer?services.transfer.approve(invited.id,invited.role,given,iban):services.invitation.approve(invited.id,invited.role,given));
   draft.drop(inviteKey);
-  go('sozlesme-durumu/?no='+invited.id);
+  go(answer.next==='confirmOwn'?stepPage(answer):'sozlesme-durumu/?no='+invited.id);
 }
 function needAccount(){
   const role=roleName(contract.me);
@@ -96,10 +149,17 @@ function needAccount(){
 $('[data-back]',screenOf('account')).onclick=()=>history.back();
 
 // The Ev Sahibi confirms the property, the deposit text when there is a deposit, and the own part
-// of the Hak Ediş.
+// of the Hak Ediş. For a contract that is moved here the account is on the form, and the property is
+// only confirmed when it is not one of Mülklerim yet.
+const ownsProperty=()=>(signedIn.profiles.evsahibi.properties||[]).some(({address})=>address.join()===contract.property.path.join());
+const asksProperty=()=>!contract.transfer || !ownsProperty();
+typesIban('iban');
 function ownerForms(){
   const {profiles}=signedIn;
-  $('#owner-lead').textContent='Kira bu hesaba yatar: '+show.iban(profiles.evsahibi.iban);
+  $('#owner-lead').textContent=contract.transfer?'Kira, ilk çekimden sonra bu hesaba aktarılır.':'Kira bu hesaba yatar: '+show.iban(profiles.evsahibi.iban);
+  $('#iban-field').hidden=!contract.transfer;
+  $('#iban').value=show.iban(profiles.evsahibi.iban);
+  $('#owner-property').closest('.approval').parentElement.hidden=!asksProperty();
   $('#approve-deposit').closest('.approval').parentElement.hidden=!hasDeposit(contract);
   $('#share').hidden=!contract.ownerShares;
   if(contract.ownerShares)showShare(contract);
@@ -112,13 +172,14 @@ function ownerForms(){
 }
 screenOf('owner').onsubmit=e=>{
   e.preventDefault();
-  const deposit=hasDeposit(contract);
-  if(!valid([approvalField('owner-property'),['approve-deposit',!deposit || $('#approve-deposit').checked?'':messages.depositApprovalInvited]]))return;
+  const deposit=hasDeposit(contract), asks=asksProperty();
+  if(!valid([...(asks?[approvalField('owner-property')]:[]),['approve-deposit',!deposit || $('#approve-deposit').checked?'':messages.depositApprovalInvited]]))return;
   if(contract.ownerShares && !shareGiven())return formError(e.target,messages.shareApproval);
   submitting(e.target,async()=>{
-    const {properties=[]}=signedIn.profiles.evsahibi, {path}=contract.property;
-    if(!properties.some(({address})=>address.join()===path.join()))signedIn=await services.property.add('evsahibi',{address:path,authority:'tapu'});
-    await approve(['davet-onayi','mulk-beyani',...(deposit?['depozito']:[]),...(contract.ownerShares?shareApprovals:[])]);
+    const iban=contract.transfer && await readIban('iban');
+    if(contract.transfer && !iban)return;
+    if(!ownsProperty())signedIn=await services.property.add('evsahibi',{address:contract.property.path,authority:'tapu'});
+    await approve([...(contract.transfer?[]:['davet-onayi']),...(asks?['mulk-beyani']:[]),...(deposit?['depozito']:[]),...(contract.ownerShares?shareApprovals:[])],iban);
   });
 };
 $('[data-back]',screenOf('owner')).onclick=()=>history.back();

@@ -37,6 +37,7 @@
   <script src="../services/demo-data.js" defer></script>
   <script src="../services/mock.js" defer></script>
   <script src="../services/contracts.js" defer></script>
+  <script src="../services/transfers.js" defer></script>
   <script src="../site.js" defer></script>
   <script src="../account.js" defer></script>
   <script src="../contract-parts.js" defer></script>
@@ -118,6 +119,13 @@
       <p class="notice" id="blocked-text"></p>
       <a class="btn" id="blocked-link"></a>
     </div>
+    <form data-step="start" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">Kira Sözleşmesi Oluştur</h1><p class="entry-lead">Yeni bir sözleşme mi hazırlayacaksınız, süren sözleşmenizi mi taşıyacaksınız?</p></div>
+          <p class="notice" id="open-transfer" hidden></p>
+          <div class="field" role="radiogroup" id="start-kind" aria-label="Sözleşme türü" aria-describedby="start-kind-error"><div class="options" id="start-options"></div><p class="field-error" id="start-kind-error" hidden></p></div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Devam et</button><a class="text-link" id="start-leave">Vazgeç</a></div>
+    </form>
     <div data-step="guide" hidden>
       <div class="step-head"><h1 tabindex="-1">Kira sözleşmenizi adım adım hazırlayalım</h1><p class="entry-lead">Her ekranda tek bir konu var. İstediğiniz yerde bırakın, sonra kaldığınız yerden devam edin.</p></div>
       <p class="notice" id="open-draft" hidden></p>

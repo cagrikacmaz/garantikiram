@@ -64,7 +64,7 @@
       film:'Tanıtım filmi hazırlanıyor.',
       campaign:['Garanti BBVA kampanyaları','Garanti BBVA’nın GarantiKiram üyelerine sunacağı kampanyalar bu alanda yer alacak.'],
       cards:[
-        ['page','Adım adım görün','Üyelikten ilk ödemeye kadar beş adım.','{role}/#nasil-calisir'],
+        ['page','Adım adım görün','Üyelikten ilk ödemeye kadar dört adım.','{role}/#nasil-calisir'],
         ['hesap','Tutarı hesaplayın','Kirayı yazın, ödemelerin dökümünü görün.','{role}/#ucretler'],
         ['shield','Aklınıza takılanlar','Sözleşme, ödeme ve güvence hakkında yanıtlar.','sss/']
       ],
@@ -73,7 +73,7 @@
       skip:'Şimdilik atla',
       // For a role whose profile is finished: what comes next, the button and its page.
       next:{
-        kiraci:['Kiracı profiliniz hazır. Ev Sahibi ya da Emlakçı sizi davet ettiğinde davetiyeniz hesabınızda görünür.','Davetiyelerinizi görün','hesabim/?bolum=bildirimler'],
+        kiraci:['Kiracı profiliniz hazır. Ev Sahibi ya da Emlakçı sizi davet ettiğinde davetiyeniz hesabınızda görünür. Zaten kiradaysanız mevcut sözleşmenizi siz de taşıyabilirsiniz.','Davetiyelerinizi görün','hesabim/?bolum=bildirimler'],
         emlakci:['Emlakçı profiliniz hazır. Artık kira sözleşmesi başlatabilirsiniz.','Kira Sözleşmesi Oluştur','kira-sozlesmesi/'],
         evsahibi:['Ev Sahibi profiliniz hazır. Artık kira sözleşmesi başlatabilirsiniz.','Kira Sözleşmesi Oluştur','kira-sozlesmesi/']
       },
@@ -95,7 +95,7 @@
       emlakci:'Kira sözleşmesi başlatın, portföyünüzü ve komisyonunuzu izleyin.',
       evsahibi:'Mülkünüzü ekleyin, kira sözleşmesi oluşturup Kiracınızı davet edin.',
       done:{
-        kiraci:'Ev Sahibi ya da Emlakçı sizi kira sözleşmesine davet ettiğinde davetiyeniz hesabınızda görünür.',
+        kiraci:'Ev Sahibi ya da Emlakçı sizi kira sözleşmesine davet ettiğinde davetiyeniz hesabınızda görünür. Zaten kiradaysanız mevcut sözleşmenizi siz de taşıyabilirsiniz.',
         emlakci:'Artık kira sözleşmesi başlatabilirsiniz.',
         evsahibi:'Artık kira sözleşmesi başlatabilirsiniz.',
         invited:['Sırada davetiyeniz var.','Davetiyeye dön']

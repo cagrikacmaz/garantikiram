@@ -83,7 +83,7 @@ module.exports=({roles,roleIds,icon,attr})=>{
     title:title+' | GarantiKiram',
     description,
     scripts:['content/messages.js','content/legal.js','content/account.js','content/contract.js','fees.js','contract.js'],
-    services:['services/contracts.js'],
+    services:['services/contracts.js','services/transfers.js'],
     pageScripts:['account.js',...scripts,...(demoHelpers?['presenter.js']:[])],
     presenter:presenter(),
     noscript,

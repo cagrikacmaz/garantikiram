@@ -38,7 +38,7 @@ const fillText=(text,values)=>text.replace(/\{(\w+)\}/g,(whole,key)=>key in valu
 const escaped=text=>String(text).replace(/[&<>"]/g,letter=>'&#'+letter.charCodeAt(0)+';');
 const messageOf=error=>{
   if(!messages[error.code])throw error;
-  return messages[error.code].replace('{left}',error.left);
+  return fillText(messages[error.code],{left:error.left,link:'<a class="text-link" href="'+root+invitePage({id:error.contract,role:'kiraci'})+'">daveti açın</a>'});
 };
 const photo=$('.entry-photo img');
 if(photo)photo.src=root+config.roles[arrivedAs()].banner;

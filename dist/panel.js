@@ -3,7 +3,7 @@
 // the content follow the active profile. Uses the rows about a member from profile.js.
 const section=new URLSearchParams(location.search).get('bolum')||'';
 const panelBody=$('#panel-body');
-const canStart=member=>['evsahibi','emlakci'].includes(member.active) && Boolean(member.profiles[member.active]?.complete);
+const canStart=member=>Boolean(member.profiles[member.active]?.complete);
 const profileKey=member=>hasProfile(member)?member.active:'none';
 const sectionName=(id,member)=>id==='bilgiler' && member.active==='emlakci' && hasProfile(member)?contractTexts.companyDetails:contractTexts.menu[id][0];
 const heading=text=>'<h2>'+text+'</h2>';
@@ -21,10 +21,10 @@ function showMenu(member){
   $('#panel-leave').onclick=async()=>{await services.member.signOut();location.href=root};
 }
 
-// The button to start a contract. It is not active for a Kiracı or before a profile is finished.
+// The button to start a contract or to move one here. It is not active before a profile is finished.
 function startButton(member,style='btn'){
   if(canStart(member))return linkButton('kira-sozlesmesi/',contractTexts.start.button,style);
-  return '<button type="button" class="btn off" aria-disabled="true" aria-describedby="start-note" id="start-off">'+contractTexts.start.button+'</button><p class="fine" id="start-note">'+(hasProfile(member)?messages.tenantCannotStart:messages.profileNeeded)+'</p>';
+  return '<button type="button" class="btn off" aria-disabled="true" aria-describedby="start-note" id="start-off">'+contractTexts.start.button+'</button><p class="fine" id="start-note">'+messages.profileNeeded+'</p>';
 }
 
 const progressCard=member=>{
@@ -38,23 +38,27 @@ const sections={
   // Genel Bakış
   async ''(member){
     const ready=hasProfile(member), list=ready?await services.contract.list(member.active):[];
-    const order=contract=>/^wait/.test(contract.next)?1:['closed','document'].includes(contract.next)?2:0;
+    const order=contract=>/^wait/.test(contract.next)?1:['closed','document','active'].includes(contract.next)?2:0;
     list.sort((a,b)=>order(a)-order(b));
-    const {title,text}=contractTexts.start;
-    const start='<div class="start-card"><div><h2>'+title+'</h2>'+(canStart(member)?'<p>'+text+'</p>':'')+'</div><div>'+startButton(member)+'</div></div>';
-    panelBody.innerHTML=(ready?'':progressCard(member))+(canStart(member)?start:'')+
+    // An invitation is what a Kiracı looks for first, so the card comes after the list there.
+    const [title,text]=contractTexts.start[profileKey(member)], first=ready && member.active!=='kiraci';
+    const start='<div class="start-card"><div><h2>'+title+'</h2>'+(text?'<p>'+text+'</p>':'')+'</div><div>'+startButton(member)+'</div></div>';
+    panelBody.innerHTML=(ready?'':progressCard(member))+(first?start:'')+
       (ready?heading('Kira sözleşmeleriniz'):'')+
       (list.length?'<div class="contract-list">'+list.map(contractCard).join('')+'</div>':emptyState(contractTexts.empty.contracts[profileKey(member)]))+
-      (canStart(member)?'':start);
+      (first?'':start);
     if(!ready)progressBar($('#account-progress'),member);
   },
   async sozlesmeler(member){
     const list=hasProfile(member)?await services.contract.list(member.active):[];
-    panelBody.innerHTML=list.length
-      ? listHeading('Sözleşme listesi')+'<div class="rows">'+list.map(contract=>'<details class="row"><summary><span><strong>'+placeOf(contract)+'</strong><small>'+dayText(contract.at)+' · '+contract.id+'</small></span>'+statusTag(contract)+'</summary><div>'+
-          (contract.opened?contractDetails(contract):'<p>'+escaped(contract.invitedBy)+' sizi '+roleName(contract.me)+' olarak davet etti.</p>')+
-          '<div class="contract-actions">'+linkButton(nextOf(contract).page,nextOf(contract).button,'btn')+(contract.barcode && contract.next!=='document'?linkButton('sozlesme-belgesi/?no='+contract.id,'Sözleşmeyi görün','text-link'):'')+'</div></div></details>').join('')+'</div>'
-      : emptyState(contractTexts.empty.contracts[profileKey(member)]);
+    const rows=items=>'<div class="rows">'+items.map(contract=>'<details class="row"><summary><span><strong>'+placeOf(contract)+'</strong><small>'+dayText(contract.at)+' · '+contract.id+'</small></span>'+statusTag(contract)+'</summary><div>'+
+      (contract.opened?contractDetails(contract):'<p>'+invitedText(contract)+'</p>')+
+      '<div class="contract-actions">'+linkButton(nextOf(contract).page,nextOf(contract).button,'btn')+(contract.barcode && !contract.transfer && contract.next!=='document'?linkButton('sozlesme-belgesi/?no='+contract.id,'Sözleşmeyi görün','text-link'):'')+'</div></div></details>').join('')+'</div>';
+    // A contract that is moved here is a request until it is active. The open ones come first.
+    const closed=({status})=>['cancelled','expired'].includes(status), isRequest=({transfer,status})=>transfer && !['done','ended'].includes(status);
+    const requests=list.filter(isRequest).sort((a,b)=>closed(a)-closed(b)), contracts=list.filter(contract=>!isRequest(contract));
+    panelBody.innerHTML=(requests.length?heading(contractTexts.transfers.open)+rows(requests):'')+
+      (contracts.length?(requests.length?heading(contractTexts.transfers.contracts):listHeading('Sözleşme listesi'))+rows(contracts):requests.length?'':emptyState(contractTexts.empty.contracts[profileKey(member)]));
   },
   async odemeler(member){
     const {rows,next}=await services.payment.list(member.active), tenant=member.active==='kiraci';
@@ -62,7 +66,7 @@ const sections={
     panelBody.innerHTML=(next.length?'<div class="next-payments">'+next.map(row=>'<div class="progress-card"><p>'+(tenant?'Sıradaki ödemeniz':'Hesabınıza geçecek sıradaki kira')+'</p><strong>'+money(row.total)+'</strong><p>'+show.date(row.date)+' · '+escaped(row.place)+'</p></div>').join('')+'</div>':'')+
       (rows.length
         ? '<table class="data-table"><thead><tr>'+['Tarih','Taşınmaz','Kira tutarı',...(share?[shareName]:[]),tenant?'Karttan çekilen':'Hesaba geçen','Durum'].map(text=>'<th scope="col">'+text+'</th>').join('')+'</tr></thead><tbody>'+
-          rows.map(row=>'<tr><td data-label="Tarih">'+show.date(row.date)+(row.first?'<small>İlk ödeme</small>':'')+'</td><td data-label="Taşınmaz">'+escaped(row.place)+'</td><td data-label="Kira tutarı">'+money(row.rent)+'</td>'+(share?'<td data-label="'+shareName+'">'+(row.share?money(row.share):'Yok')+'</td>':'')+'<td data-label="'+(tenant?'Karttan çekilen':'Hesaba geçen')+'">'+money(row.total)+'</td><td data-label="Durum">'+tag(['Ödendi','done'])+'</td></tr>').join('')+'</tbody></table><p class="fine">İlk ödemede kiranın yanında depozito ve varsa emlakçı komisyonu da yer alır.</p>'
+          rows.map(row=>'<tr><td data-label="Tarih">'+show.date(row.date)+(row.first?'<small>İlk ödeme</small>':'')+'</td><td data-label="Taşınmaz">'+escaped(row.place)+'</td><td data-label="Kira tutarı">'+money(row.rent)+'</td>'+(share?'<td data-label="'+shareName+'">'+(row.share?money(row.share):'Yok')+'</td>':'')+'<td data-label="'+(tenant?'Karttan çekilen':'Hesaba geçen')+'">'+money(row.total)+'</td><td data-label="Durum">'+tag(['Ödendi','done'])+'</td></tr>').join('')+'</tbody></table>'+(rows.some(({first})=>first)?'<p class="fine">İlk ödemede kiranın yanında varsa depozito ve emlakçı komisyonu da yer alır.</p>':'')
         : emptyState(contractTexts.empty.payments));
   },
   async kartlar(member){
@@ -136,7 +140,7 @@ const sections={
     const role=member.active, [list,contracts]=await Promise.all([services.notice.list(role),services.contract.list(role)]);
     const waiting=contracts.filter(({next})=>next==='answer');
     const groups=['alert','message'].map(group=>[group,list.filter(item=>contractTexts.notices[item.key][0]===group)]).filter(([,items])=>items.length);
-    const line=item=>'<li'+(item.isNew?' class="new"':'')+'><a'+(item.contract?' href="'+root+'sozlesme-durumu/?no='+item.contract+'"':'')+'><strong>'+fillText(contractTexts.notices[item.key][1],{name:escaped(item.name||(item.by?roleName(item.by):'')),field:contractTexts.fields[item.field]})+'</strong><span>'+escaped(item.place)+'</span><small>'+timeText(item.at)+(item.isNew?' · Yeni':'')+'</small></a></li>';
+    const line=item=>'<li'+(item.isNew?' class="new"':'')+'><a'+(item.contract?' href="'+root+'sozlesme-durumu/?no='+item.contract+'"':'')+'><strong>'+fillText(contractTexts.notices[item.key][1],{name:escaped(item.name||(item.by?roleName(item.by):'')),field:contractTexts.fields[item.field],text:escaped(item.text||'')})+'</strong><span>'+escaped(item.place)+'</span><small>'+timeText(item.at)+(item.isNew?' · Yeni':'')+'</small></a></li>';
     panelBody.innerHTML=heading(contractTexts.noticeGroups.invitation)+(waiting.length?'<div class="contract-list">'+waiting.map(contractCard).join('')+'</div>':emptyState(contractTexts.empty.invitations))+
       groups.map(([group,items])=>heading(contractTexts.noticeGroups[group])+'<ul class="record-list">'+items.map(line).join('')+'</ul>').join('');
     await services.notice.seen(role);

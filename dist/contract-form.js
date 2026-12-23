@@ -352,18 +352,30 @@ async function saveStep(name,{parties,...fields}){
   await openStep(edit?open:list.indexOf(open)<list.indexOf(name)?open:list[list.indexOf(name)+1]);
 }
 
+// The first question of an Ev Sahibi and a Kiracı. An Emlakçı only makes new contracts.
+async function startChoice(options={replace:true,scroll:false}){
+  const tenant=member.active==='kiraci', {new:fresh,move}=contractTexts.startChoices, line=$('#open-transfer');
+  const open=(await services.contract.list(member.active)).find(({status,transfer})=>transfer && status==='draft');
+  line.hidden=!open;
+  if(open)line.innerHTML='Yarım kalan bir taşıma formunuz var. <a class="text-link" href="'+root+stepPage(open)+'">Kaldığınız yerden devam edin</a>';
+  $('#start-options').innerHTML=choiceCard('start-kind','new',fresh[0],tenant?messages.tenantCannotStart:fresh[1],{disabled:tenant})+choiceCard('start-kind','move',move[0],move[1]);
+  $('#start-leave').href=root+'hesabim/';
+  showScreen('start',options);
+  showProgress('start');
+  offerFill('start');
+}
 function blocked(text,button,page){
   $('#blocked-text').textContent=text;
   $('#blocked-link').textContent=button;
   $('#blocked-link').href=root+page;
   showScreen('blocked',{replace:true,scroll:false});
 }
-async function guide(){
+async function guide(options={replace:true,scroll:false}){
   $('#guide-skip').href=root+'hesabim/';
-  const open=(await services.contract.list(member.active)).find(({status})=>status==='draft'), line=$('#open-draft');
+  const open=(await services.contract.list(member.active)).find(({status,transfer})=>!transfer && status==='draft'), line=$('#open-draft');
   line.hidden=!open;
   if(open)line.innerHTML='Yarım kalan bir sözleşmeniz var. <a class="text-link" href="'+root+'kira-sozlesmesi/?no='+open.id+'">Kaldığınız yerden devam edin</a>';
-  showScreen('guide',{replace:true,scroll:false});
+  showScreen('guide',options);
   showProgress('guide');
   offerFill('guide');
 }
@@ -387,6 +399,16 @@ forMember(async signedIn=>{
       else guide();
     };
   }
+  screenOf('start').onsubmit=e=>{
+    e.preventDefault();
+    const kind=pickedValue('start-kind');
+    if(!valid([['start-kind',kind?'':messages.chooseStart]]))return;
+    submitting(e.target,async()=>{
+      if(kind==='new')return guide({});
+      const {id}=await services.transfer.start(member.active);
+      go('sozlesme-tasima/?no='+id);
+    });
+  };
   $('#start-contract').onclick=async()=>{
     const button=$('#start-contract');
     if(button.getAttribute('aria-busy')==='true')return;
@@ -421,16 +443,13 @@ forMember(async signedIn=>{
     const name=e.state.screen;
     // A created contract does not go back into the form.
     if(current?.status==='ready')return openStep('invite',{shown:true});
+    if(name==='start')return startChoice();
     if(!current || !steps[name])return guide();
     openStep(name,{shown:true});
   });
 
-  if(!starters().includes(member.active)){
-    const other=starters()[0];
-    if(member.active==='kiraci' && hasProfile(member))return blocked(messages.tenantCannotStart+(other?' '+roleName(other)+' profilinize geçerek de başlatabilirsiniz.':''),'Hesabıma git','hesabim/');
-    return blocked(messages.profileNeeded,account.welcome.complete,'profil/');
-  }
-  if(!contractId)return guide();
+  if(!member.profiles[member.active]?.complete)return blocked(messages.profileNeeded,account.welcome.complete,'profil/');
+  if(!contractId)return member.active==='emlakci'?guide():startChoice();
   try{current=await services.contract.get(contractId)}
   catch(error){return blocked(messageOf(error),'Hesabıma git','hesabim/')}
   if(!['continue','invite'].includes(current.next))return location.replace(root+stepPage(current));

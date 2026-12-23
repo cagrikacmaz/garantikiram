@@ -525,6 +525,7 @@ progress::-moz-progress-bar{background:var(--accent);border-radius:8px}
 .card-actions{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0 0 44px}
 .card-actions .text-link{font-size:.97rem}
 .record-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.record-list+.fine{margin-top:12px}
 .record-list li{padding-block:14px;border-bottom:1px solid var(--line)}
 .record-list a{display:block}
 .record-list a[href]:hover strong{color:var(--green)}
@@ -751,6 +752,9 @@ dialog[open],.update{animation:lift .23s ease-out}
 }
 @media(max-width:760px){
  :root{--header:70px;--pad:58px}
+ .row summary{display:grid;grid-template-columns:1fr auto;gap:10px 16px}
+ .row summary .tag{grid-row:2;justify-self:start}
+ .row summary::after{grid-area:1/2/span 2}
  .wrap{width:89%}
  .signup{display:none}
  .brand{font-size:1.65rem}

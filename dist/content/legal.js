@@ -146,7 +146,49 @@
         ['','GarantiKiram aracılık hizmetinin onayımla cayma süresi dolmadan ifa edileceğini ve ödemelerin tamamlanmasıyla bu hizmete ilişkin cayma hakkımı kaybedeceğimi okudum, anladım ve kabul ediyorum.']
       ]
     },
+    // The approvals of a contract that is moved to GarantiKiram. From the product requirements.
+    'tasima-beyani-kiraci': {
+      title:'Taşıma Beyanı',
+      label:'’nı okudum, onaylıyorum.',
+      version:'v1',
+      ref:'ONY-07.08', step:'Sözleşme taşıma',
+      sections:[['','Girdiğim bilgilerin doğru ve eski kira sözleşmesinin aslına uygun olduğunu beyan ederim.']]
+    },
+    'tasima-beyani-evsahibi': {
+      title:'Taşıma Beyanı',
+      label:'’nı okudum, onaylıyorum.',
+      version:'v1',
+      ref:'ONY-07.10', step:'Sözleşme taşıma',
+      sections:[['','Girdiğim bilgilerin doğru ve eski kira sözleşmesinin aslına uygun olduğunu beyan ederim.']]
+    },
+    // The text of "cayma" with the two changes the requirements make for a moved contract.
+    'cayma-tasima': {
+      title:'Cayma Hakkı Bilgilendirmesi',
+      label:'’ni okudum, onaylıyorum.',
+      version:'örnek',
+      ref:'ONY-08.06', step:'Ödeme onayı',
+      sections:[
+        ['','Ödemeyi onaylayana kadar, herhangi bir gerekçe göstermeden ve hiçbir bedel ödemeden kira sözleşmesi sürecinden çekilebilirsiniz. “Düzenli Ödemeyi Onayla” butonuna bastığınızda GarantiKiram’ın aracılık hizmeti, onayınızla birlikte cayma süresi dolmadan ifa edilmiş olur. Bu nedenle depozito, ilk kira, varsa emlakçı komisyonu ve GarantiKiram Hak Edişi ödemeleriniz tamamlandıktan sonra aracılık hizmetine ilişkin cayma hakkınızı kullanamazsınız. GarantiKiram kira sözleşmesinin tarafı değildir. Kira sözleşmesinin sona ermesi ve depozitonun iadesi, kira sözleşmesi ve 6098 sayılı Türk Borçlar Kanunu hükümlerine tabidir. Ödeme sonrasında taşınmazın teslim edilmemesi hâlinde iade koşulları İptal ve İade Koşulları sayfasında yer almaktadır. Süreçte satın aldığınız sigorta ürünleri, sigorta şirketinin poliçe koşullarına ve ilgili mevzuattaki cayma hükümlerine tabidir.'],
+        ['','GarantiKiram aracılık hizmetinin onayımla cayma süresi dolmadan ifa edileceğini ve ilk çekimle bu hizmete ilişkin cayma hakkımı kaybedeceğimi okudum, anladım ve kabul ediyorum.']
+      ]
+    },
+    // Before someone goes on to the site of the insurance company.
+    'sigorta-paylasim': {
+      title:'Sigorta Veri Paylaşım Onayı',
+      label:'’nı okudum, onaylıyorum.',
+      version:'örnek',
+      ref:'ONY-12.02', step:'Sigorta',
+      note:sampleNote,
+      sections:[
+        ['','Size özel tekliflerin hesaplanması için kira sözleşmesi bilgileriniz ve GarantiKiram hesap bilgileriniz GarantiKiram Sigorta ile paylaşılacaktır.'],
+        ['Paylaşılan bilgiler','Ad soyad, T.C. kimlik no, doğum tarihi, e-posta adresi, cep telefonu, kira bilgisi, UAVT adresi, UAVT Adres Kodu.'],
+        ['','Bilgilerimin paylaşılmasına açık rızam ile onay veriyorum.'],
+        ...sample(['Saklama süresi','Haklarınız'])
+      ]
+    },
     // Given with the button under the text or the facts it is about, there is no box for these.
+    'tasima-onayi-evsahibi': {title:'Sözleşme Taşıma Onayı', version:'v1', ref:'ONY-07.09', step:'Sözleşme taşıma'},
+    'tasima-onayi-kiraci': {title:'Sözleşme Taşıma Onayı', version:'v1', ref:'ONY-07.11', step:'Sözleşme taşıma'},
     'davet-aydinlatma': {title:'Davet Bilgilendirmesi', version:'örnek', ref:'ONY-07.01', step:'Davet'},
     'davet-onayi': {title:'Kira Sözleşmesi Bilgilerinin Onayı', version:'örnek', ref:'ONY-07.04', step:'Davet'}
   };

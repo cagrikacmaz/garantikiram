@@ -4,6 +4,10 @@
 // status: draft (being filled in), ready (created, not sent), sent, correction, payment, done,
 // cancelled, expired, ended. A contract is "Beklemede" from draft to payment. ended: the
 // GarantiKiram service is over, the rental contract between the parties stays valid.
+//
+// transfer: true marks a contract that was already running and is moved to GarantiKiram by the
+// Ev Sahibi or the Kiracı. It has no deposit, no Emlakçı and no "ready", done means active, and
+// its first rent is charged on the next day of payment.
 (function (scope, {quote,depositAllowed}) {
   const DAY = 24 * 60 * 60 * 1000;
   // In days: to open an invitation, to answer it, the extra time, the longest wait in total and how
@@ -16,6 +20,8 @@
 
   const iso = date => date.toISOString().slice(0,10);
   const utc = text => new Date(text.slice(0,10) + 'T00:00:00Z');
+  // The date in Türkiye, three hours ahead of UTC all year.
+  const today = (now = Date.now()) => iso(new Date(now + DAY / 8));
   // The day before the same date, "months" later.
   const endDate = (start,months) => {
     const date = utc(start);
@@ -27,6 +33,38 @@
   function dueDates({start,months,payday}) {
     const first = utc(start);
     return Array.from({length:months - 1},(_,i) => iso(new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth() + i + 1,payday))));
+  }
+
+  // The same day some months later, or the last day of a shorter month.
+  const lastDay = (year,month) => new Date(Date.UTC(year,month + 1,0)).getUTCDate();
+  function addMonths(text,count) {
+    const from = utc(text), first = new Date(Date.UTC(from.getUTCFullYear(),from.getUTCMonth() + count,1));
+    first.setUTCDate(Math.min(from.getUTCDate(),lastDay(first.getUTCFullYear(),first.getUTCMonth())));
+    return iso(first);
+  }
+  // The first end of a term after today: 01.03.2025 and 12 months give 01.03.2027 in December 2026.
+  function renewalAfter(start,months,day = today()) {
+    let terms = 1;
+    while (addMonths(start,terms * months) <= day) terms++;
+    return addMonths(start,terms * months);
+  }
+  // The day of payment in the month of a date or in a later one.
+  function payDate(text,count,payday) {
+    const month = utc(addMonths(text.slice(0,8) + '01',count));
+    month.setUTCDate(Math.min(payday,lastDay(month.getUTCFullYear(),month.getUTCMonth())));
+    return iso(month);
+  }
+  // The charges of a moved contract: on the next day of payment, which can be today, and then every
+  // month until the term ends. When the rent is renewed before the first charge, the term after it.
+  function charges({start,months,payday,renewalDate,payment},day = today()) {
+    const first = payment?.first || [0,1].map(count => payDate(day,count,payday)).find(date => date >= day);
+    let next = renewalDate;
+    while (next <= first) next = addMonths(next,months);
+    const dates = [];
+    for (let i = 0, date = first; date < next; date = payDate(first,++i,payday)) dates.push(date);
+    // The term these charges are in. The first one of a contract begins with the contract.
+    const from = addMonths(next,-months);
+    return {first,dates,isToday:first === day,from:start > from ? start : from,end:iso(new Date(utc(next) - DAY))};
   }
 
   const rolesOf = contract => ['evsahibi','kiraci','emlakci'].filter(role => contract.parties[role]);
@@ -50,7 +88,19 @@
   const canReactivate = (contract,now = Date.now()) => contract.status === 'expired' && !contract.reactivated && now - new Date(contract.expiredAt) < limits.reactivate * DAY;
 
   // What a party has to do now. The names are keys of the texts in content/contract.js.
+  function transferStep({status,creator},role) {
+    const mine = creator === role;
+    switch (status) {
+      case 'draft': return 'moveDraft';
+      case 'sent': return mine ? 'waitAnswer' : 'answer';
+      case 'correction': return mine ? 'moveCorrect' : 'waitCorrection';
+      case 'payment': return role === 'evsahibi' ? 'waitConfirm' : mine ? 'confirm' : 'confirmOwn';
+      case 'done': return 'active';
+      default: return 'closed';
+    }
+  }
   function nextStep(contract,role,now) {
+    if (contract.transfer) return transferStep(contract,role);
     const mine = contract.creator === role, party = contract.parties[role];
     switch (contract.status) {
       case 'draft': return 'continue';
@@ -72,5 +122,5 @@
   const correctable = (contract,role) => role === 'emlakci' ? [] : ['rent','deposit',...(role === 'kiraci' ? [...(contract.parties.emlakci ? ['commission'] : []),'payer'] : [])];
   const correctionGoesTo = (contract,field) => field === 'commission' ? 'emlakci' : field === 'payer' ? 'evsahibi' : contract.creator;
 
-  Object.assign(scope,{contractRules:{limits,endDate,dueDates,rolesOf,ownerShares,quoteOf,hasDeposit,depositFault,canReactivate,nextStep,correctable,correctionGoesTo}});
+  Object.assign(scope,{contractRules:{limits,today,endDate,dueDates,addMonths,renewalAfter,charges,rolesOf,ownerShares,quoteOf,hasDeposit,depositFault,canReactivate,nextStep,correctable,correctionGoesTo}});
 })(...(typeof window !== 'undefined' ? [window.GK,window.GK] : [module.exports,require('./fees.js')]));

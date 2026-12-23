@@ -2,7 +2,7 @@
 // A new property for Mülklerim of an Ev Sahibi or Portföyüm of an Emlakçı. With ?no= it was opened
 // from a contract that is being filled in, and leads back there.
 const place=addressPicker('property-address'), samples=window.GK.demoData.samples;
-let member;
+let member, contract;
 const owner=()=>member.active==='evsahibi';
 
 screenOf('form').onsubmit=e=>{
@@ -13,8 +13,9 @@ screenOf('form').onsubmit=e=>{
       if(!valid([['property-address',path.message],['authority',authority?'':messages.choose],['document',authority==='vekalet' && !file?messages.document:'']]))return;
       await services.property.add('evsahibi',{address:path.value,authority,...(file && authority==='vekalet'?{document:file}:{})});
       // The new property is the answer to the question that was open in the contract.
-      if(contractId && !(await services.contract.running(contractId,path.value)).length)await services.contract.save(contractId,{property:path.value});
-      return go(contractId?'kira-sozlesmesi/?no='+contractId:'hesabim/?bolum=mulkler');
+      if(contract?.transfer)await services.transfer.save(contractId,{property:path.value});
+      else if(contract && !(await services.contract.running(contractId,path.value)).length)await services.contract.save(contractId,{property:path.value});
+      return go(contract?stepPage(contract):'hesabim/?bolum=mulkler');
     }
     if(!valid([['property-address',path.message]]))return;
     const contact=readContact('owner',{taken:[contactsOf(member)]});
@@ -29,9 +30,10 @@ $('#authority').addEventListener('change',()=>{$('#document-field').hidden=picke
 forMember(async signedIn=>{
   member=signedIn;
   if(!['evsahibi','emlakci'].includes(member.active) || !member.profiles[member.active]?.complete)return location.replace(root+'hesabim/');
-  const back=contractId?'kira-sozlesmesi/?no='+contractId:'hesabim/?bolum='+(owner()?'mulkler':'portfoy');
+  if(contractId)contract=await services.contract.get(contractId).catch(()=>null);
+  const back=contract?stepPage(contract):'hesabim/?bolum='+(owner()?'mulkler':'portfoy');
   $$('[data-return]').forEach(link=>link.href=root+back);
-  if(contractId)$('.btn[data-return]').textContent='Sözleşmeye dön';
+  if(contract)$('.btn[data-return]').textContent='Sözleşmeye dön';
   $('#property-title').textContent=owner()?'Mülkünüzü ekleyin':'Portföyünüze taşınmaz ekleyin';
   $('#owner-only').hidden=!owner();
   $('#agent-only').hidden=owner();

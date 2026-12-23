@@ -37,6 +37,7 @@
   <script src="../services/demo-data.js" defer></script>
   <script src="../services/mock.js" defer></script>
   <script src="../services/contracts.js" defer></script>
+  <script src="../services/transfers.js" defer></script>
   <script src="../site.js" defer></script>
   <script src="../account.js" defer></script>
   <script src="../contract-parts.js" defer></script>
@@ -113,18 +114,30 @@
           <div id="info-table"></div>
           <p class="notice" id="info-monthly"></p>
           <p class="form-error" role="alert" hidden></p>
-          <div class="step-actions"><button class="btn">Devam et</button><a class="text-link" data-status-link>Geri</a></div>
+          <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <form data-step="insurance" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">Sigorta seçenekleri</h1><p class="entry-lead">Bu adım isteğe bağlıdır. Seçim yapmadan devam edebilirsiniz.</p></div>
+          <div><h2 class="sub">Pakete dahil</h2><ul class="record-list"><li><strong>Kira Güvence Sigortası ve Hukuki Koruma Sigortası (Ev Sahibi)</strong></li><li><strong>Kira Ödeyen Ferdi Kaza Sigortası (bireysel Kiracı)</strong></li></ul><p class="fine">Primlerini GarantiKiram öder, sizden ödeme alınmaz.</p><p class="fine" id="insurance-company" hidden>Kira Ödeyen Ferdi Kaza Sigortası kişiye özeldir; şirketler bu sigortadan yararlanamaz.</p></div>
+          <div><h2 class="sub">İsteğe bağlı</h2><ul class="record-list"><li><strong>DASK</strong><span>Zorunlu deprem sigortası</span></li><li><strong>Konut Sigortası</strong><span>Ev Sahibi için konut, Kiracı için eşya</span></li></ul><p class="fine">Bedelini sigorta şirketinin kendi sayfasında ödersiniz. GarantiKiram ödemelerinize eklenmez.</p></div>
+          <div class="approvals">
+            <div><div class="approval"><input type="checkbox" id="insurance-share" data-approve="sigorta-paylasim" aria-label="Sigorta Veri Paylaşım Onayı’nı okudum, onaylıyorum." aria-describedby="insurance-share-error"><p><button type="button" class="text-link" data-read="insurance-share">Sigorta Veri Paylaşım Onayı’nı</button><label for="insurance-share"> okudum, onaylıyorum.</label></p></div><p class="field-error" id="insurance-share-error" hidden></p></div>
+          </div>
+          <p><button type="button" class="btn outline" id="insurance-go">Sigorta sitesine geçin</button></p>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Devam et</button><button type="button" class="text-link" data-back>Geri</button></div>
     </form>
     <form data-step="approve" novalidate hidden>
           <div class="step-head"><h1 tabindex="-1">Ödeme onay formu</h1></div>
           <div class="specs" id="approve-total"></div>
+          <p class="notice" id="approve-note" hidden></p>
           <div class="approvals">
             <div><div class="approval"><input type="checkbox" id="approve-order" data-approve="duzenli-odeme" aria-label="Düzenli Ödeme Talimatı’nı okudum, onaylıyorum." aria-describedby="approve-order-error"><p><button type="button" class="text-link" data-read="approve-order">Düzenli Ödeme Talimatı’nı</button><label for="approve-order"> okudum, onaylıyorum.</label></p></div><p class="field-error" id="approve-order-error" hidden></p></div>
             <div><div class="approval"><input type="checkbox" id="approve-right" data-approve="cayma" aria-label="Cayma Hakkı Bilgilendirmesi’ni okudum, onaylıyorum." aria-describedby="approve-right-error"><p><button type="button" class="text-link" data-read="approve-right">Cayma Hakkı Bilgilendirmesi’ni</button><label for="approve-right"> okudum, onaylıyorum.</label></p></div><p class="field-error" id="approve-right-error" hidden></p></div>
             <div><div class="approval"><input type="checkbox" id="approve-texts" data-approve="on-bilgilendirme mesafeli-hizmet" aria-label="Ön Bilgilendirme Formu’nu ve Mesafeli Hizmet Sözleşmesi’ni okudum ve kabul ediyorum." aria-describedby="approve-texts-error"><p><button type="button" class="text-link" data-read="approve-texts" data-text="on-bilgilendirme">Ön Bilgilendirme Formu</button>’nu ve <button type="button" class="text-link" data-read="approve-texts" data-text="mesafeli-hizmet">Mesafeli Hizmet Sözleşmesi</button>’ni <label for="approve-texts">okudum ve kabul ediyorum.</label></p></div><p class="field-error" id="approve-texts-error" hidden></p></div>
           </div>
           <p class="form-error" role="alert" hidden></p>
-          <div class="step-actions"><button class="btn">Ödemeyi Onayla</button><button type="button" class="text-link" data-back>Geri</button></div>
+          <div class="step-actions"><button class="btn"><span id="approve-button">Ödemeyi Onayla</span></button><button type="button" class="text-link" data-back>Geri</button></div>
     <p class="duty">GarantiKiram’da kullanıcıların girdiği tüm bilgi, beyan ve belgelerin (mülk, taraf, kira ve ödeme bilgileri, yüklenen belgeler) doğru, eksiksiz ve güncel olmasından ve bunlarla ilgili yasal yükümlülüklerden bilgiyi giren kullanıcı sorumludur. Bu bilgi, beyan ve belgelerin yanlışlığından, eksikliğinden veya mevzuata aykırılığından GarantiKiram sorumlu değildir. Sorularınız için ilgili tarafla (Ev Sahibi, Kiracı ya da Emlakçı) iletişime geçebilirsiniz.</p>
     </form>
     <form data-step="card" novalidate hidden>
@@ -132,7 +145,7 @@
           <div class="field" role="radiogroup" id="pay-card" aria-label="Kart" aria-describedby="pay-card-error"><div class="options" id="card-list"></div><p class="field-error" id="pay-card-error" hidden></p></div>
           <p><a class="text-link" id="card-add">Kart ekle</a></p>
           <p class="form-error" role="alert" hidden></p>
-          <div class="step-actions"><button class="btn">Bankaya geçin</button><button type="button" class="text-link" data-back>Geri</button></div>
+          <div class="step-actions"><button class="btn"><span id="card-button">Bankaya geçin</span></button><button type="button" class="text-link" data-back>Geri</button></div>
     </form>
     <form data-step="pos" novalidate hidden>
           <div class="step-head"><h1 tabindex="-1">Garanti BBVA ödeme sayfası</h1></div>
@@ -144,9 +157,9 @@
     </form>
     <div data-step="done" hidden>
       <span class="done-mark"><svg class="ic" aria-hidden="true"><use href="#tick"/></svg></span>
-      <div class="step-head"><h1 tabindex="-1">Ödeme başarılı</h1><p class="entry-lead"><span id="paid-text"></span></p></div>
+      <div class="step-head"><h1 tabindex="-1"><span id="paid-title">Ödeme başarılı</span></h1><p class="entry-lead"><span id="paid-text"></span></p></div>
       <div class="actions"><a class="btn" id="paid-document">Sözleşmeyi görün</a><a class="btn outline" id="paid-account">Hesabıma git</a></div>
-      <h2 class="sub">Ödediğiniz tutarlar</h2>
+      <h2 class="sub" id="paid-heading">Ödediğiniz tutarlar</h2>
       <div id="paid-table"></div>
       <div class="specs" id="paid-card"></div>
       <button type="button" class="insurance-banner" data-insurance><svg class="ic" aria-hidden="true"><use href="#shield"/></svg><span><strong>Size özel GarantiKiram Sigorta teklifleri</strong><small>GarantiKiramsigorta.com.tr</small></span><svg class="ic" aria-hidden="true"><use href="#ileri"/></svg></button>

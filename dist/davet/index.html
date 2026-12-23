@@ -37,6 +37,7 @@
   <script src="../services/demo-data.js" defer></script>
   <script src="../services/mock.js" defer></script>
   <script src="../services/contracts.js" defer></script>
+  <script src="../services/transfers.js" defer></script>
   <script src="../site.js" defer></script>
   <script src="../account.js" defer></script>
   <script src="../contract-parts.js" defer></script>
@@ -119,6 +120,19 @@
           <p class="form-error" role="alert" hidden></p>
           <div class="step-actions"><button class="btn">Daveti açın</button></div>
     </form>
+    <form data-step="mark" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">Düzeltme isteyin</h1><p class="entry-lead">Yanlış olan bilgileri işaretleyin. Form düzeltilmesi için geri gönderilir.</p></div>
+          <div class="field terms" role="group" id="mark-fields" aria-label="Düzeltilecek bilgiler" aria-describedby="mark-fields-error"><div id="mark-list"></div><p class="field-error" id="mark-fields-error" hidden></p></div>
+          <div class="field"><label for="mark-note">Neyi düzeltmeli?</label><textarea class="input" id="mark-note" rows="5" maxlength="300" aria-describedby="mark-note-error"></textarea><p class="field-error" id="mark-note-error" hidden></p></div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Talebi gönder</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
+    <form data-step="reason" novalidate hidden>
+          <div class="step-head"><h1 tabindex="-1">Talebi neden reddediyorsunuz?</h1><p class="entry-lead">Gerekçeniz karşı tarafa iletilir. Kira sözleşmeniz geçerliliğini korur.</p></div>
+          <div class="field"><label for="refuse-reason">Gerekçeniz</label><textarea class="input" id="refuse-reason" rows="5" maxlength="300" aria-describedby="refuse-reason-error"></textarea><p class="field-error" id="refuse-reason-error" hidden></p></div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="step-actions"><button class="btn">Reddet</button><button type="button" class="text-link" data-back>Geri</button></div>
+    </form>
     <div data-step="code" hidden>
       <div class="step-head"><h1 tabindex="-1">Kodu yazın</h1></div>
         <p class="entry-lead" id="code-sent"></p>
@@ -132,7 +146,7 @@
         </form>
     </div>
     <form data-step="details" novalidate hidden>
-          <div class="step-head"><h1 tabindex="-1">Kira sözleşmesi daveti</h1><p class="entry-lead"><span id="details-lead"></span></p></div>
+          <div class="step-head"><h1 tabindex="-1"><span id="details-title">Kira sözleşmesi daveti</span></h1><p class="entry-lead"><span id="details-lead"></span></p></div>
           <div class="summary" id="details"></div>
           <div><h2 class="sub">Ödeme rakamları</h2><div id="details-fees"></div></div>
           <p class="fine" id="deadline"></p>
@@ -156,6 +170,9 @@
     </form>
     <form data-step="owner" novalidate hidden>
           <div class="step-head"><h1 tabindex="-1">Ev Sahibi onayları</h1><p class="entry-lead"><span id="owner-lead"></span></p></div>
+          <div id="iban-field" hidden>
+          <div class="field"><label for="iban">Kiranın yatacağı IBAN</label><input class="input" type="text" id="iban" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="TR00 0000 0000 0000 0000 0000 00" aria-describedby="iban-note iban-error"><small id="iban-note">Hesap kendi adınıza olmalıdır.</small><p class="field-error" id="iban-error" hidden></p></div>
+          </div>
           <div class="approvals">
             <div><div class="approval"><input type="checkbox" id="owner-property" data-approve="mulk-beyani" aria-label="Kiraya Verme Yetkisi Beyanı’nı okudum, onaylıyorum." aria-describedby="owner-property-error"><p><button type="button" class="text-link" data-read="owner-property">Kiraya Verme Yetkisi Beyanı’nı</button><label for="owner-property"> okudum, onaylıyorum.</label></p></div><p class="field-error" id="owner-property-error" hidden></p></div>
             <div><div class="approval"><input type="checkbox" id="approve-deposit" data-approve="depozito" aria-label="Depozito Onay Metni’ni okudum ve kabul ediyorum." aria-describedby="approve-deposit-error"><p><button type="button" class="text-link" data-read="approve-deposit">Depozito Onay Metni’ni</button><label for="approve-deposit"> okudum ve kabul ediyorum.</label></p></div><p class="field-error" id="approve-deposit-error" hidden></p></div>

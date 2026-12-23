@@ -3,7 +3,12 @@
 // member, the amounts, every detail and the history.
 const statusHead=$('#status-head'), statusAction=$('#status-action'), statusBody=$('#status-body'), shareForm=$('#share-form');
 
-function headingOf({status,parties}){
+function headingOf(contract){
+  const {status,parties,transfer}=contract;
+  if(transfer)return {
+    draft:'Taşıma formu tamamlanmadı', sent:roleName(otherSide(contract))+' onayı bekleniyor', correction:'Düzeltme istendi', payment:'Taşıma onaylandı', done:'Kira sözleşmeniz GarantiKiram’da',
+    cancelled:'Taşıma talebi kapandı', expired:'Davetiyeye yanıt verilmedi', ended:'GarantiKiram hizmeti iptal edildi'
+  }[status];
   const approved=['evsahibi','kiraci','emlakci'].filter(id=>parties[id]?.state==='approved').map(roleName);
   return {
     draft:'Sözleşme bilgileri tamamlanmadı', ready:'Davetiyeler henüz gönderilmedi',
@@ -13,7 +18,7 @@ function headingOf({status,parties}){
   }[status];
 }
 // From the requirements: who is still expected, in smaller type under the heading.
-const waitingLines=({status,parties})=>status!=='sent'?'':Object.entries(parties).filter(([,party])=>party.state!=='approved').map(([id,party])=>
+const waitingLines=({status,parties,transfer})=>status!=='sent' || transfer?'':Object.entries(parties).filter(([,party])=>party.state!=='approved').map(([id,party])=>
   '<p>Onay beklenen profil: '+roleName(id)+' ('+escaped(party.name)+') · '+partyState(party)+'. Tüm taraflar onaylamadan ödeme onayına geçilmez.</p>').join('');
 
 const actionBox=(title,text,buttons='')=>'<div class="action-box"><h2>'+title+'</h2>'+text+'<p class="form-error" role="alert" hidden></p>'+(buttons?'<div class="contract-actions">'+buttons+'</div>':'')+'</div>';
@@ -34,6 +39,15 @@ const actions={
   invite:contract=>simple(contract),
   pay:contract=>simple(contract),
   document:contract=>simple(contract),
+  moveDraft:contract=>simple(contract),
+  waitAnswer:contract=>{statusAction.innerHTML='<p>Davetiye SMS ve e-posta ile gönderildi. '+roleName(otherSide(contract))+' onayladığında size bildirim gelir.</p>'},
+  confirm:contract=>simple(contract),
+  confirmOwn:contract=>simple(contract),
+  waitConfirm:contract=>{statusAction.innerHTML='<p>'+contractTexts.next.waitConfirm[0]+'</p>'},
+  moveCorrect(contract){
+    const {by,fields,note}=contract.correction;
+    statusAction.innerHTML=actionBox(roleName(by)+' düzeltme istedi','<div class="specs">'+specs([['İşaretlenen bilgiler',fields.map(name=>contractTexts.fields[name]).join(', ')],['Not',escaped(note)]])+'</div>',linkButton(stepPage(contract),contractTexts.next.moveCorrect[1]));
+  },
   extension(contract){
     statusAction.innerHTML=actionBox('Kiracınız ek süre istedi','<p>Kabul ederseniz yanıt süresi '+limits.extra+' gün uzar.</p>',actionButton('yes','Ek süre ver')+actionButton('no','Süreyi uzatma','text-link'));
     $('#yes').onclick=e=>act(e.currentTarget,()=>services.contract.answerExtension(contract.id,true));
@@ -90,29 +104,37 @@ function simple(contract){
 }
 
 function draw(contract){
-  const {status,me,mine,next,quote:q,invites,history:events,correction,deadline,parties,creator}=contract;
+  const {status,me,mine,next,quote:q,invites,history:events,correction,deadline,parties,creator,transfer}=contract;
   // The invited party answers on the page of the invitation.
   if(next==='answer')return location.replace(root+stepPage(contract));
   const reason=['cancelled','expired','ended'].includes(status)?closedText(contract):'';
   statusHead.innerHTML='<div class="contract-top">'+statusTag(contract)+'<span>'+roleName(me)+' olarak</span></div><h1 tabindex="-1">'+headingOf(contract)+'</h1><p class="entry-lead">'+placeOf(contract)+'</p>'+(reason?'<p>'+reason+'</p>':'')+waitingLines(contract)+
-    (correction && next==='waitCorrection'?'<p>'+roleName(correction.by)+' '+contractTexts.fields[correction.field].toLocaleLowerCase('tr')+' için düzeltme istedi. '+roleName(correction.to)+' yanıtladığında süreç devam eder.</p>':'')+
+    (correction && next==='waitCorrection'?'<p>'+(transfer?'Düzeltme talebiniz iletildi. '+roleName(correction.to)+' formu düzeltip gönderdiğinde davetiye yeniden onayınıza gelir.':roleName(correction.by)+' '+contractTexts.fields[correction.field].toLocaleLowerCase('tr')+' için düzeltme istedi. '+roleName(correction.to)+' yanıtladığında süreç devam eder.')+'</p>':'')+
     (next==='waitPayment'?'<p>'+contractTexts.next.waitPayment[0]+'</p>':'');
   shareForm.hidden=true;
   statusAction.innerHTML='';
   actions[next]?.(contract);
 
-  const owner=me==='evsahibi' && q && ['payment','done','ended'].includes(status);
+  const owner=me==='evsahibi' && q && !transfer && ['payment','done','ended'].includes(status);
+  const regular=transfer && q && contract.charge && ['sent','correction','payment','done'].includes(status);
+  const card=contract.payment?.card;
   const stopped=mine && ['draft','ready','sent','correction'].includes(status);
   const times=Object.entries(parties).filter(([id,{state}])=>id!==creator && state==='sent' && mine);
   statusBody.innerHTML=
     (owner?'<h2>Hesabınıza geçecek tutarlar</h2><p>'+contractTexts.ownerPays+'</p><div class="specs">'+specs([...ownerRows(q),['Hesabınız',show.iban(contract.iban)]])+'</div>':'')+
+    (regular?'<h2>Düzenli ödeme</h2>'+(status==='done'?'':'<p>'+chargeText(contract)+'</p>')+'<div class="specs">'+specs([...regularRows(contract,me==='kiraci' && card?escaped(card.name)+' •••• '+card.last:''),...(me==='evsahibi' && contract.iban?[['Hesabınız',show.iban(contract.iban)]]:[])])+'</div>':'')+
+    (me==='evsahibi' && ['payment','done'].includes(status)?'<p class="fine">Pakete dahil sigortalarınızı ve isteğe bağlı DASK ile Konut sigortasını '+linkButton('hesabim/?bolum=policeler','Poliçelerim','text-link')+' sayfasında görürsünüz.</p>':'')+
     (invites.length?'<h2>Davetiyeler</h2><ul class="record-list">'+Object.keys(parties).filter(id=>id!==creator).map(id=>'<li><div class="contract-top"><strong>'+roleName(id)+', '+escaped(parties[id].name)+'</strong>'+tag([partyState(parties[id]),contractTexts.invitationTones[parties[id].state]])+'</div>'+
       invites.filter(({to})=>to===id).map(({channel,at,code,address})=>'<span>'+contractTexts.channels[channel]+' · '+address+'<small>'+timeText(at)+' · Takip kodu '+code+'</small></span>').join('')+'</li>').join('')+'</ul>'+(times.length && status==='sent' && deadline===null?'<p class="fine">Davetiyenin açılması için '+limits.open+' gün, açıldıktan sonra yanıt için '+limits.answer+' gün süre vardır.</p>':''):'')+
-    '<h2>Sözleşme bilgileri</h2>'+contractDetails(contract)+
-    (events.length?'<h2>Süreç</h2><ol class="record-list">'+events.map(({key,role:by,at,field})=>'<li><strong>'+contractTexts.history[key]+(field?': '+contractTexts.fields[field]:'')+'</strong><small>'+timeText(at)+(by?' · '+roleName(by):'')+'</small></li>').join('')+'</ol>':'')+
-    (stopped?'<p><button type="button" class="text-link danger" id="stop">Sözleşme sürecini iptal et</button></p>':'')+
+    '<h2>Sözleşme bilgileri</h2>'+contractDetails(contract)+(contract.file?'<p>'+fileButton+'</p>':'')+
+    (events.length?'<h2>Süreç</h2><ol class="record-list">'+events.map(({key,role:by,at,field,fields=field?[field]:[]})=>'<li><strong>'+contractTexts.history[key]+(fields.length?': '+fields.map(name=>contractTexts.fields[name]).join(', '):'')+'</strong><small>'+timeText(at)+(by?' · '+roleName(by):'')+'</small></li>').join('')+'</ol>':'')+
+    (stopped?'<p><button type="button" class="text-link danger" id="stop">'+(transfer?'Taşıma talebini geri çek':'Sözleşme sürecini iptal et')+'</button></p>':'')+
     '<p>'+linkButton('hesabim/','Hesabıma dön','btn outline')+'</p>';
-  if(stopped)$('#stop').onclick=()=>askFirst({label:'Kira sözleşmesi',title:'Süreç iptal edilsin mi?',text:'Davetiyeler kapanır ve taraflar bilgilendirilir. İptal edilen sözleşme yeniden açılamaz, yeni sözleşme oluşturabilirsiniz.',yes:'Süreci iptal et',work:async()=>draw(await services.contract.cancel(contract.id))});
+  const question=transfer
+    ? {label:'Sözleşme taşıma',title:'Talep geri çekilsin mi?',text:'Davetiye kapanır ve karşı taraf bilgilendirilir. Kira sözleşmeniz geçerliliğini korur. İsterseniz yeni bir talep açabilirsiniz.',yes:'Talebi geri çek'}
+    : {label:'Kira sözleşmesi',title:'Süreç iptal edilsin mi?',text:'Davetiyeler kapanır ve taraflar bilgilendirilir. İptal edilen sözleşme yeniden açılamaz, yeni sözleşme oluşturabilirsiniz.',yes:'Süreci iptal et'};
+  if(stopped)$('#stop').onclick=()=>askFirst({...question,work:async()=>draw(await services.contract.cancel(contract.id))});
+  if(contract.file)$('[data-old-contract]').onclick=()=>showOldContract(contract);
   $('h1').focus({preventScroll:true});
   offerFillShare(next==='share');
   document.dispatchEvent(new Event('gk-contract'));

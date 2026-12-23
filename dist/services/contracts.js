@@ -2,11 +2,10 @@
 // properties and notices. Works on the data of mock.js and follows the same rules.
 (function (scope, {config, show, demoData, contractRules, mock}) {
   const {call,look,fail,signedIn,activeRole,publicView,sendCode,codeState,useCode,stamp,copy} = mock;
-  const {limits,endDate,dueDates,rolesOf,ownerShares,quoteOf,hasDeposit,depositFault,canReactivate,nextStep,correctable,correctionGoesTo} = contractRules;
+  const {limits,today,endDate,dueDates,charges,rolesOf,ownerShares,quoteOf,hasDeposit,depositFault,canReactivate,nextStep,correctable,correctionGoesTo} = contractRules;
   const {addressOf} = scope.services;
   const DAY = 24 * 60 * 60 * 1000;
   const iso = (time = Date.now()) => new Date(time).toISOString();
-  const today = () => iso().slice(0,10);
   const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
   const random = (length,from = letters) => Array.from({length},() => from[Math.floor(Math.random() * from.length)]).join('');
   const OPEN = ['ready','sent','correction','payment'];
@@ -31,9 +30,15 @@
     if (!visible(contract,role)) fail('contractGone');
     return {contract,role};
   }
-  function created(data,id,...statuses) {
+  function started(data,id,...statuses) {
     const {contract,role} = mine(data,id);
     if (contract.creator !== role || !statuses.includes(contract.status)) fail('contractMoved');
+    return contract;
+  }
+  // The same for a new contract. What is moved to GarantiKiram goes through transfers.js.
+  function created(...input) {
+    const contract = started(...input);
+    if (contract.transfer) fail('contractMoved');
     return contract;
   }
 
@@ -63,7 +68,7 @@
       contract.status = 'expired';
       contract.expiredAt = late.map(({deadline}) => deadline).sort()[0];
       note(contract,'expired',null);
-      tell(data,contract,[contract.creator],'expired');
+      tell(data,contract,[contract.creator],contract.transfer ? 'moveExpired' : 'expired');
     }
   });
 
@@ -76,22 +81,24 @@
     const base = {
       id:contract.id, status:contract.status, creator:contract.creator, me:role, mine:own, at:contract.at,
       opened:own || Boolean(party.openedAt), state:party.state, deadline:party.deadline || null, next:nextStep(contract,role),
-      invitedBy:maskedParty(creator), place:place?.short || ''
+      invitedBy:maskedParty(creator), place:place?.short || '', ...(contract.transfer ? {transfer:true} : {}),
+      ...(contract.cancelled ? {cancelled:{reason:contract.cancelled.reason,by:contract.cancelled.by}} : {})
     };
     if (!base.opened) return base;
     const open = own || party.state === 'approved';
     const {property,parties,history,invites,...rest} = copy(contract);
     return {
-      ...rest, ...base,
+      ...rest, ...base, cancelled:rest.cancelled || null,
       property:place ? {path:property,...place} : null,
       end:contract.start && contract.months ? endDate(contract.start,contract.months) : null,
+      ...(contract.transfer ? plan(contract) : {}),
       parties:Object.fromEntries(rolesOf(contract).map(id => {
         const item = contract.parties[id];
         return [id,{
           name:open || id === role ? item.name : maskedParty(item), state:item.state, at:item.at || null, licence:item.licence || '', kind:item.kind || '',
           phone:item.phone ? show.maskedPhone(item.phone) : '', email:item.email ? show.maskedEmail(item.email) : '',
           // What the creator typed, to continue a draft.
-          ...(own && ['draft','ready'].includes(contract.status) ? {typed:copy(item)} : {})
+          ...(own && ['draft','ready',...(contract.transfer ? ['correction'] : [])].includes(contract.status) ? {typed:copy(item)} : {})
         }];
       })),
       history:open ? history : [],
@@ -100,6 +107,13 @@
       ownerShares:ownerShares(contract),
       corrections:{list:contract.corrections,left:Math.max(0,limits.corrections - contract.corrections.filter(({by}) => by === role).length)}
     };
+  }
+
+  // The end of the term and the charges until then, for a contract that is moved here.
+  function plan(contract) {
+    if (!contract.payday || !contract.renewalDate) return {end:null,charge:null};
+    const {first,dates,isToday,from,end} = charges(contract);
+    return {end,charge:{first,isToday,from,count:dates.length,total:priced(contract) ? Math.round(dates.length * quoteOf(contract).monthlyPayment * 100) / 100 : null}};
   }
 
   // For the way in: where the member stands with the contracts of the active profile.
@@ -123,12 +137,12 @@
     }
     contract.shareApproved = false;
   }
-  function cancel(data,contract,reason,by) {
+  function cancel(data,contract,reason,by,values) {
     contract.status = 'cancelled';
-    contract.cancelled = {reason,by,at:iso()};
+    contract.cancelled = {reason,by,at:iso(),...values};
     contract.correction = null;
     note(contract,reason,by);
-    tell(data,contract,rolesOf(contract).filter(role => role === contract.creator || contract.parties[role].state !== 'none'),reason,by);
+    tell(data,contract,rolesOf(contract).filter(role => role === contract.creator || contract.parties[role].state !== 'none'),reason,by,values);
   }
   const samePlace = (a,b) => a && b && a.join() === b.join();
   const running = (data,contract) => data.contracts.filter(other => other !== contract && OPEN.includes(other.status) && samePlace(other.property,contract.property));
@@ -207,14 +221,10 @@
       tell(data,ready,invited,'invited',ready.creator);
       return view(ready,ready.creator);
     }),
+    // Also for a contract that is being moved here. Only who was invited hears about it.
     cancel:call((data,id) => {
-      const open = created(data,id,'draft','ready','sent','correction');
-      if (open.status === 'draft' || open.status === 'ready') {
-        open.status = 'cancelled';
-        open.cancelled = {reason:'stopped',by:open.creator,at:iso()};
-        note(open,'stopped',open.creator);
-      }
-      else cancel(data,open,'stopped',open.creator);
+      const open = started(data,id,'draft','ready','sent','correction');
+      cancel(data,open,open.transfer ? 'moveStopped' : 'stopped',open.creator);
       return view(open,open.creator);
     }),
     // Once, within the days after it expired. The amounts are shown again before this.
@@ -290,11 +300,16 @@
     if (found.status !== 'sent' || party.state !== 'sent') fail('contractMoved');
     return {found,party,member};
   }
+  function answeringNew(...input) {
+    const answer = answering(...input);
+    if (answer.found.transfer) fail('contractMoved');
+    return answer;
+  }
   const invitation = {
     // Safe to show to anyone who has the link.
     peek:look((data,id,role) => {
       const {found,party,known} = guest(data,id,role);
-      return {status:found.status,state:party.state,by:show.maskedName(found.parties[found.creator].name),opened:Boolean(party.openedAt),known};
+      return {status:found.status,state:party.state,by:show.maskedName(found.parties[found.creator].name),opened:Boolean(party.openedAt),known,...(found.transfer ? {transfer:true} : {})};
     }),
     // After the notice about personal data. Someone who is signed in with the invited contact goes
     // on, everyone else gets a code there. Returns the code, or nothing.
@@ -321,7 +336,7 @@
     }),
     // Needs a member with the finished profile of the invited role.
     approve:call((data,id,role,approvals) => {
-      const {found,party} = answering(data,id,role), member = signedIn(data), other = roleIn(found,member);
+      const {found,party} = answeringNew(data,id,role), member = signedIn(data), other = roleIn(found,member);
       if (other && other !== role) fail('oneRole');
       if (!member.profiles[role]?.complete) fail('inviteProfile');
       if (role === 'evsahibi' && hasDeposit(found) && !approvals.includes('depozito')) fail('depositApprovalInvited');
@@ -345,13 +360,13 @@
     }),
     // reason: rejected or notMine. Both close the contract.
     refuse:call((data,id,role,reason) => {
-      const {found,party} = answering(data,id,role);
+      const {found,party} = answeringNew(data,id,role);
       Object.assign(party,{state:reason,at:iso()});
       cancel(data,found,reason,role);
       return view(found,role);
     }),
     correct:call((data,id,role,{field,value,note:text = ''}) => {
-      const {found,party} = answering(data,id,role);
+      const {found,party} = answeringNew(data,id,role);
       const own = found.corrections.filter(({by}) => by === role), since = days => own.filter(({at}) => Date.now() - new Date(at) < days * DAY).length;
       if (!correctable(found,role).includes(field)) fail('contractMoved');
       if (own.length >= limits.corrections) fail('correctionLimit');
@@ -368,7 +383,7 @@
     }),
     // Once, for the Kiracı. The creator of the contract answers.
     extend:call((data,id,role) => {
-      const {found} = answering(data,id,role);
+      const {found} = answeringNew(data,id,role);
       if (role !== 'kiraci' || found.extension) fail('contractMoved');
       found.extension = {by:role,state:'asked',at:iso()};
       note(found,'extensionAsked',role);
@@ -448,9 +463,10 @@
       const member = signedIn(data), rows = [], next = [];
       for (const item of data.contracts.filter(found => found.payment && roleIn(found,member) === role)) {
         const {quote} = item.payment, row = {contract:item.id,place:addressOf(item.property).text,rent:item.rent,payer:item.payer};
-        rows.push({...row,date:item.payment.at.slice(0,10),first:true,share:role === 'kiraci' ? quote.tenantService : quote.ownerService,total:role === 'kiraci' ? quote.firstPayment : quote.deposit + quote.ownerFirstRent});
+        // A new contract starts with a payment that also has the deposit and the commission in it.
+        if (!item.transfer) rows.push({...row,date:item.payment.at.slice(0,10),first:true,share:role === 'kiraci' ? quote.tenantService : quote.ownerService,total:role === 'kiraci' ? quote.firstPayment : quote.deposit + quote.ownerFirstRent});
         const monthly = {...row,share:role === 'kiraci' ? quote.tenantMonthlyService : quote.ownerMonthlyService,total:role === 'kiraci' ? quote.monthlyPayment : quote.ownerMonthlyRent};
-        const dates = dueDates(item);
+        const dates = item.transfer ? charges(item).dates : dueDates(item);
         rows.push(...dates.filter(date => date <= today()).map(date => ({...monthly,date})));
         const coming = dates.find(date => date > today());
         if (coming && item.status === 'done') next.push({...monthly,date:coming});
@@ -470,7 +486,8 @@
   const documents = {
     get:look((data,id) => {
       const {contract:done,role} = mine(data,id);
-      if (!done.barcode) fail('contractGone');
+      // A moved contract keeps the document it was signed with.
+      if (!done.barcode || done.transfer) fail('contractGone');
       const {property,quote,payer,payment:paid,parties,...rest} = view(done,role);
       return {
         ...rest, property, deposit:{...done.deposit,total:quote.deposit}, paidAt:paid.at,
@@ -565,6 +582,8 @@
   });
 
   Object.assign(scope.services,{contract,invitation,card,payment,document:documents,property,notice});
+  // For transfers.js only.
+  mock.desk = {OPEN,iso,random,roleIn,partyOf,mine,started,answering,accessKey,view,note,tell,cancel,samePlace};
 })(...(typeof window !== 'undefined' ? [window.GK,window.GK] : [module.exports,(() => {
   const core = require('./mock.js');
   module.exports.services = core.services;

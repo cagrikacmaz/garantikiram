@@ -87,7 +87,9 @@
   function progress(data,member) {
     const [joined,chosen,complete,paid] = config.profileProgress;
     const profiles = Object.values(member.profiles);
-    if (data.contracts.some(({payment,parties}) => payment && Object.values(parties).some(party => party?.member === member.id))) return paid;
+    // A contract that was moved here can still wait for its first charge.
+    const charged = payment => payment && !(payment.first > new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString());
+    if (data.contracts.some(({payment,parties}) => charged(payment) && Object.values(parties).some(party => party?.member === member.id))) return paid;
     if (profiles.some(profile => profile.complete)) return complete;
     return profiles.length ? chosen : joined;
   }

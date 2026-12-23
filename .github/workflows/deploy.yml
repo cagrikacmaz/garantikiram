@@ -1,5 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Publishes two branches in one artifact: main at the root, v2 under /v2/.
+# After a push to v2, refresh the preview by running this workflow on main.
+
 on:
   push:
     branches: [main]
@@ -19,13 +22,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: main
+      - uses: actions/checkout@v5
+        with:
+          ref: v2
+          path: v2
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: node tests/fees.test.cjs
+      - name: Test main
+        working-directory: main
+        run: node tests/fees.test.cjs
+      - name: Test v2
+        working-directory: v2
+        run: |
+          node tests/fees.test.cjs
+          node tests/services.test.cjs
+          node tools/build-pages.cjs --check
+          node tests/links.test.cjs
+          node tests/terms.test.cjs
+      - name: Put both sites together
+        run: |
+          mkdir site
+          cp -R main/dist/. site/
+          test ! -e site/v2
+          cp -R v2/dist site/v2
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: site
 
   deploy:
     needs: build

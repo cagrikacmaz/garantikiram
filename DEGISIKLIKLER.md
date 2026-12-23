@@ -102,4 +102,67 @@ Durum: tamamlandı. Etiket: `v2-faz2`.
 
 ## Faz 3: Panel, kira sözleşmesi, davet, ödeme, PDF
 
-Durum: başlamadı. Tamamlandığında `v2-faz3` etiketi konacak.
+Durum: tamamlandı. Etiket: `v2-faz3`.
+
+### Önceki sayfalarda
+
+- Bütün site "siz" diliyle konuşuyor: rol sayfaları, adımlar, düğmeler. Sistem mesajları ve hukuki metinler aynı kaldı. (toplantı)
+- Karşılama ekranı, profili hazır olan üyeye "Profilinizi tamamlayın" yerine sıradaki adımı gösteriyor. (toplantı)
+- Oturum 300 saniye boşta kalınca şifre yeniden isteniyor, son 60 saniyede uyarı çıkıyor. Ayar dosyasından kapatılabiliyor, sunum araçları açıkken çalışmıyor. (PRD §4)
+- Bize Ulaşın sayfası ve formu eklendi. Alt bilgiden ve panelden açılıyor. (PRD §13)
+- SSS sayfasına arama ve konu süzgeci eklendi. (Y-06)
+- Sayfa adresleri, paylaşım görseli, arama motorları için yapılandırılmış veri ve site haritası eklendi. Site hâlâ aramalara kapalı. (teknik)
+
+### Girişten sonra
+
+- Üye kaldığı yere yönleniyor: tamamlanmış sözleşme varsa panel, yarım kalan sözleşme varsa o adım, profil yoksa karşılama, davet bekleyen Kiracı için gelen davetiyeler. (toplantı)
+- Her rehber ekranında "Atla" var ve panele götürüyor. (toplantı)
+
+### Hesabım paneli
+
+- Kira sözleşmeleri kart olarak duruyor: rol, adres, aylık kira, durum, diğer tarafların davetiye durumu, sıradaki adım. (toplantı, PRD §13.1)
+- Beş durum var: Beklemede, Tamamlandı, İptal, Süresi doldu, Sona erdi. (PRD §13)
+- Menü role göre değişiyor. İlk dört başlık açık, diğerleri "Diğer başlıklar" altında. (PRD §13.2, §13.3, §13.4)
+- Ödeme Yöntemlerim: kart ekleme, adını değiştirme, varsayılan yapma, silme. (PRD §16.1, §16.2, §16.3)
+- Mülklerim ve Portföyüm: taşınmaz ekleme, emlakçıya yetki verme, yetki talebini yanıtlama. (PRD §7.1, §7.2)
+- Kira Ödemelerim, Komisyonlarım, Bildirimlerim, Poliçelerim, İletişim İzinlerim ve onaylanan metinlerin listesi. (PRD §13)
+- Birden çok profili olan üye her sayfanın üstünden diğer profiline geçebiliyor. (PRD §13.1)
+
+### Kira sözleşmesi oluşturma
+
+- Sözleşmeyi yalnızca Ev Sahibi ya da Emlakçı başlatabiliyor. Kiracıda düğme kapalı, nedeni altında yazıyor. (PRD §8.1)
+- Sekiz adım, her ekranda tek konu. İlerleme görünüyor, geri dönülebiliyor, yarım kalan sözleşme kaldığı yerden açılıyor. (toplantı)
+- Taşınmaz, UAVT adresi doğrulanmış mülklerden ya da yetkili portföyden seçiliyor. (PRD §8.3)
+- Aynı taşınmazda devam eden süreç varsa önce soruluyor, onaylanırsa eskisi iptal oluyor. (PRD §8.2)
+- Hakedişi ödeyecek taraf seçili gelmiyor, seçilmeden devam edilemiyor. (D-02, PRD §8.4)
+- Depozito Onay Metni ve çekilme kısıtı ayrı ayrı onaylanıyor. (PRD §8.5)
+
+### Davet ve onay
+
+- Davetiye SMS, WhatsApp, Telegram ve e-posta için hazırlanıyor, mesaj önizleniyor. (PRD §9.1)
+- Davet edilen kişi önce bilgilendirmeyi görüyor, telefonuna ya da e-postasına gelen kodla giriyor. Onaydan önce adlar ve iletişim bilgileri maskeli. (PRD §9.2)
+- Dört yanıt var: Onay, Ret, Düzeltme talebi, "Bu davet bana ait değil". (PRD §9.3)
+- Düzeltmede kira, depozito, komisyon ya da Hakedişi ödeyen değiştirilebiliyor. En fazla üç talep, günde bir. (PRD §9.4)
+- Davetiyeyi açmak için 7 gün, yanıt için 7 gün, bir kez ek süre. Süresi dolan sözleşme bir kez yeniden açılabiliyor. (PRD §9.5)
+- Üye olmayan davetli üyelik ve profilden sonra davetiyesine dönüyor. (PRD §9.3)
+
+### Ödeme
+
+- Ödeme ön bilgilendirme formu ve ödeme onay formu, tutarlar kalem kalem. (PRD §10)
+- GarantiPay ile kart ekleme ve Garanti BBVA ödeme sayfası, örnek ekran olarak. Kart bilgisi saklanmıyor, yalnızca örnek kartlar kabul ediliyor. (PRD §11.1, §16.2)
+- Ödeme alınamazsa kart seçimine dönülüyor, sözleşme bozulmuyor. (PRD §11.2)
+- Ödeme başarılı ekranında tutarlar, kullanılan kart ve sigorta yönlendirmesi var. (PRD §11.3)
+- Ev Sahibi, hesabına geçecek tutarı ve Hakediş kesintisini ayrı ekranda görüyor. (PRD §10, §11.2)
+
+### Kira sözleşmesi belgesi
+
+- İlk ödemeden sonra oluşuyor, Kira Sözleşmelerim'den açılıyor, tek sayfa A4 olarak PDF kaydedilebiliyor. (PRD §11.3)
+- GK Sözleşme Barkod Numarası yazıyla ve barkod olarak yer alıyor. (PRD §11.3)
+- GarantiKiram Hakedişi belgede yer almıyor. (D-01)
+- Belgede tek logo var, ikinci logonun yeri ayar dosyasında kapalı duruyor. (toplantı)
+
+### Yapı
+
+- Sözleşme, davet, kart, ödeme, mülk ve bildirim servisleri sahte servis katmanına eklendi. (teknik)
+- Örnek hesaplara her durumdan bir sözleşme kondu. Sunum araçları sözleşmedeki diğer kişiye tek dokunuşla geçiyor. (teknik)
+- Site 31 sayfaya çıktı. Sözleşme ve ödeme kurallarının testi eklendi. (teknik)

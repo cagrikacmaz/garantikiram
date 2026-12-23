@@ -14,6 +14,8 @@ Metin, oran veya görsel değişikliğinden sonra sayfaları yeniden üretin: no
 
 orijinal-gorseller klasöründe tasarımda kullanılan görsellerin kaynak kopyaları ve iletilen logo referansı bulunur. Bu klasör siteyi çalıştırmak için gerekli değildir.
 
-Üyelik, giriş ve profil ekranları örnek verilerle çalışır. Giriş sayfasındaki sarı kutuda üç örnek hesap bulunur, 6 haneli her kod geçer. Yazılanlar yalnızca kendi tarayıcınızda kalır. Gerçek kimlik ya da banka bilgisi yazmayın. Hata ekranlarını görmek için sayfanın üstündeki sarı şeritte "Doğrulamalar hata versin" anahtarını açın. Baştan başlamak için "Demo verisini sıfırla" düğmesine basın.
+Üyelik, giriş, profil, kira sözleşmesi, davet ve ödeme ekranları örnek verilerle çalışır. Giriş sayfasındaki sarı kutuda üç örnek hesap bulunur, 6 haneli her kod geçer. Yazılanlar yalnızca kendi tarayıcınızda kalır. Gerçek kimlik ya da banka bilgisi yazmayın. Hata ekranlarını görmek için sayfanın üstündeki sarı şeritte "Doğrulamalar hata versin" anahtarını açın. Baştan başlamak için "Demo verisini sıfırla" düğmesine basın.
+
+Kira sözleşmesini baştan sona görmek için Hikmet Aydın ile girin, "Kira Sözleşmesi Oluştur" düğmesine basın ve ekranları sarı şeritteki "Bu ekranı örnek bilgiyle doldur" ile geçin. Davetiye gidince aynı şeritten Elif Kaya olarak devam edip onaylayın ve ödeyin. Kart ekranına yalnızca örnek kart yazılabilir, gerçek kart bilgisi yazmayın.
 
 Gerçek üyelik, banka, sigorta ve e-Devlet servisleri bağlı değildir. Hukuki sayfalardaki metinler örnektir. Ücretler örnek hesaptır. Geliştirme notları README.md dosyasındadır.

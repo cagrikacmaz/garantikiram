@@ -18,6 +18,7 @@ Kısaca değişenler:
 - Tek sayfalık site, her rol, rehber yazısı ve hukuki metin için ayrı adresi olan sayfalara ayrıldı. Ana sayfa sadeleşti.
 - Ücret hesabı yeni oranlara geçti ve tam kuruşla çalışıyor.
 - Üyelik, iki adımlı giriş, karşılama ve üç rol için profil ekranları eklendi.
+- Hesabım paneli, adım adım kira sözleşmesi, davet, ödeme ve yazdırılabilir sözleşme belgesi eklendi.
 
 Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 
@@ -27,7 +28,7 @@ Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 |---|---|---|---|
 | Faz 1 | Tanıtım sitesi: ana sayfa, rol sayfaları, ücret hesaplama, rehber, SSS, hukuki sayfalar | Tamamlandı | `v2-faz1` |
 | Faz 2 | Üyelik, giriş, karşılama, profil | Tamamlandı | `v2-faz2` |
-| Faz 3 | Panel, kira sözleşmesi, davet, ödeme, PDF | Başlamadı | |
+| Faz 3 | Panel, kira sözleşmesi, davet, ödeme, PDF | Tamamlandı | `v2-faz3` |
 
 ## Yerelde açma
 
@@ -45,16 +46,25 @@ Site http://localhost:4173/ ve http://localhost:4173/garantikiram/ adreslerinde 
 | `/nasil-calisir/` | Rol seçimi. `?bolum=guvenceler` ve `?bolum=ucretler` istenen bölümü rol sayfasına taşır |
 | `/kiraci/`, `/emlakci/`, `/evsahibi/` | Adımlar, faydalar, güvenceler, ücret hesaplama, sorular |
 | `/rehber/` ve altındaki yazılar | Kira rehberi |
-| `/sss/` | Sıkça sorulan sorular |
+| `/sss/` | Sıkça sorulan sorular, arama ve konu süzgeci |
+| `/bize-ulasin/` | İletişim formu. Telefon, e-posta ve adres `config.js` içinde boşken gizlidir |
 | `/kvkk/`, `/kullanici-sozlesmesi/`, `/cerez-politikasi/` | Hukuki sayfalar, örnek metin |
 | `/uye-ol/`, `/giris/`, `/sifremi-unuttum/` | Üyelik, iki adımlı giriş, yeni şifre belirleme |
 | `/devam-et/?ile=garanti` | Garanti BBVA, `google` ve `apple` ile devam etme |
 | `/kredi-karti/` | İlk girişten sonraki kredi kartı sorusu |
 | `/hosgeldin/` | Karşılama: rol, tanıtım filmi, sonraki adım |
 | `/profil/?tur=kiraci` | Hesabımı Tamamla adımları. `tur` değeri `kiraci`, `emlakci` ya da `evsahibi` olur |
-| `/hesabim/` | Profiller, hesap bilgileri, bağlı hesaplar |
+| `/hesabim/` | Panel. `?bolum=` ile bölümler: `sozlesmeler`, `odemeler`, `kartlar`, `mulkler`, `portfoy`, `komisyonlar`, `bildirimler`, `bilgiler` ve diğerleri |
+| `/kira-sozlesmesi/` | Sözleşme rehberi ve sekiz adım. `?no=` yarım kalan sözleşmeyi açar |
+| `/sozlesme-durumu/?no=` | Davetiyeler, onaylar, düzeltme talebi, hesaba geçecek tutarlar |
+| `/davet/?no=&rol=` | Davet edilen kişinin sayfası. Üye olmayana da açılır |
+| `/odeme/?no=` | Ön bilgilendirme, ödeme onayı, kart, banka sayfası, sonuç |
+| `/kart-ekle/`, `/mulk-ekle/` | Kart ve taşınmaz ekleme |
+| `/sozlesme-belgesi/?no=` | Kira sözleşmesi belgesi, A4 |
 
-`/kredi-karti/`, `/hosgeldin/`, `/profil/` ve `/hesabim/` yalnızca giriş yapan üyeye açılır, ziyaretçiler Giriş sayfasına yönlenir. Kira sözleşmesi, davet ve ödeme ekranları henüz yoktur. "Kira Sözleşmesi Oluştur" düğmesi bunu söyleyen bir pencere açar.
+Hesap sayfaları yalnızca giriş yapan üyeye açılır, ziyaretçiler Giriş sayfasına yönlenir. Tek istisna `/davet/` sayfasıdır. Kira sözleşmesini yalnızca Ev Sahibi ya da Emlakçı başlatabilir.
+
+Girişten sonra açılan sayfa: tamamlanmış sözleşme varsa panel, yarım kalan sözleşme varsa kalınan adım, profil yoksa karşılama. Profili hazır, sözleşmesi olmayan Ev Sahibi ve Emlakçı sözleşme rehberine, Kiracı gelen davetiyelere gider.
 
 ## Klasörler
 
@@ -80,28 +90,41 @@ HTML dosyaları elle düzenlenmez, `templates` ve `dist/content` içeriğinden �
 node tools/build-pages.cjs
 ```
 
-- `dist/config.js`: oranlar, özellik anahtarları, rol görselleri ve filmleri, Danışma Hattı numarası, sigorta sitesi adresi. Görsel değiştirmek tek satırdır.
+- `dist/config.js`: oranlar, özellik anahtarları, rol görselleri ve filmleri, Danışma Hattı numarası, iletişim bilgileri, sigorta sitesi adresi, sitenin kendi adresi. Görsel değiştirmek tek satırdır.
 - `dist/content/`: metinler. Taslak olanlar dosya içinde "Draft" notuyla işaretlidir.
 - `dist/fees.js`: ücret hesabı. Arayüzden bağımsızdır, tarayıcıda ve Node'da çalışır.
 - `dist/rules.js`: telefon, e-posta, şifre, T.C. kimlik numarası, IBAN ve tarih kuralları.
-- `dist/services/mock.js`: sunucunun yerini tutan sahte servisler. Aşağıda anlatılıyor.
-- `dist/account.js`, `dist/membership.js`, `dist/profile.js`: üyelik ve profil ekranlarının davranışı. Ekranların alanları `tools/account-pages.cjs` içinde tanımlıdır.
+- `dist/contract.js`: sözleşme kuralları. Durumlar, süreler, sıradaki adım, düzeltme hakları.
+- `dist/services/mock.js`, `dist/services/contracts.js`: sunucunun yerini tutan sahte servisler. Aşağıda anlatılıyor.
+- `dist/account.js`, `dist/membership.js`, `dist/profile.js`, `dist/panel.js`: üyelik, profil ve panel. Ekranların alanları `tools/account-pages.cjs` içinde tanımlıdır.
+- `dist/contract-form.js`, `dist/contract-status.js`, `dist/invitation.js`, `dist/payment.js`, `dist/card.js`, `dist/property.js`, `dist/document.js`: sözleşme, davet, ödeme ve belge. Alanlar `tools/contract-pages.cjs` içindedir, ortak parçalar `dist/contract-parts.js` içinde.
+- `dist/content/contract.js`: panelin ve sözleşmenin metinleri, durum adları, davet mesajları.
+- `dist/session.js`: boşta kalan oturum. Anahtarı `sessionTimeout`, süreleri `sessionTime`. `demoHelpers` açıkken çalışmaz.
 - `dist/site.js`, `dist/style.css`: davranış ve görünüm.
 
 ## Sahte servisler: neler gerçek değil
 
-Sayfalar yalnızca `GK.services` işlevlerini çağırır: üyelik ve kod, Garanti BBVA, Google ve Apple girişi, e-Devlet, UAVT adresi, IBAN kontrolü, profil kaydı. Gerçek sisteme geçişte bu tek dosya değişir. Her işlev bir söz (promise) döndürür. Hata, `dist/content/messages.js` içindeki mesajın adını taşır.
+Sayfalar yalnızca `GK.services` işlevlerini çağırır. `mock.js` içinde üyelik ve kod, Garanti BBVA, Google ve Apple girişi, e-Devlet, UAVT adresi, IBAN kontrolü, profil ve iletişim formu; `contracts.js` içinde sözleşme, davet, kart, ödeme, belge, mülk ve bildirim bulunur. Gerçek sisteme geçişte yalnızca bu iki dosya değişir. Her işlev bir söz (promise) döndürür. Hata, `dist/content/messages.js` içindeki mesajın adını taşır.
 
-Gerçek olanlar: alan kuralları, kodun 180 saniyelik süresi, 60 saniyelik yeni kod beklemesi, 3 deneme hakkı, saatte 5 kod sınırı, 5 hatalı şifreden sonraki 15 dakikalık kilit. Sahte olanlar: SMS ve e-posta gönderilmez, banka ve e-Devlet sayfaları açılmaz, vekaletname dosyası yüklenmez. 6 haneli her kod geçer.
+Gerçek olanlar: alan kuralları, kodun 180 saniyelik süresi, 60 saniyelik yeni kod beklemesi, 3 deneme hakkı, saatte 5 kod sınırı, 5 hatalı şifreden sonraki 15 dakikalık kilit, davet süreleri, düzeltme sınırları, depozito ve komisyon üst sınırı, ödeme tutarları.
+
+Sahte olanlar: SMS, WhatsApp, Telegram ve e-posta gönderilmez, banka, GarantiPay ve e-Devlet sayfaları açılmaz, karttan para çekilmez, vekaletname dosyası yüklenmez, form mesajı kimseye ulaşmaz. 6 haneli her kod geçer. "PDF indir" tarayıcının yazdırma penceresini açar.
+
+Kart ekleme ekranı yalnızca üç örnek numarayı tanır, başka numara kabul edilmez: `4111 1111 1111 1111` ve `5555 5555 5555 4444` eklenir, `4000 0000 0000 0002` reddedilir. Son kullanma tarihi ve güvenlik kodu hiçbir yere yazılmaz.
 
 ## Sunum araçları
 
 `dist/config.js` içinde `demoHelpers` açıkken üyelik ve profil sayfalarının üstünde kesik çizgili sarı bir şerit çıkar:
 
 - Üç örnek hesap arasında geçiş: Elif Kaya (Kiracı), Hikmet Aydın (Ev Sahibi), Derya Şahin (Emlakçı). Giriş sayfasındaki "Formu doldur" düğmesi giriş bilgilerini yazar, "Kodsuz gir" doğrudan hesabı açar.
+- Sözleşme, davet ve ödeme sayfalarında "[ad] olarak devam et" düğmeleri: sözleşmedeki diğer kişiye ve onu bekleyen ekrana tek dokunuşla geçer.
 - "Bu ekranı örnek bilgiyle doldur".
 - "Demo verisini sıfırla": üyelikleri ve yarım kalan formları siler.
 - **Hata gösterme:** "Doğrulamalar hata versin" anahtarı açıkken bütün sahte kontroller hata verir: kod, şifre, Garanti BBVA, Google, Apple, e-Devlet, UAVT adresi, IBAN ve profilin son onayı. Anahtar kapatılınca aynı işlem geçer. Hata göstermenin tek yolu budur.
+
+Bütün zinciri tek tarayıcıda göstermek için: Hikmet Aydın ile girin, "Kira Sözleşmesi Oluştur" ile sekiz adımı örnek bilgiyle doldurup davetiyeyi gönderin. "Elif Kaya olarak devam et" ile daveti onaylayıp ödeyin. Sonra "Hikmet Aydın olarak devam et" ile Ev Sahibinin ekranına dönün.
+
+Hikmet Aydın'ın panelinde her durumdan bir sözleşme durur. Onun Kiracı profili ve Derya Şahin'in paneli boş ekranları gösterir.
 
 `demoHelpers` değeri `false` yapılıp sayfalar yeniden üretilince şerit, örnek hesaplar ve notlar HTML'den tamamen çıkar. `garantiLogin` ve `socialLogin` anahtarları diğer giriş yollarını aynı biçimde kapatır.
 
@@ -110,22 +133,24 @@ Gerçek olanlar: alan kuralları, kodun 180 saniyelik süresi, 60 saniyelik yeni
 ```
 node tests/fees.test.cjs
 node tests/services.test.cjs
+node tests/contracts.test.cjs
 node tools/build-pages.cjs --check
 node tests/links.test.cjs
 node tests/terms.test.cjs
 ```
 
-Sırasıyla ücret hesabını, üyelik ve profil kurallarını, sayfaların kaynaklarıyla aynı olduğunu, site içi bağlantıları ve kullanılmaması gereken terimleri denetler.
+Sırasıyla ücret hesabını, üyelik ve profil kurallarını, sözleşme ve ödeme kurallarını, sayfaların kaynaklarıyla aynı olduğunu, site içi bağlantıları ve kullanılmaması gereken terimleri denetler.
 
 ## Tarayıcıda saklananlar
 
-Hiçbir bilgi sunucuya gönderilmez ve çerez yerleştirilmez. Tarayıcının yerel deposunda üç kayıt tutulur:
+Hiçbir bilgi sunucuya gönderilmez ve çerez yerleştirilmez. Tarayıcının yerel deposunda dört kayıt tutulur:
 
 - `gk-cerez`: çerez tercihi, politika sürümü ve tarih. `cookiePolicyVersion` değişince tercih yeniden sorulur.
 - `gk-gelis`: `channel_source`, `referral_id`, `campaign_id` ve seçilen rol. 15 dakika geçerlidir. `campaign_id` değeri `kiraci`, `emlakci` veya `ev_sahibi` olduğunda ana sayfa o rolle açılır.
-- `gk-demo`: sahte servislerin üyeleri, profilleri ve oturumu. T.C. kimlik numarası yalnızca maskeli saklanır, şifrenin kendisi saklanmaz.
+- `gk-demo`: sahte servislerin üyeleri, profilleri, sözleşmeleri ve oturumu. T.C. kimlik numarası yalnızca maskeli, kart yalnızca son dört hanesiyle saklanır. Şifrenin kendisi saklanmaz.
+- `gk-etkinlik`: son hareketin zamanı. Yalnızca oturum süresi çalışırken yazılır.
 
-Sekme açık kaldığı sürece iki kayıt daha durur: `gk-uyelik` (yarım kalan üyelik formu, şifresiz) ve `gk-giris` (Giriş sayfasına taşınan telefon ya da e-posta).
+Sekme açık kaldığı sürece dört kayıt daha durabilir: `gk-uyelik` (yarım kalan üyelik formu, şifresiz), `gk-giris` (Giriş sayfasına taşınan telefon ya da e-posta), `gk-donus` (oturum kapandığında kalınan sayfa) ve `gk-davet` (girişten önce açılan davet).
 
 ## Önizlemeyi yayınlama
 
@@ -142,9 +167,10 @@ gh workflow run deploy.yml --ref main
 ## Yayın öncesi
 
 - `v2`, `main` dalına alınırken `deploy.yml` tek sürüm yayınlayacak biçimde yeniden düzenlenmeli.
-- `demoHelpers` kapatılmalı, `dist/services/mock.js` gerçek servislerle değiştirilmeli.
+- `demoHelpers` kapatılmalı, `dist/services/mock.js` ve `dist/services/contracts.js` gerçek servislerle değiştirilmeli.
+- `siteUrl` değeri sitenin kendi adresi yapılmalı. Paylaşım etiketleri ve `dist/sitemap.xml` bu adresle üretilir.
 - Google ve Apple düğmeleri, şirketlerin güncel marka kurallarıyla karşılaştırılmalı.
-- `templates/layout.html` içindeki `noindex,nofollow` satırı kaldırılmalı. Bağlantı testi bu satırı zorunlu tutar, o kontrol de silinmeli.
+- `searchEngines` değeri `true` yapılmalı. O zamana kadar her sayfa aramalara kapalıdır, bağlantı testi de bunu denetler.
 - Hukuki metinler ve taslak metinler onaylı sürümleriyle değiştirilmeli.
 - Garanti BBVA POS işlem komisyonu oranı ve Danışma Hattı numarası kesinleşmeli.
 - Sigorta sitesi açıldığında `insuranceSiteLive` değeri `true` yapılmalı.

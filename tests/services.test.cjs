@@ -92,6 +92,16 @@ const tests={
     pass(15*60+1);
     await enter(phone(form.value),form.password);
   },
+  async 'password again after a pause'(){
+    await refuses(member.unlock(form.password),'signedOut');
+    await join();
+    const {id}=await enter(phone(form.value),form.password);
+    await refuses(member.unlock('Yanlis123'),'signInPassword');
+    await member.unlock(form.password);
+    for(let i=0;i<4;i++)await refuses(member.unlock('Yanlis123'),'signInPassword');
+    await refuses(member.unlock('Yanlis123'),'signInLocked');
+    assert.equal((await member.current()).id,id);
+  },
   async 'new password'(){
     await join();
     await enter(phone(form.value),form.password);

@@ -9,8 +9,13 @@
       garantiLogin:true,
       contentGate:false,
       secondPdfLogo:false,
+      // Asks for the password again after a while without use. No effect while demoHelpers is on.
+      sessionTimeout:true,
       demoHelpers:true
     },
+    // Seconds: without use until the password is asked, how long before that the warning comes,
+    // and the time to enter the password before the session closes.
+    sessionTime: { idle:300, warning:60, answer:300 },
     // Membership, profile type chosen, profile complete, first payment. In percent.
     profileProgress: [10,30,80,100],
     roles: {

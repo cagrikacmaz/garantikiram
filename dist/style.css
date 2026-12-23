@@ -302,7 +302,7 @@ ol.steps{list-style:none;margin:0;padding:0}
 .dialog-body .checkline+.btn{margin-top:14px}
 input[role=switch]:disabled{opacity:.55;cursor:default}
 /* Membership, sign-in and profile */
-h1[tabindex]:focus{outline:none}
+:is(h1,h2)[tabindex]:focus{outline:none}
 .entry{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:start}
 :is(.entry,.wizard,.welcome,.my-account) h1{font-size:clamp(2rem,3.1vw,2.85rem);line-height:1.12;margin:0 0 14px}
 .entry-lead{font-size:1.08rem;margin-bottom:26px}
@@ -443,6 +443,8 @@ progress::-moz-progress-bar{background:var(--accent);border-radius:8px}
 .profile-card .specs{margin:10px 0 0;padding:4px 14px}
 .my-account>.specs{max-width:680px}
 .my-account .spec .text-link{margin-left:10px;padding:0;font-size:inherit}
+/* The password is asked again: what the page shows stays out of sight. */
+.locked>:is(main,header,footer){visibility:hidden}
 /* Presenter tools, on purpose unlike the rest of the site */
 .presenter,.demo-accounts,.demo-note{--demo:#6d4a00;background:#fff6db;color:var(--demo);font-size:.92rem}
 .presenter{border-bottom:2px dashed #dcb75a}

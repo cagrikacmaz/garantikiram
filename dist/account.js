@@ -4,8 +4,6 @@
 const {rules, show, approvals, account} = window.GK;
 const go=path=>{location.href=root+path};
 const hasProfile=member=>Object.values(member.profiles).some(profile=>profile.complete);
-// Where a member continues after signing in.
-const nextPage=member=>member.card===null?'kredi-karti/':hasProfile(member)?'hesabim/':'hosgeldin/';
 const arrivedAs=()=>store.read('gk-gelis')?.role||'kiraci';
 // Kept while the tab is open: a form that was left and the contact to sign in with. Never a password.
 const draft={
@@ -13,6 +11,15 @@ const draft={
   write(key,value){try{sessionStorage.setItem(key,JSON.stringify(value))}catch{}},
   drop(key){try{sessionStorage.removeItem(key)}catch{}}
 };
+// The page that was open when the session closed. Used once, by the same member.
+const returnKey='gk-donus';
+function resumed(member){
+  const saved=draft.read(returnKey);
+  draft.drop(returnKey);
+  return saved?.member===member.id?saved.path:null;
+}
+// Where a member continues after signing in.
+const nextPage=member=>resumed(member)||(member.card===null?'kredi-karti/':hasProfile(member)?'hesabim/':'hosgeldin/');
 const escaped=text=>String(text).replace(/[&<>"]/g,letter=>'&#'+letter.charCodeAt(0)+';');
 const messageOf=error=>{
   if(!messages[error.code])throw error;

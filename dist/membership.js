@@ -82,6 +82,7 @@ const start={
     if(await signedInAlready())return;
     const form=$('#sign-in'), contactInput=$('#contact');
     contactInput.value=draft.read(contactKey)||'';
+    if(new URLSearchParams(location.search).get('neden')==='sure')formError(form,messages.signedOut);
     const resetLink=text=>'<a href="'+root+'sifremi-unuttum/">'+text+'</a>';
     form.onsubmit=e=>{
       e.preventDefault();

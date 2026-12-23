@@ -109,7 +109,14 @@
       declaration:'Portföyümdeki taşınmazlar için Türkiye Borçlar Kanunu m.520’ye uygun şekilde yetki aldığımı beyan ederim. Yetki kontrolüm için gerektiğinde e-Devlet üzerinden kontrol yapılmasına açık rıza veriyorum.'
     },
 
-    // Until the rental contract steps exist. Draft
+    // The site was left open. Draft
+    session:{
+      warning:['Oturumunuz açık kalsın mı?','Bir süredir işlem yapmadınız. Devam etmezseniz {left} saniye sonra şifreniz yeniden istenecek.','Devam et'],
+      locked:['Devam etmek için şifrenizi girin','Bir süredir işlem yapmadığınız için ekranı kapattık. Bilgileriniz duruyor, kaldığınız yerden devam edersiniz.','Devam et'],
+      // For a member who joined with another account and has no password.
+      provider:['Devam etmek için yeniden giriş yapın','{name} ile giriş yapın'],
+      leave:'Güvenli çıkış'
+    },
     unlink:{
       button:'Bağlantıyı kaldır',
       title:'{name} bağlantısı kaldırılsın mı?',
@@ -117,6 +124,7 @@
       setPassword:'Şifre belirle',
       back:'Vazgeç'
     },
+    // Until the rental contract steps exist. Draft
     contractSoon:{
       title:'Kira sözleşmesi adımları hazırlanıyor',
       text:'Profiliniz hazır. Kira sözleşmesi oluşturma, davet ve ödeme adımları bir sonraki önizlemede açılıyor.'

@@ -49,6 +49,21 @@
     return sum;
   }
 
+  // Counts wrong passwords. The fifth one closes the way in for a while.
+  function checkPassword(data,key,right,first = 'signIn') {
+    let tries = data.tries[key] || {count:0,until:0};
+    if (tries.until > Date.now()) fail('signInLocked');
+    if (right && !data.failing) {
+      delete data.tries[key];
+      return;
+    }
+    if (tries.until) tries = {count:0,until:0};
+    tries.count++;
+    if (tries.count >= LOCK.after) tries.until = Date.now() + LOCK.time;
+    data.tries[key] = tries;
+    fail(tries.until ? 'signInLocked' : tries.count >= LOCK.warnAt ? 'signInPassword' : first);
+  }
+
   // Members
   const findBy = (data,{channel,value},verified = true) => data.members.find(member => member[channel]?.value === value && member[channel].verified === verified);
   const signedIn = data => data.members.find(member => member.id === data.session) || fail('signedOut');
@@ -120,20 +135,10 @@
     }),
     // Wrong password and unknown contact count and answer the same way.
     signIn:call((data,contact,password) => {
-      const now = Date.now(), key = contact.value;
-      let tries = data.tries[key] || {count:0,until:0};
-      if (tries.until > now) fail('signInLocked');
-      if (tries.until) tries = {count:0,until:0};
       const found = findBy(data,contact);
       if (!found && findBy(data,contact,false)) fail('signInUnverified');
-      if (!found || data.failing || found.password !== fingerprint(password)) {
-        tries.count++;
-        if (tries.count >= LOCK.after) tries.until = now + LOCK.time;
-        data.tries[key] = tries;
-        fail(tries.until ? 'signInLocked' : tries.count >= LOCK.warnAt ? 'signInPassword' : 'signIn');
-      }
+      checkPassword(data,contact.value,found && found.password === fingerprint(password));
       if (found.links.garanti) fail('signInWithGaranti');
-      delete data.tries[key];
       const channel = found.phone?.verified ? 'phone' : 'email';
       return sendCode(data,'signIn',{channel,value:found[channel].value},{member:found.id});
     }),
@@ -164,6 +169,11 @@
       data.reset = data.message = data.session = null;
     }),
     signOut:call(data => { data.session = null; }),
+    // The session goes on after a pause.
+    unlock:call((data,password) => {
+      const current = signedIn(data);
+      checkPassword(data,'oturum ' + current.id,current.password === fingerprint(password),'signInPassword');
+    }),
     // hasCard: true or false. wantsOffer: whether the bank may offer one.
     answerCard:call((data,hasCard,wantsOffer) => {
       const current = signedIn(data);

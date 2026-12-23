@@ -20,6 +20,8 @@ const template=name=>read('templates/'+name+'.html').replace(/\n$/,'');
 const attr=text=>text.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 const icon=id=>'<svg class="ic" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const roleIds=Object.keys(roles);
+// The presenter tools switch the timeout off, so a presentation is not interrupted.
+const timeout=config.flags.sessionTimeout && !config.flags.demoHelpers;
 
 // Values the texts refer to in braces. One example is used across the site.
 const example={rent:30000,depositMonths:3,commission:30000};
@@ -198,7 +200,7 @@ function render(folder,build){
     description:attr(page.description),
     bodyRole:page.role?' data-role="'+page.role+'"':'',
     preload:(page.preload||[]).map(file=>'  <link rel="preload" as="image" href="'+root+file+'">\n').join(''),
-    scripts:['config.js','format.js','rules.js',...(page.scripts||[]),'content/panels.js','content/cookies.js','services/demo-data.js','services/mock.js','site.js',...(page.pageScripts||[])].map(file=>'  <script src="'+root+file+'" defer></script>\n').join(''),
+    scripts:['config.js','format.js','rules.js',...(page.scripts||[]),'content/panels.js','content/cookies.js','services/demo-data.js','services/mock.js','site.js',...(page.pageScripts||[]),...(timeout?['session.js']:[])].map(file=>'  <script src="'+root+file+'" defer></script>\n').join(''),
     navHow:onRole?'#nasil-calisir':root+'nasil-calisir/',
     navCover:onRole?'#guvenceler':root+'nasil-calisir/?bolum=guvenceler',
     navFees:onRole?'#ucretler':root+'nasil-calisir/?bolum=ucretler',

@@ -2,7 +2,6 @@
 orijinal-gorseller/
 
 node_modules/
-.claude/
 .env
 *.log
 .DS_Store

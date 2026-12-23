@@ -20,6 +20,7 @@ Kısaca değişenler:
 - Üyelik, iki adımlı giriş, karşılama ve üç rol için profil ekranları eklendi.
 - Hesabım paneli, adım adım kira sözleşmesi, davet, ödeme ve yazdırılabilir sözleşme belgesi eklendi.
 - Süren bir kira sözleşmesi GarantiKiram'a taşınabiliyor. Kurallar 23.12.2026 tarihli gereksinimlere göre güncel.
+- Son tasarım turunda her rol kendi fotoğrafını aldı; rol sayfaları, rehber, iç sayfalar ve panelin görünümü yenilendi.
 
 Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 
@@ -31,6 +32,7 @@ Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 | Faz 2 | Üyelik, giriş, karşılama, profil | Tamamlandı | `v2-faz2` |
 | Faz 3 | Panel, kira sözleşmesi, davet, ödeme, PDF | Tamamlandı | `v2-faz3` |
 | 23.12.2026 güncellemesi | Yeni oran ve kurallar, yeni site metinleri, mevcut sözleşmeyi taşıma | Tamamlandı | `v2-prd23` |
+| 24.12.2026 son tasarım turu | Başlık ölçüleri, rol fotoğrafları, adım kartları, konu blokları, rehber, iç sayfalar, panel | Tamamlandı | `v2-final` |
 
 ## Yerelde açma
 
@@ -44,13 +46,13 @@ Site http://localhost:4173/ ve http://localhost:4173/garantikiram/ adreslerinde 
 
 | Adres | İçerik |
 |---|---|
-| `/` | Ana sayfa: rol sekmeleri, üç maddelik şerit, rolün tanıtım paragrafı |
-| `/nasil-calisir/` | Rol seçimi. `?bolum=ucretler` istenen bölümü rol sayfasına taşır |
-| `/kiraci/`, `/emlakci/`, `/evsahibi/` | Dört adım, konu blokları, örnek tablo, ücret hesaplama, sorular, rehber yazıları |
-| `/rehber/` ve altındaki yazılar | Kira rehberi |
+| `/` | Ana sayfa: rol sekmeleri ve rolün fotoğrafı, üç maddelik şerit, rolün tanıtımı ve örnek kartları |
+| `/nasil-calisir/` | Fotoğraflı üç kartla rol seçimi. `?bolum=ucretler` istenen bölümü rol sayfasına taşır |
+| `/kiraci/`, `/emlakci/`, `/evsahibi/` | Dört adım ve yanlarında üst üste binen örnek kartlar, çizimli konu blokları, örnek tablo, ücret hesaplama, sorular, rehber yazıları, son çağrı |
+| `/rehber/` ve altındaki yazılar | Kira rehberi: bir büyük, dört küçük yazı kartı. Yazılarda kapak fotoğrafı, bölüm listesi, uygun olanlarda örnek kart |
 | `/sss/` | Sıkça sorulan sorular, arama ve konu süzgeci |
 | `/bize-ulasin/` | İletişim formu. Telefon, e-posta ve adres `config.js` içinde boşken gizlidir |
-| `/kvkk/`, `/kullanici-sozlesmesi/`, `/cerez-politikasi/` | Hukuki sayfalar, örnek metin |
+| `/kvkk/`, `/kullanici-sozlesmesi/`, `/cerez-politikasi/` | Hukuki sayfalar, bölüm listesi, örnek metin |
 | `/uye-ol/`, `/giris/`, `/sifremi-unuttum/` | Üyelik, iki adımlı giriş, yeni şifre belirleme |
 | `/devam-et/?ile=garanti` | Garanti BBVA, `google` ve `apple` ile devam etme |
 | `/kredi-karti/` | İlk girişten sonraki kredi kartı sorusu |
@@ -95,6 +97,9 @@ node tools/build-pages.cjs
 
 - `dist/config.js`: oranlar, özellik anahtarları, rol görselleri ve filmleri, Danışma Hattı numarası, iletişim bilgileri, sigorta sitesi adresi, sitenin kendi adresi. Görsel değiştirmek tek satırdır.
 - `dist/content/`: metinler. Taslak olanlar dosya içinde "Draft" notuyla işaretlidir.
+  - `roles.js` içindeki `about` ana sayfadaki tanıtımdır: `lead` başlık, `points` simgeli üç satır, `before` ve `step` yanında duran örnek kartların adım sırası (0'dan başlar).
+  - `roles.js` içindeki `topics` konu bloklarıdır: `size` on iki sütundan kaçını kapladığı, `art` çizimi, `dark` koyu zemin, `plain` zeminsiz satır. Çizimler `tools/build-pages.cjs` içindeki `arts` altında tanımlıdır, tutarları `fees.js` hesaplar.
+  - `guide.js` içindeki `example`, yazının yanında duran örnek kartın rolü ve adım sırasıdır. Boş bırakılabilir.
 - `dist/fees.js`: ücret hesabı. Arayüzden bağımsızdır, tarayıcıda ve Node'da çalışır.
 - `dist/rules.js`: telefon, e-posta, şifre, T.C. kimlik numarası, IBAN ve tarih kuralları.
 - `dist/contract.js`: sözleşme kuralları. Durumlar, süreler, sıradaki adım, düzeltme hakları, taşınan sözleşmenin yenileme ve çekim tarihleri.
@@ -181,4 +186,4 @@ gh workflow run deploy.yml --ref main
 - Sigorta sitesi açıldığında `insuranceSiteLive` değeri `true` yapılmalı.
 - Logo, iletilen düşük çözünürlüklü referans üzerinden tipografik olarak dizildi. Nihai vektör logo ile değiştirilebilir.
 
-Tipografi Inter Variable, SIL OFL 1.1. Lisans dosyası `dist/assets/OFL.txt` içinde. Giriş görseli bu proje için hazırlandı. Konut ve rehber fotoğrafları, sağlanan site arşivinden alındı.
+Tipografi Inter Variable, SIL OFL 1.1. Lisans dosyası `dist/assets/OFL.txt` içinde. Üç rolün fotoğrafı `dist/assets` içinde `kapi.webp`, `anahtarlik.webp` ve `anahtar-teslim.webp` adıyla durur. Rehber kapakları son tasarım turunda yenilendi, dosya adları aynı kaldı.

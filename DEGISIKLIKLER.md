@@ -2,9 +2,9 @@
 
 v1, `v1-canli` etiketindeki sürümdür. v2, `v2` dalında aşama aşama ilerler ve her aşamanın sonunda bu liste güncellenir.
 
-Son bölüm, 23.12.2026 tarihli gereksinimlerle değişen kuralları anlatır. Önceki aşamalarda yazan bir kural onunla çelişiyorsa son bölüm geçerlidir.
+"23.12.2026 güncellemesi" bölümü, yeni gereksinimlerle değişen kuralları anlatır. Önceki aşamalarda yazan bir kural onunla çelişiyorsa o bölüm geçerlidir. En sondaki tasarım turu yalnızca görünümü değiştirir, kurallara dokunmaz.
 
-Parantez içindeki A, D, K ve Y kodları kapsam listesinin, R, T ve P kodları 23.12.2026 güncellemesinin maddeleridir. PRD ile başlayanlar ürün gereksinim dokümanının bölümleridir. Kodu olmayan iki tür satır var: "toplantı", müşteri toplantısında kararlaştırılan işler, "teknik", sitenin yapısıyla ilgili işler.
+Parantez içindeki A, D, K ve Y kodları kapsam listesinin, R, T ve P kodları 23.12.2026 güncellemesinin, F kodları son tasarım turunun maddeleridir. PRD ile başlayanlar ürün gereksinim dokümanının bölümleridir. Kodu olmayan iki tür satır var: "toplantı", müşteri toplantısında kararlaştırılan işler, "teknik", sitenin yapısıyla ilgili işler.
 
 ## Faz 1: Tanıtım sitesi
 
@@ -213,3 +213,35 @@ Durum: tamamlandı. Etiket: `v2-prd23`.
 
 - Ücret testi yeni oranlarla, sözleşme testi depozitosuz sözleşme ve iki yönlü taşımayla genişletildi. Terim testi eski oran, komisyon ve yazımı yakalıyor. (teknik)
 - Site 32 sayfaya çıktı. (teknik)
+
+## 24.12.2026: Son tasarım turu
+
+Durum: tamamlandı. Etiket: `v2-final`.
+
+Metinler, kurallar ve tutarlar aynı kaldı. Yeni görünen sözler yalnızca "Bu yazıda", "Bu metinde" ve çizimlerin içindeki kısa etiketler.
+
+### Ana sayfa ve rol sayfaları
+
+- Ana başlık v1'deki büyüklüğüne yaklaştı. Adım, konu, yazı ve hesaplama başlıkları aynı ölçüye oturdu. Yazı tipi ve kalınlıklar v1'deki gibi. (F-01)
+- Her rolün kendi fotoğrafı var: Kiracıda kapı, Emlakçıda anahtarlık, Ev Sahibinde anahtar teslimi. Apartman fotoğrafı kalktı. Bilgisayarda ve tablette üst görselin yüksekliği üç rolde eşit, rol değişince sayfa zıplamıyor. (F-02)
+- Rolün tanıtım paragrafı aynı cümlelerle yeniden dizildi: ilk cümle başlık, diğerleri simgeli üç satır. Yanındaki örnek kartın satırları rol seçilince sırayla geliyor. (F-03)
+- "Nasıl çalışır?" bölümünde her adım kendi örnek kartının yanında duruyor. Sayfa kaydıkça kartlar kağıt destesi gibi üst üste biniyor, ekrandaki adımın numarası yeşile dönüyor. Telefonda her kart kendi adımının altında. (F-04)
+- Konu blokları farklı boylarda, çizimli ve fotoğraflı kutulara yerleşti. Çizimlerdeki tutarlar ücret hesabından geliyor, ekran okuyucu çizimleri atlıyor. (F-05)
+- Örnek hesapta metin solda, tablo sağda bir kağıt gibi duruyor. Ev Sahibinin dört sütunlu tablosu tam genişlikte. Sayfanın sonundaki çağrı koyu yeşil bir bant oldu. (F-06)
+
+### Diğer sayfalar
+
+- Kira Rehberi'nin beş kapak fotoğrafı yenilendi. İlk yazı büyük, diğerleri ikişerli. Yazıların başında fotoğraf, yanında bölüm listesi ve uygun olanlarda örnek kart var. (F-07)
+- Nasıl çalışır?, Kira rehberi, SSS ve hukuki sayfalar krem bir bantla açılıyor. Üç rol kartında rollerin fotoğrafları, hukuki metinlerde bölüm listesi var. (F-08)
+- Panelde sıradaki ödeme koyu yeşil, kayıtlı kart gerçek bir kart gibi görünüyor, ödeme tablosunun sütunları ferahladı. (F-09)
+- Başarı ekranlarındaki işaret bir kez çizilerek geliyor. Cihazında hareketi azaltan kullanıcıya hiçbir hareket gösterilmiyor. (F-10)
+
+### Son denetimde düzeltilenler
+
+- Telefonda ödeme tablosu ekranın dışına taşmıyor, tutarlar iki satıra bölünmüyor. (F-09)
+- Emlakçı görselinin üstündeki başlık her genişlikte okunaklı. (F-02)
+- Seçili olmayan rollerin görselleri ekran okuyucuya okunmuyor, süs olarak yinelenen fotoğrafların açıklaması boş. (F-02, F-06, F-08)
+- Örnek kartların boyu eşitlendi, deste ekrandan tek parça çıkıyor. (F-04)
+- Üye Ol sayfasında Emlakçı fotoğrafının anahtarları kesilmiyor. (F-02)
+- Davetiye mesajı ekranındaki sayfa simgesi kesik çizgili görünmüyor, çizilme hareketi yalnızca başarı işaretinde. (F-10)
+- Artık kullanılmayan görünüm kuralları silindi. (teknik)

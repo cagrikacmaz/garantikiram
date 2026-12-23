@@ -12,7 +12,7 @@ Statik sunucuya aktarırken dist klasörünün içeriğini birlikte taşıyın. 
 
 Metin, oran veya görsel değişikliğinden sonra sayfaları yeniden üretin: node tools/build-pages.cjs
 
-orijinal-gorseller klasöründe tasarımda kullanılan görsellerin kaynak kopyaları ve iletilen logo referansı bulunur. Bu klasör siteyi çalıştırmak için gerekli değildir.
+orijinal-gorseller klasöründe ilk tasarımda kullanılan görsellerin kaynak kopyaları ve iletilen logo referansı bulunur. Son tasarım turunun fotoğrafları yalnızca dist/assets klasöründedir. Bu klasör siteyi çalıştırmak için gerekli değildir.
 
 Üyelik, giriş, profil, kira sözleşmesi, davet ve ödeme ekranları örnek verilerle çalışır. Giriş sayfasındaki sarı kutuda üç örnek hesap bulunur, 6 haneli her kod geçer. Yazılanlar yalnızca kendi tarayıcınızda kalır. Gerçek kimlik ya da banka bilgisi yazmayın. Hata ekranlarını görmek için sayfanın üstündeki sarı şeritte "Doğrulamalar hata versin" anahtarını açın. Baştan başlamak için "Demo verisini sıfırla" düğmesine basın.
 

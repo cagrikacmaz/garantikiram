@@ -2,6 +2,11 @@
 // run node tools/build-pages.cjs after an edit.
 (function (scope) {
   scope.config = {
+    // Where the site is published, with the slash at the end. Used for the canonical address, the
+    // share tags, the structured data and sitemap.xml. Links within the site do not need it.
+    siteUrl:'https://cagrikacmaz.github.io/garantikiram/v2/',
+    // Off while this is a preview: every page asks search engines to stay away.
+    searchEngines:false,
     // Shares of the amount they apply to. The POS rate is not final yet.
     rates: { service:.012, vat:.20, pos:.03 },
     flags: {

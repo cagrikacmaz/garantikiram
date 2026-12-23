@@ -7,6 +7,7 @@ const {roles}=require('../dist/content/roles.js');
 const {panels}=require('../dist/content/panels.js');
 const {cookies}=require('../dist/content/cookies.js');
 const {account}=require('../dist/content/account.js');
+const {config}=require('../dist/config.js');
 
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(item=>item.isDirectory()?walk(path.join(dir,item.name)):path.join(dir,item.name));
 const pages=walk(dist).filter(file=>file.endsWith('.html'));
@@ -63,7 +64,7 @@ for(const text of html.values()){
     for(const role of Object.keys(roles))check(home,'./'+role+'/#'+section);
   }
 }
-// Each page has its own title and description, and stays out of search while this is a preview.
+// Each page has its own title and description.
 for(const pattern of [/<title>(.*?)<\/title>/,/<meta name="description" content="(.*?)">/]){
   const seen=new Map();
   for(const [file,text] of html){
@@ -73,7 +74,28 @@ for(const pattern of [/<title>(.*?)<\/title>/,/<meta name="description" content=
     else seen.set(value,name(file));
   }
 }
-for(const [file,text] of html)if(!text.includes('content="noindex,nofollow"'))errors.push(name(file)+': noindex is missing');
+// What search engines and shared links see.
+const {siteUrl,searchEngines}=config;
+const listed=[...fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+if(!/^https:\/\/.+\/$/.test(siteUrl))errors.push('config.js: siteUrl has to start with https:// and end with a slash');
+for(const address of listed)if(![...html.keys()].some(file=>siteUrl+name(file).slice(1)===address))errors.push('sitemap.xml: no page at '+address);
+if(!listed.length || new Set(listed).size!==listed.length)errors.push('sitemap.xml: empty or repeated addresses');
+for(const [file,text] of html){
+  const address=siteUrl+name(file).slice(1), inMap=listed.includes(address), fail=reason=>errors.push(name(file)+': '+reason);
+  const robots=text.match(/<meta name="robots" content="(.*?)">/)?.[1];
+  if(robots!==(searchEngines && inMap?'index,follow':'noindex,nofollow'))fail('robots is '+robots);
+  if(!text.includes('<link rel="canonical" href="'+address+'">'))fail('wrong canonical address');
+  if(!text.includes('<meta property="og:url" content="'+address+'">'))fail('wrong share address');
+  const image=text.match(/<meta property="og:image" content="(.*?)">/)?.[1]||'';
+  if(!image.startsWith(siteUrl) || !fs.existsSync(path.join(dist,image.slice(siteUrl.length))))fail('no share image');
+  const data=text.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1];
+  if(!inMap || file===home)continue;
+  const graph=JSON.parse(data||'{}')['@graph']||[], kinds=graph.map(item=>item['@type']);
+  const wanted=['BreadcrumbList',...(/^\/rehber\/./.test(name(file))?['Article']:name(file)==='/sss/'?['FAQPage']:[])];
+  if(kinds.join()!==wanted.join())fail('structured data is '+kinds.join());
+  if(graph[0]?.itemListElement.at(-1).item!==address)fail('the last breadcrumb is not this page');
+  if(name(file)==='/sss/' && graph[1]?.mainEntity.length!==[...text.matchAll(/<summary>/g)].length)fail('questions and structured data differ');
+}
 
 if(errors.length){
   console.error([...new Set(errors)].join('\n'));

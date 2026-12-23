@@ -1,6 +1,6 @@
 'use strict';
 // Writes the HTML pages in dist/ from templates/, dist/content/ and dist/config.js. Usage:
-//   node tools/build-pages.cjs          write the pages
+//   node tools/build-pages.cjs          write the pages and sitemap.xml
 //   node tools/build-pages.cjs --check  fail when a page on disk differs from its source
 const fs=require('node:fs');
 const path=require('node:path');
@@ -50,6 +50,16 @@ const fill=text=>text.replace(/\{(\w+)\}/g,(_,key)=>{
   if(!(key in values))throw new Error('Unknown value in text: '+key);
   return values[key];
 });
+
+// For search engines: the same texts without markup, as JSON-LD.
+const plain=text=>fill(text).replace(/<[^>]+>/g,'');
+const publisher={'@type':'Organization',name:'GarantiKiram',url:config.siteUrl};
+const addressOf=folder=>config.siteUrl+(folder?folder+'/':'');
+const breadcrumbs=(folder,title,between=[])=>({
+  '@type':'BreadcrumbList',
+  itemListElement:[['GarantiKiram',''],...between,[title,folder+'/']].map(([name,to],i)=>({'@type':'ListItem',position:i+1,name,item:config.siteUrl+to}))
+});
+const structured=items=>items.length?'  <script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':items}).replace(/</g,'\\u003c')+'</script>\n':'';
 
 const banner=(root,id,extra='')=>{
   const role=config.roles[id];
@@ -150,6 +160,18 @@ const article=item=>root=>({
   title:fill(item.title)+' | Kira rehberi',
   description:fill(item.description),
   type:item.type,
+  crumbs:[['Kira rehberi','rehber/']],
+  shareType:'article',
+  about:address=>({
+    '@type':'Article',
+    headline:fill(item.title),
+    description:fill(item.description),
+    image:config.siteUrl+'assets/'+item.image+'.webp',
+    inLanguage:'tr',
+    mainEntityOfPage:address,
+    author:publisher,
+    publisher
+  }),
   heading:fill(item.title),
   image:item.image,
   sections:sections(item.sections),
@@ -160,6 +182,11 @@ const article=item=>root=>({
 
 const questions=()=>({
   content:'pages/faq',
+  about:()=>({
+    '@type':'FAQPage',
+    inLanguage:'tr',
+    mainEntity:faq.flatMap(([,items])=>items).map(({q,a})=>({'@type':'Question',name:plain(q),acceptedAnswer:{'@type':'Answer',text:plain(a)}}))
+  }),
   page:'faq',
   title:'Sıkça sorulan sorular | GarantiKiram',
   description:'Kira sözleşmesi, kredi kartıyla kira ödemesi, GarantiKiram Hakedişi, depozito, sigorta ve emlakçı komisyonu hakkında sorular ve yanıtlar.',
@@ -195,11 +222,18 @@ function render(folder,build){
   const page=build(root);
   const onRole=page.page==='role';
   const current=on=>on?' aria-current="page"':'';
+  const address=addressOf(folder), title=page.title.split(' | ')[0];
   const vars={
     root,
     presenter:'',
+    shareType:'website',
     ...page,
     description:attr(page.description),
+    siteUrl:config.siteUrl,
+    address,
+    shareTitle:attr(folder?title:page.title),
+    robots:config.searchEngines && !page.unlisted?'index,follow':'noindex,nofollow',
+    structured:structured(page.unlisted || !folder?[]:[breadcrumbs(folder,title,page.crumbs),...(page.about?[page.about(address)]:[])]),
     bodyRole:page.role?' data-role="'+page.role+'"':'',
     preload:(page.preload||[]).map(file=>'  <link rel="preload" as="image" href="'+root+file+'">\n').join(''),
     scripts:['config.js','format.js','rules.js',...(page.scripts||[]),'content/panels.js','content/cookies.js','services/demo-data.js','services/mock.js','site.js',...(page.pageScripts||[]),...(timeout?['session.js']:[])].map(file=>'  <script src="'+root+file+'" defer></script>\n').join(''),
@@ -225,16 +259,17 @@ function render(folder,build){
   return expand(template('layout'))+'\n';
 }
 
+const sitemap=()=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+  pages.filter(([,build])=>!build('').unlisted).map(([folder])=>'  <url><loc>'+addressOf(folder)+'</loc></url>\n').join('')+'</urlset>\n';
+
 const checking=process.argv.includes('--check');
 const stale=[];
-for(const [folder,build] of pages){
-  const file=path.join('dist',folder,'index.html');
-  const html=render(folder,build);
+for(const [file,text] of [...pages.map(([folder,build])=>[path.join('dist',folder,'index.html'),render(folder,build)]),[path.join('dist','sitemap.xml'),sitemap()]]){
   const current=fs.existsSync(path.join(base,file))?read(file):null;
-  if(current===html)continue;
+  if(current===text)continue;
   if(checking){stale.push(file);continue;}
   fs.mkdirSync(path.dirname(path.join(base,file)),{recursive:true});
-  fs.writeFileSync(path.join(base,file),html);
+  fs.writeFileSync(path.join(base,file),text);
 }
 if(stale.length){
   console.error('Out of date, run node tools/build-pages.cjs:\n  '+stale.join('\n  '));

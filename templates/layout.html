@@ -6,11 +6,23 @@
   <title>{{title}}</title>
   <meta name="description" content="{{description}}">
   <meta name="theme-color" content="#ffffff">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="{{robots}}">
+  <link rel="canonical" href="{{address}}">
+  <meta property="og:type" content="{{shareType}}">
+  <meta property="og:site_name" content="GarantiKiram">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="{{shareTitle}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{address}}">
+  <meta property="og:image" content="{{siteUrl}}assets/paylasim.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GarantiKiram: Güvenli Kira, Kolay Yaşam">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{{root}}assets/ikon.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="{{root}}assets/inter.woff2" type="font/woff2" crossorigin>
 {{preload}}  <link rel="stylesheet" href="{{root}}style.css">
-{{scripts}}</head>
+{{scripts}}{{structured}}</head>
 <body id="ana-sayfa" data-root="{{root}}" data-page="{{page}}"{{bodyRole}}>
 {{> icons}}
 <a class="skip" href="#icerik">İçeriğe geç</a>

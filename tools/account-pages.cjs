@@ -71,8 +71,11 @@ module.exports=({roles,roleIds,icon,attr})=>{
   const seededAccounts=demoHelpers?'        <aside class="demo-accounts" aria-labelledby="demo-accounts-title"><p id="demo-accounts-title"><strong>Örnek hesaplar</strong><small>Canlı sitede görünmez</small></p><ul>'+
     people.map(({id,name,role})=>'<li><span>'+name+'<small>'+role+'</small></span><button type="button" data-demo-credentials="'+id+'">Formu doldur</button><button type="button" data-demo-enter="'+id+'">Kodsuz gir</button></li>').join('')+'</ul></aside>\n':'';
 
+  // Pages that say something to a visitor who is not a member. The rest is kept out of search.
+  const open=['bize-ulasin','uye-ol','giris'];
   const page=(folder,name,title,description,scripts,vars=()=>({}))=>[folder,root=>({
     content:'pages/'+name,
+    unlisted:!open.includes(folder),
     page:name,
     title:title+' | GarantiKiram',
     description,

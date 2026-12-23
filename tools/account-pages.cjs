@@ -4,6 +4,7 @@ const {config}=require('../dist/config.js');
 const {account}=require('../dist/content/account.js');
 const {approvals}=require('../dist/content/legal.js');
 const {messages}=require('../dist/content/messages.js');
+const {contact:contactTexts}=require('../dist/content/contact.js');
 const {demoData}=require('../dist/services/demo-data.js');
 
 module.exports=({roles,roleIds,icon,attr})=>{
@@ -22,6 +23,8 @@ module.exports=({roles,roleIds,icon,attr})=>{
   const picked=(id,label,options)=>
     '          <div class="field" role="radiogroup" id="'+id+'" aria-labelledby="'+id+'-label" aria-describedby="'+id+'-error"><p class="label" id="'+id+'-label">'+label+'</p><div class="options">'+options.map(([value,text,small])=>'<label class="choice"><input type="radio" name="'+id+'" value="'+value+'"><span>'+text+(small?'<small>'+small+'</small>':'')+'</span></label>').join('')+'</div>'+errorLine(id)+'</div>\n';
   const select=(id,label,options=[],empty='Seçin')=>'<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'"><option value="">'+empty+'</option>'+options.map(([value,text])=>'<option value="'+value+'">'+text+'</option>').join('')+'</select></div>';
+  const selectField=(id,label,options)=>'          '+select(id,label,options).replace('<select id="'+id+'"','$&'+describedBy(id)).replace(/<\/div>$/,errorLine(id)+'</div>\n');
+  const textArea=(id,label,{length,text=''})=>'          <div class="field"><label for="'+id+'">'+label+'</label><textarea class="input" id="'+id+'" rows="5" maxlength="'+length+'"'+describedBy(id,text)+'></textarea>'+note(id,text)+errorLine(id)+'</div>\n';
   // The name opens the text, the box ticks itself when the text is approved.
   const approval=(id,name,{label=approvals[name].label,hidden=false}={})=>{
     const suffix=label.match(/^\S*/)[0];
@@ -116,7 +119,24 @@ module.exports=({roles,roleIds,icon,attr})=>{
     step('summary','Bilgilerinizi kontrol edin','Beyanınız esastır ve e-Devlet ile doğrulanır.','          <div class="summary" id="summary"></div>\n',{button:'Profili oluştur'})+
     '    <div data-step="done" hidden>\n      <span class="done-mark">'+icon('tick')+'</span>\n      <div class="step-head"><h1 tabindex="-1" id="done-title"></h1><p class="entry-lead" id="done-text"></p></div>\n      <div class="actions"><a class="btn" data-account-link>Hesabıma git</a><button type="button" class="btn outline" id="another">Başka profil ekle</button></div>\n    </div>\n';
 
+  // Ways to reach us that are filled in config.js.
+  const {supportPhone,supportEmail,companyAddress}=config;
+  const details=[
+    supportPhone && ['Danışma Hattı','<a class="text-link" href="tel:'+supportPhone.replace(/[^\d+]/g,'')+'">'+supportPhone+'</a>'],
+    supportEmail && ['E-posta','<a class="text-link" href="mailto:'+supportEmail+'">'+supportEmail+'</a>'],
+    companyAddress && ['Adres',companyAddress]
+  ].filter(Boolean);
+
   return [
+    page('bize-ulasin','contact',contactTexts.title,contactTexts.description,['contact.js'],()=>({
+      heading:contactTexts.title, lead:contactTexts.lead, questions:contactTexts.questions[0], questionsLink:contactTexts.questions[1], preview:contactTexts.preview,
+      details:details.length?'        <div class="specs">'+details.map(([label,value])=>'<div class="spec"><span>'+label+'</span><b>'+value+'</b></div>').join('')+'</div>\n':'',
+      fields:input('contact-name','Ad soyad',{attributes:'autocomplete="name"'})+phoneInput('contact-phone',contactTexts.reach)+emailInput('contact-email')+
+        '          <div class="inputs">\n'+selectField('contact-role','Rolünüz',contactTexts.roles)+selectField('contact-topic','Konu',contactTexts.topics)+'          </div>\n'+
+        textArea('contact-message','Mesajınız',{length:1000,text:'En fazla 1.000 karakter.'}),
+      approvals:approval('approve-kvkk','kvkk'),
+      sentTitle:contactTexts.sent[0], sentText:contactTexts.sent[1], sentNote:contactTexts.sent[2]
+    })),
     page('uye-ol','sign-up','Üye Ol','GarantiKiram’a cep telefonunuz ya da e-posta adresinizle üye olun. Üyelikte T.C. kimlik numarası istenmez.',['membership.js'],root=>({
       providers:providers(root), names, code,
       phone:phoneInput('phone','Doğrulama kodu bu numaraya SMS ile gelir.'),

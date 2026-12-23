@@ -307,6 +307,16 @@
     })
   };
 
+  // Bize Ulaşın. Kept here instead of being sent.
+  const contact = {
+    send:call((data,form) => {
+      if (data.failing) fail('connection');
+      const reference = 'BU-' + String(Date.now()).slice(-8);
+      (data.requests ||= []).push({reference,member:data.session,...form,approvals:stamp(form.approvals),at:new Date().toISOString()});
+      return {reference};
+    })
+  };
+
   // For the presenter tools only.
   const demo = {
     async state() {
@@ -323,5 +333,5 @@
     async reset() { try { localStorage.removeItem(KEY); } catch {} }
   };
 
-  scope.services = {member,provider,edevlet,address,addressOf,bank,profile,demo};
+  scope.services = {member,provider,edevlet,address,addressOf,bank,profile,contact,demo};
 })(...(typeof window !== 'undefined' ? [window.GK,window.GK] : [module.exports,{...require('../config.js'),...require('../rules.js'),...require('./demo-data.js')}]));

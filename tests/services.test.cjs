@@ -13,7 +13,7 @@ config.flags.demoHelpers=true;
 const {messages}=require('../dist/content/messages.js');
 const {demoData}=require('../dist/services/demo-data.js');
 const {services}=require('../dist/services/mock.js');
-const {member,provider,profile,bank,address,edevlet,demo}=services;
+const {member,provider,profile,bank,address,edevlet,contact,demo}=services;
 
 async function refuses(promise,code){
   await assert.rejects(promise,error=>{
@@ -101,6 +101,13 @@ const tests={
     for(let i=0;i<4;i++)await refuses(member.unlock('Yanlis123'),'signInPassword');
     await refuses(member.unlock('Yanlis123'),'signInLocked');
     assert.equal((await member.current()).id,id);
+  },
+  async 'message to us'(){
+    const message={name:'Deniz Yalın',phone:'05000000005',email:null,role:'kiraci',topic:'odeme',message:'Deneme',approvals:['kvkk']};
+    assert.match((await contact.send(message)).reference,/^BU-\d{8}$/);
+    await demo.setFailing(true);
+    await refuses(contact.send(message),'connection');
+    await demo.setFailing(false);
   },
   async 'new password'(){
     await join();

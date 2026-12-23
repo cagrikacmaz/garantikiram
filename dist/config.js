@@ -35,8 +35,10 @@
         film:''
       }
     },
-    // Hidden everywhere while empty.
+    // Shown in the footer and on Bize Ulaşın. Each one is hidden while it is empty.
     supportPhone:'',
+    supportEmail:'',
+    companyAddress:'',
     insuranceSite:'GarantiKiramsigorta.com.tr',
     // Turn on when the address above answers. Until then the redirect is only explained.
     insuranceSiteLive:false,

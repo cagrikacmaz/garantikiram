@@ -1,0 +1,24 @@
+  <section class="wrap block entry">
+    <div class="entry-form">
+      {{noscript}}
+      <div data-step="form">
+        <h1 tabindex="-1">{{heading}}</h1>
+        <p class="entry-lead">{{lead}}</p>
+{{details}}        <p class="fine">{{questions}} <a class="text-link" href="{{root}}sss/">{{questionsLink}}</a></p>
+        <form id="contact-form" novalidate>
+{{fields}}          <div class="approvals">
+{{approvals}}          </div>
+          <p class="notice">{{preview}}</p>
+          <p class="form-error" role="alert" hidden></p>
+          <button class="btn">Gönder</button>
+        </form>
+      </div>
+      <div data-step="sent" hidden>
+        <span class="done-mark"><svg class="ic" aria-hidden="true"><use href="#tick"/></svg></span>
+        <h1 tabindex="-1">{{sentTitle}}</h1>
+        <p class="entry-lead">{{sentText}} <strong id="reference"></strong>. {{sentNote}}</p>
+        <p class="notice">{{preview}}</p>
+        <a class="btn" href="{{root}}">Ana sayfaya dön</a>
+      </div>
+    </div>
+{{photo}}  </section>

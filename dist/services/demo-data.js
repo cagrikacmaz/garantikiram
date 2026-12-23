@@ -82,6 +82,7 @@
     // Typed into the forms by the presenter tools.
     samples:{
       signUp:{firstName:'Deniz',lastName:'Yalın',phone:'05000000005',email:'deniz.yalin@ornek.com'},
+      contact:{name:'Deniz Yalın',phone:'05000000005',email:'',role:'kiraci',topic:'odeme',message:'Kiramı her ay hangi gün ödeyeceğimi nereden görebilirim?'},
       nationalId:'56789012345', birthDate:['17','5','1990'], gender:'Kadın',
       address:home.elif, property:home.flat, companyAddress:home.office,
       iban:'TR330006100519786457841326', licence:'3400256',

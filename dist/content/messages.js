@@ -61,6 +61,11 @@
     taxOffice:'Vergi dairenizi yazın.',
     taxNumber:'Vergi numaranızı 10 hane olarak yazın.',
     mersis:'MERSİS numaranızı 16 hane olarak yazın.',
-    declaration:'Emlakçı profili için bu beyanı onaylamanız gerekir.'
+    declaration:'Emlakçı profili için bu beyanı onaylamanız gerekir.',
+    fullName:'Adınızı ve soyadınızı yazın.',
+    reach:'Size dönebilmemiz için cep telefonu ya da e-posta yazın.',
+    role:'Rolünüzü seçin.',
+    topic:'Bir konu seçin.',
+    messageEmpty:'Mesajınızı yazın.'
   };
 })(typeof window !== 'undefined' ? window.GK : module.exports);

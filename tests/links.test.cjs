@@ -52,7 +52,7 @@ for(const role of Object.keys(roles)){
   }
   for(const card of account.welcome.cards)check(home,'./'+card.at(-1).replace('{role}',role));
 }
-for(const name of ['account','membership','profile','presenter']){
+for(const name of ['account','membership','profile','session','contact','presenter']){
   const text=fs.readFileSync(path.join(dist,name+'.js'),'utf8');
   for(const [,link] of text.matchAll(/'(?=[a-z-]+\/)([a-z/-]+\/(?:\?\w+=\w*)?)["'>]/g))check(home,'./'+link);
 }

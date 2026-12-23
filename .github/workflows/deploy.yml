@@ -1,21 +1,18 @@
-name: Deploy to GitHub Pages
+name: Test
+
+# Tests only. The workflow on main publishes both branches: main at the root, this one under /v2/.
+# To refresh the preview, run that workflow on main.
 
 on:
   push:
-    branches: [main]
+    branches: [v2]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -27,16 +24,3 @@ jobs:
       - run: node tools/build-pages.cjs --check
       - run: node tests/links.test.cjs
       - run: node tests/terms.test.cjs
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4

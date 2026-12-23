@@ -163,7 +163,9 @@ const questions=()=>({
   page:'faq',
   title:'Sıkça sorulan sorular | GarantiKiram',
   description:'Kira sözleşmesi, kredi kartıyla kira ödemesi, GarantiKiram Hakedişi, depozito, sigorta ve emlakçı komisyonu hakkında sorular ve yanıtlar.',
-  groups:faq.map(([title,items])=>'<section class="faq"><h2>'+title+'</h2><div class="accordions">'+accordions(items.map(item=>[item.q,item.a]))+'</div></section>').join('')
+  pageScripts:['faq.js'],
+  topics:faq.map(([title],i)=>'<button type="button" data-topic="'+(i+1)+'" aria-pressed="false">'+title+'</button>').join(''),
+  groups:faq.map(([title,items],i)=>'<section class="faq" data-group="'+(i+1)+'"><h2>'+title+'</h2><div class="accordions">'+accordions(items.map(item=>[item.q,item.a]))+'</div></section>').join('')
 });
 
 const legalPage=item=>()=>({

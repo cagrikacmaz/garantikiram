@@ -2,5 +2,12 @@
     <div class="page-head">
       <h1>Sıkça sorulan sorular</h1>
     </div>
+    <div class="faq-tools" id="faq-tools" hidden>
+      <div class="field"><label for="faq-search">Sorularda arayın</label><input class="input" type="search" id="faq-search" autocomplete="off" placeholder="Örneğin depozito" aria-describedby="faq-count"></div>
+      <div class="chips" role="group" aria-label="Konu"><button type="button" data-topic="" aria-pressed="true">Tümü</button>{{topics}}</div>
+      <p class="fine" id="faq-count" role="status"></p>
+    </div>
+    <p class="notice" id="faq-none" hidden>Bu aramaya uygun soru bulamadık. Başka bir sözcük deneyin ya da sorunuzu <a class="text-link" href="{{root}}bize-ulasin/">bize yazın</a>.</p>
     <div class="faq-groups">{{groups}}</div>
+    <div class="join-card faq-more"><div><h2>Yanıtını bulamadınız mı?</h2><p>Sorunuzu yazın, size dönelim.</p></div><a class="btn" href="{{root}}bize-ulasin/">Bize Ulaşın</a></div>
   </section>

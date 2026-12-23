@@ -1,11 +1,19 @@
-  <article class="wrap block reading">
-    <div class="page-head">
-      <p class="crumb"><a href="{{root}}rehber/">Kira rehberi</a><span aria-hidden="true">/</span>{{type}}</p>
-      <h1>{{heading}}</h1>
-    </div>
-    <img src="{{root}}assets/{{image}}.webp" width="880" height="495" alt="">
-    <div class="prose">{{sections}}
-      <a class="btn" href="{{root}}{{linkHref}}">{{linkText}}</a>
+  <article>
+    <header class="band">
+      <div class="wrap article-head">
+        <div>
+          <p class="crumb"><a href="{{root}}rehber/">Kira rehberi</a><span aria-hidden="true">/</span>{{type}}</p>
+          <h1>{{heading}}</h1>
+          <p class="lead-text">{{lead}}</p>
+        </div>
+        <img src="{{root}}assets/{{image}}.webp" width="1440" height="810" alt="">
+      </div>
+    </header>
+    <div class="wrap block reading">
+      <aside>{{contents}}{{example}}</aside>
+      <div class="prose">{{sections}}
+        <a class="btn" href="{{root}}{{linkHref}}">{{linkText}}</a>
+      </div>
     </div>
   </article>
   <section class="guide">

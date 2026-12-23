@@ -22,7 +22,8 @@
   <link rel="icon" href="./assets/ikon.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="./assets/inter.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="./assets/kapi.webp">
-  <link rel="preload" as="image" href="./assets/konut.webp">
+  <link rel="preload" as="image" href="./assets/anahtarlik.webp">
+  <link rel="preload" as="image" href="./assets/anahtar-teslim.webp">
   <link rel="stylesheet" href="./style.css">
   <script src="./config.js" defer></script>
   <script src="./format.js" defer></script>
@@ -48,7 +49,8 @@
   <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   <symbol id="page" viewBox="0 0 24 24"><path d="M13.5 2.5H6.8a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10.4a2 2 0 0 0 2-2V8.2Zm0 0v5.7h5.7M8.5 12h7M8.5 16h5"/></symbol>
-  <symbol id="card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9.3h20M6.1 15h3.5"/></symbol>
+  <symbol id="takvim" viewBox="0 0 24 24"><path d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-12A1.5 1.5 0 0 1 5.5 5ZM4 9.5h16M8.5 3v4M15.5 3v4m-6.5 7.300 2.100 2.100 3.900-4"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9.3h20M6.1 15h3.5"/></symbol>
   <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8.1 3.2v6.3c0 4.5-3.1 8.1-8.1 10.5-5-2.4-8.1-6-8.1-10.5V5.2Z"/><path d="m8.5 11.5 2.4 2.4 4.8-5"/></symbol>
   <symbol id="bell" viewBox="0 0 24 24"><path d="M5.2 17.2h13.6c-1.4-1.6-1.9-3-1.9-6.4 0-3.4-2-5.6-4.9-5.6s-4.9 2.2-4.9 5.6c0 3.4-.5 4.8-1.9 6.4ZM10 20.2c.5.6 1.2.9 2 .9s1.5-.3 2-.9M12 5.2V3.2"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -91,7 +93,7 @@
 </header>
 <main id="icerik">
   <section class="hero" aria-label="GarantiKiram">
-    <div class="photo"><img src="./assets/kapi.webp" alt="Yeşil kapının kilidinde ev şeklinde deri anahtarlık" data-banner="kiraci emlakci" class="shown" fetchpriority="high"><img src="./assets/konut.webp" alt="Akşam saatlerinde aydınlık bir apartman" data-banner="evsahibi"></div>
+    <div class="photo"><img src="./assets/kapi.webp" alt="Yeşil kapının kilidinde ev şeklinde deri anahtarlık" data-banner="kiraci" class="shown" fetchpriority="high"><img src="./assets/anahtarlik.webp" alt="Yeşil duvardaki pirinç askıda yan yana beş ev anahtarı" data-banner="emlakci"><img src="./assets/anahtar-teslim.webp" alt="Yeşil kapının önünde evin anahtarını uzatan bir el" data-banner="evsahibi"></div>
     <div class="wrap lead">
       <div class="roles lead-roles" role="group" aria-label="Kiralama sürecindeki rolünüz">
         <button type="button" data-role="kiraci" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#anahtar"/></svg>Kiracıyım</button>
@@ -124,8 +126,10 @@
     </button>
    </div>
   </section>
-  <section class="wrap block" aria-label="GarantiKiram hakkında">
-    <p class="about" id="about" aria-live="polite">Ev tutarken depozito, ilk kira ve Emlakçı komisyonu hep aynı güne denk gelir. GarantiKiram’da hepsini kredi kartınızla, tek seferde ödersiniz. Kira sözleşmenizi de kendi ekranınızdan onaylarsınız. Sonrası kolay: Kiranız her ay sözleşmenizde yazan günde kartınızdan çekilir, Ev Sahibinizin hesabına geçer.</p>
+  <section class="wrap block" aria-label="GarantiKiram hakkında" id="about" aria-live="polite">
+    <div class="about" data-about="kiraci"><div><h2>Ev tutarken depozito, ilk kira ve Emlakçı komisyonu hep aynı güne denk gelir.</h2><ul><li><i><svg class="ic" aria-hidden="true"><use href="#card"/></svg></i><p>GarantiKiram’da hepsini <b>kredi kartınızla, tek seferde</b> ödersiniz.</p></li><li><i><svg class="ic" aria-hidden="true"><use href="#page"/></svg></i><p>Kira sözleşmenizi de <b>kendi ekranınızdan</b> onaylarsınız.</p></li><li><i><svg class="ic" aria-hidden="true"><use href="#takvim"/></svg></i><p>Sonrası kolay: Kiranız her ay <b>sözleşmenizde yazan günde</b> kartınızdan çekilir, Ev Sahibinizin hesabına geçer.</p></li></ul></div><div class="example-bg"><div class="about-cards"><div class="about-before"><svg class="ic" aria-hidden="true"><use href="#page"/></svg><span><strong>Sözleşme koşulları</strong><small>Koşullar onaylandı</small></span><svg class="ic" aria-hidden="true"><use href="#tick"/></svg></div><div class="sample"><div class="sample-title"><svg class="ic" aria-hidden="true"><use href="#card"/></svg><strong>İlk ödeme</strong><small>Örnek</small></div><div class="spec"><span>Depozito ve ilk kira</span><b>90.000,00 TRY</b></div><div class="spec"><span>Emlakçı komisyonu + KDV</span><b>36.000,00 TRY</b></div><div class="spec"><span>Hak Ediş + KDV</span><b>1.080,00 TRY</b></div><div class="spec"><span>Toplam</span><b>127.080,00 TRY</b></div><div class="stamp"><svg class="ic" aria-hidden="true"><use href="#tick"/></svg>Ödeme alındı</div></div></div></div></div>
+    <div class="about" data-about="emlakci" hidden><div><h2>Sözleşmeyi siz hazırlarsınız, Ev Sahibi ve Kiracı kendi ekranlarından onaylar.</h2><ul><li><i><svg class="ic" aria-hidden="true"><use href="#user"/></svg></i><p>Kimde beklediğini <b>tek bakışta</b> görürsünüz.</p></li><li><i><svg class="ic" aria-hidden="true"><use href="#card"/></svg></i><p>Komisyonunuz, Kiracının <b>ilk ödemesiyle birlikte</b> kartından alınır.</p></li><li><i><svg class="ic" aria-hidden="true"><use href="#page"/></svg></i><p>Faturanızı yüklersiniz, komisyonunuz hesabınıza geçer. <b>GarantiKiram komisyonunuzdan pay almaz.</b></p></li></ul></div><div class="example-bg"><div class="about-cards"><div class="about-before"><svg class="ic" aria-hidden="true"><use href="#page"/></svg><span><strong>Kira sözleşmesi</strong><small>Taraflar onayladı</small></span><svg class="ic" aria-hidden="true"><use href="#tick"/></svg></div><div class="sample"><div class="sample-title"><svg class="ic" aria-hidden="true"><use href="#card"/></svg><strong>Komisyon</strong><small>Örnek</small></div><div class="spec"><span>Komisyon</span><b>30.000,00 TRY</b></div><div class="spec"><span>KDV</span><b>6.000,00 TRY</b></div><div class="spec"><span>Hesabınıza geçen</span><b>36.000,00 TRY</b></div><div class="stamp"><svg class="ic" aria-hidden="true"><use href="#tick"/></svg>Fatura görüldü</div></div></div></div></div>
+    <div class="about" data-about="evsahibi" hidden><div><h2>GarantiKiram’da kira sözleşmenizi hazırlar, Kiracınızı davet edersiniz; o da kendi ekranından onaylar.</h2><ul><li><i><svg class="ic" aria-hidden="true"><use href="#card"/></svg></i><p>Kira her ay Kiracınızın kartından çekilir, <b>Garanti BBVA altyapısıyla IBAN’ınıza</b> aktarılır.</p></li><li><i><svg class="ic" aria-hidden="true"><use href="#bell"/></svg></i><p>Çekim yapılamazsa <b>ikinize de aynı anda</b> haber veririz.</p></li><li><i><svg class="ic" aria-hidden="true"><use href="#shield"/></svg></i><p><b>Kira Güvence ve Hukuki Koruma</b> sigortalarınız pakete dahildir.</p></li></ul></div><div class="example-bg"><div class="about-cards"><div class="about-before"><svg class="ic" aria-hidden="true"><use href="#user"/></svg><span><strong>Davetiye</strong><small>Kiracı onayladı</small></span><svg class="ic" aria-hidden="true"><use href="#tick"/></svg></div><div class="sample"><div class="sample-title"><svg class="ic" aria-hidden="true"><use href="#card"/></svg><strong>Aylık kira</strong><small>Örnek</small></div><div class="spec"><span>Kira</span><b>30.000,00 TRY</b></div><div class="spec"><span>Hak Ediş payınız</span><b>−360,00 TRY</b></div><div class="spec"><span>Hesabınıza geçen</span><b>29.640,00 TRY</b></div><div class="stamp"><svg class="ic" aria-hidden="true"><use href="#tick"/></svg>Kira aktarıldı</div></div></div></div></div>
   </section>
 </main>
 <footer>

@@ -13,22 +13,16 @@
   </section>
   <section class="wrap block how" id="nasil-calisir">
     <div class="section-head"><h2>Nasıl çalışır?</h2></div>
-    <div class="steps-layout">
-      <ol class="steps" id="steps">{{steps}}</ol>
-      <div class="example-bg">{{samples}}</div>
-    </div>
+    <ol class="deck" id="steps" role="list">{{steps}}</ol>
   </section>
-  <section class="wrap topics" aria-label="Merak edilenler">
-    <div class="topics-photo"><img src="{{root}}{{sideImage}}" loading="lazy" alt="{{sideAlt}}"></div>
-    <div class="topic-list">{{topics}}</div>
-  </section>
+  <section class="wrap topics" aria-label="Merak edilenler">{{topics}}</section>
   <section class="pricing" id="ucretler">
     <div class="wrap block">
-      <h2>{{exampleTitle}}</h2>
-      <div class="worked">
-        <p>{{exampleText}}</p>
-        {{exampleTable}}
-{{exampleAfter}}      </div>
+      <div class="worked{{exampleWide}}">
+        <div class="worked-text"><h2>{{exampleTitle}}</h2><p>{{exampleText}}</p>
+{{exampleAfter}}        </div>
+        <div class="paper-card">{{exampleTable}}</div>
+      </div>
       <h3 class="calculator-title">Ücret hesaplama</h3>
       <div class="calculator">
         <form id="fees" novalidate>
@@ -50,7 +44,8 @@
     </div>
   </section>
   <section class="wrap block">
-    <div class="join-card">
+    <div class="closing">
+      <div class="closing-photo">{{closingPhoto}}</div>
       <h2>{{joinTitle}}</h2>
       <a class="btn" href="{{root}}uye-ol/">{{join}}</a>
     </div>

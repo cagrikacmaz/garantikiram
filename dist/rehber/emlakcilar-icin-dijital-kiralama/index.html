@@ -47,7 +47,8 @@
   <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   <symbol id="page" viewBox="0 0 24 24"><path d="M13.5 2.5H6.8a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10.4a2 2 0 0 0 2-2V8.2Zm0 0v5.7h5.7M8.5 12h7M8.5 16h5"/></symbol>
-  <symbol id="card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9.3h20M6.1 15h3.5"/></symbol>
+  <symbol id="takvim" viewBox="0 0 24 24"><path d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-12A1.5 1.5 0 0 1 5.5 5ZM4 9.5h16M8.5 3v4M15.5 3v4m-6.5 7.300 2.100 2.100 3.900-4"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9.3h20M6.1 15h3.5"/></symbol>
   <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8.1 3.2v6.3c0 4.5-3.1 8.1-8.1 10.5-5-2.4-8.1-6-8.1-10.5V5.2Z"/><path d="m8.5 11.5 2.4 2.4 4.8-5"/></symbol>
   <symbol id="bell" viewBox="0 0 24 24"><path d="M5.2 17.2h13.6c-1.4-1.6-1.9-3-1.9-6.4 0-3.4-2-5.6-4.9-5.6s-4.9 2.2-4.9 5.6c0 3.4-.5 4.8-1.9 6.4ZM10 20.2c.5.6 1.2.9 2 .9s1.5-.3 2-.9M12 5.2V3.2"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -89,23 +90,31 @@
   </div>
 </header>
 <main id="icerik">
-  <article class="wrap block reading">
-    <div class="page-head">
-      <p class="crumb"><a href="../../rehber/">Kira rehberi</a><span aria-hidden="true">/</span>Emlakçı</p>
-      <h1>Emlakçılar için yetkiden komisyona kiralama süreci</h1>
-    </div>
-    <img src="../../assets/emlakcilar-icin-dijital-kiralama.webp" width="880" height="495" alt="">
-    <div class="prose">
-      <h2>Profil ve yetki</h2><p>Emlakçı profilinizi şirket bilgileriniz, yetki belgesi numaranız ve IBAN ile oluşturun. Taşınmazı portföyünüze ekleyin ve Ev Sahibinden kiralama yetkisi isteyin.</p>
-      <h2>Tek sözleşmede iki taraf</h2><p>Kira şartlarını girip Ev Sahibini ve Kiracıyı aynı sözleşmeye davet edin. Onay durumlarını panelinizden izleyin.</p>
-      <h2>Komisyon</h2><p>Komisyon en fazla bir aylık kira ve KDV’si kadar olabilir, tamamını Kiracı kartıyla öder. Faturanız doğrulanınca hesabınıza aktarılır. GarantiKiram komisyonunuzdan pay almaz.</p>
-      <a class="btn" href="../../emlakci/#ucretler">Komisyonunuzu hesaplayın</a>
+  <article>
+    <header class="band">
+      <div class="wrap article-head">
+        <div>
+          <p class="crumb"><a href="../../rehber/">Kira rehberi</a><span aria-hidden="true">/</span>Emlakçı</p>
+          <h1>Emlakçılar için yetkiden komisyona kiralama süreci</h1>
+          <p class="lead-text">Emlakçı kiralama yetkisini nasıl alır, sözleşmeyi nasıl başlatır, komisyonu ne zaman hesabına geçer?</p>
+        </div>
+        <img src="../../assets/emlakcilar-icin-dijital-kiralama.webp" width="1440" height="810" alt="">
+      </div>
+    </header>
+    <div class="wrap block reading">
+      <aside><div class="contents" role="navigation" aria-label="Bu yazıda"><strong>Bu yazıda</strong><a href="#profil-ve-yetki">Profil ve yetki</a><a href="#tek-sozlesmede-iki-taraf">Tek sözleşmede iki taraf</a><a href="#komisyon">Komisyon</a></div><div class="sample"><div class="sample-title"><svg class="ic" aria-hidden="true"><use href="#card"/></svg><strong>Komisyon</strong><small>Örnek</small></div><div class="spec"><span>Komisyon</span><b>30.000,00 TRY</b></div><div class="spec"><span>KDV</span><b>6.000,00 TRY</b></div><div class="spec"><span>Hesabınıza geçen</span><b>36.000,00 TRY</b></div><div class="stamp"><svg class="ic" aria-hidden="true"><use href="#tick"/></svg>Fatura görüldü</div></div></aside>
+      <div class="prose">
+      <h2 id="profil-ve-yetki">Profil ve yetki</h2><p>Emlakçı profilinizi şirket bilgileriniz, yetki belgesi numaranız ve IBAN ile oluşturun. Taşınmazı portföyünüze ekleyin ve Ev Sahibinden kiralama yetkisi isteyin.</p>
+      <h2 id="tek-sozlesmede-iki-taraf">Tek sözleşmede iki taraf</h2><p>Kira şartlarını girip Ev Sahibini ve Kiracıyı aynı sözleşmeye davet edin. Onay durumlarını panelinizden izleyin.</p>
+      <h2 id="komisyon">Komisyon</h2><p>Komisyon en fazla bir aylık kira ve KDV’si kadar olabilir, tamamını Kiracı kartıyla öder. Faturanız doğrulanınca hesabınıza aktarılır. GarantiKiram komisyonunuzdan pay almaz.</p>
+        <a class="btn" href="../../emlakci/#ucretler">Komisyonunuzu hesaplayın</a>
+      </div>
     </div>
   </article>
   <section class="guide">
     <div class="wrap block">
       <div class="section-head"><h2>Diğer yazılar</h2><a class="text-link" href="../../rehber/">Tüm yazılar</a></div>
-      <div class="articles"><a class="article" href="../../rehber/kirayi-kartla-odemek/"><picture><img loading="lazy" alt="" width="880" height="495" src="../../assets/kirayi-kartla-odemek.webp"></picture><span>Ödeme</span><strong>Kiranızı kredi kartıyla öderken ilk ay ne ödersiniz?</strong></a><a class="article" href="../../rehber/dijital-kira-sozlesmesi/"><picture><img loading="lazy" alt="" width="880" height="495" src="../../assets/e-kira-sozlesmesi-nedir.webp"></picture><span>Sözleşme</span><strong>Dijital kira sözleşmesi nasıl yapılır?</strong></a><a class="article" href="../../rehber/kira-guvence-sigortasi/"><picture><img loading="lazy" alt="" width="880" height="495" src="../../assets/kira-alacak-sigortasi-nedir.webp"></picture><span>Sigorta</span><strong>Kira Güvence Sigortası nedir?</strong></a></div>
+      <div class="articles"><a class="article" href="../../rehber/kirayi-kartla-odemek/"><picture><img loading="lazy" alt="" width="1440" height="810" src="../../assets/kirayi-kartla-odemek.webp"></picture><span>Ödeme</span><strong>Kiranızı kredi kartıyla öderken ilk ay ne ödersiniz?</strong></a><a class="article" href="../../rehber/dijital-kira-sozlesmesi/"><picture><img loading="lazy" alt="" width="1440" height="810" src="../../assets/e-kira-sozlesmesi-nedir.webp"></picture><span>Sözleşme</span><strong>Dijital kira sözleşmesi nasıl yapılır?</strong></a><a class="article" href="../../rehber/kira-guvence-sigortasi/"><picture><img loading="lazy" alt="" width="1440" height="810" src="../../assets/kira-alacak-sigortasi-nedir.webp"></picture><span>Sigorta</span><strong>Kira Güvence Sigortası nedir?</strong></a></div>
     </div>
   </section>
 </main>

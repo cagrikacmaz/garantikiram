@@ -30,13 +30,13 @@
         film:''
       },
       emlakci: {
-        banner:'assets/kapi.webp',
-        bannerAlt:'Yeşil kapının kilidinde ev şeklinde deri anahtarlık',
+        banner:'assets/anahtarlik.webp',
+        bannerAlt:'Yeşil duvardaki pirinç askıda yan yana beş ev anahtarı',
         film:''
       },
       evsahibi: {
-        banner:'assets/konut.webp',
-        bannerAlt:'Akşam saatlerinde aydınlık bir apartman',
+        banner:'assets/anahtar-teslim.webp',
+        bannerAlt:'Yeşil kapının önünde evin anahtarını uzatan bir el',
         film:''
       }
     },

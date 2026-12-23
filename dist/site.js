@@ -116,8 +116,8 @@ function setRole(id){
   reveal($('#story'));
   $$('[data-role-link]').forEach(a=>a.setAttribute('href',root+id+'/'));
   $('#join').textContent=data.join;
-  $('#about').textContent=data.about;
-  reveal($('#about'));
+  $$('[data-about]').forEach(part=>part.hidden=part.dataset.about!==id);
+  reveal($('[data-about="'+id+'"] .about-cards'));
 }
 
 // Interim page: carry the section the visitor asked for to the role page.
@@ -130,14 +130,11 @@ if(document.body.dataset.page==='how'){
   }
 }
 
-// Role page: steps with an example card.
-$$('#steps button').forEach((button,id,all)=>button.onclick=()=>{
-  all.forEach((b,j)=>{
-    b.setAttribute('aria-pressed',String(j===id));
-    $('#sample-'+j).hidden=j!==id;
-  });
-  reveal($('#sample-'+id));
-});
+// Role page: the number of the step on screen is filled in.
+const stepWatch=new IntersectionObserver(items=>{
+  for(const item of items)if(item.isIntersecting)$$('#steps .step-text').forEach(text=>text.classList.toggle('now',text===item.target));
+},{rootMargin:'-42% 0px -42% 0px'});
+$$('#steps .step-text').forEach(text=>stepWatch.observe(text));
 
 function formatMoney(input){
   const caret=input.selectionStart;

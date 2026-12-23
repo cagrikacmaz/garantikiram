@@ -1,8 +1,8 @@
 // Articles of the rental guide. Draft copy. Amounts in braces are worked out by fees.js. roles: the
-// role pages that list the article.
+// role pages that list the article. example: the role and the step whose example card stands next to it.
 (function (scope) {
   scope.guide = [
-    { slug:'kirayi-kartla-odemek', image:'kirayi-kartla-odemek', type:'Ödeme', roles:['kiraci'],
+    { slug:'kirayi-kartla-odemek', image:'kirayi-kartla-odemek', example:['kiraci',3], type:'Ödeme', roles:['kiraci'],
       title:'Kiranızı kredi kartıyla öderken ilk ay ne ödersiniz?',
       description:'İlk ödemede depozito, ilk kira, komisyon ve ücretler nasıl toplanır? {rent} kira için örnek hesap.',
       link:['Kendi tutarınızla hesaplayın','kiraci/#ucretler'],
@@ -11,7 +11,7 @@
         ['{rent} kira için örnek','Depozito 2 kira, komisyon bir aylık kira olsun ve hak edişi Kiracı ödesin. Depozito ve ilk kira {depositAndRent}, komisyon KDV ile {commissionTotal}, hak ediş KDV ile {service} olur. İlk ödeme toplam {firstPayment} tutar.'],
         ['İkinci aydan itibaren','Aynı örnekte her ay kartınızdan {monthlyPayment} çekilir. Bu tutar kira ile aylık hak edişten oluşur.']
       ] },
-    { slug:'dijital-kira-sozlesmesi', image:'e-kira-sozlesmesi-nedir', type:'Sözleşme', roles:['kiraci','evsahibi','emlakci'],
+    { slug:'dijital-kira-sozlesmesi', image:'e-kira-sozlesmesi-nedir', example:['evsahibi',1], type:'Sözleşme', roles:['kiraci','evsahibi','emlakci'],
       title:'Dijital kira sözleşmesi nasıl yapılır?',
       description:'GarantiKiram’da kira sözleşmesi nasıl hazırlanır, kim onaylar, barkod numarası ne zaman verilir?',
       link:['Adımları inceleyin','evsahibi/#nasil-calisir'],
@@ -29,7 +29,7 @@
         ['Primini kim öder?','Primini GarantiKiram öder. Ev Sahibinden ve Kiracıdan bu sigorta için ödeme alınmaz. Poliçeyi sigorta şirketi düzenler.'],
         ['Pakette başka hangi sigortalar var?','Ev Sahibi için Hukuki Koruma Sigortası, bireysel Kiracı için Kira Ödeyen Ferdi Kaza Sigortası da pakete dahildir. DASK ve Konut sigortası isteğe bağlıdır, GarantiKiramsigorta.com.tr üzerinden alınır.']
       ] },
-    { slug:'depozito-nasil-odenir', image:'kira-depozitosu-nasil-korunur', type:'Depozito', roles:['kiraci','evsahibi'],
+    { slug:'depozito-nasil-odenir', image:'kira-depozitosu-nasil-korunur', example:['kiraci',1], type:'Depozito', roles:['kiraci','evsahibi'],
       title:'Depozito nereye ödenir, nasıl iade edilir?',
       description:'Depozito en fazla ne kadar olabilir, kimin hesabına aktarılır, sözleşme bitince kim iade eder?',
       link:['Depozitoyla birlikte hesaplayın','kiraci/#ucretler'],
@@ -38,7 +38,7 @@
         ['Kimin hesabına geçer?','Kiracı depozitoyu ilk ödemede kartıyla öder. Tutar, “depozito” açıklamasıyla Ev Sahibinin kiranın yattığı hesabına aktarılır.'],
         ['Sözleşme sona erdiğinde','İade Kiracı ile Ev Sahibi arasındadır, GarantiKiram iadeye aracılık etmez. Sözleşmedeki demirbaş listesi, taşınmazın durumunu birlikte kontrol etmenizi kolaylaştırır.']
       ] },
-    { slug:'emlakcilar-icin-dijital-kiralama', image:'emlakcilar-icin-dijital-kiralama', type:'Emlakçı', roles:['emlakci'],
+    { slug:'emlakcilar-icin-dijital-kiralama', image:'emlakcilar-icin-dijital-kiralama', example:['emlakci',3], type:'Emlakçı', roles:['emlakci'],
       title:'Emlakçılar için yetkiden komisyona kiralama süreci',
       description:'Emlakçı kiralama yetkisini nasıl alır, sözleşmeyi nasıl başlatır, komisyonu ne zaman hesabına geçer?',
       link:['Komisyonunuzu hesaplayın','emlakci/#ucretler'],

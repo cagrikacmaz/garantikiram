@@ -73,7 +73,7 @@ const sections={
     const text=member.active==='emlakci'?contractTexts.cardsTextAgent:contractTexts.cardsText;
     const draw=cards=>{
       panelBody.innerHTML='<p class="panel-lead">'+text+'</p>'+(cards.length
-        ? '<ol class="card-list">'+cards.map((card,i)=>'<li><div>'+icon('card')+'<p><strong>'+escaped(card.name)+'</strong><small>•••• '+card.last+' · '+card.brand+' kredi kartı · Son kullanma '+card.until+'</small></p>'+(i?'<span class="order">'+(i+1)+'. sıra</span>':tag(['Varsayılan','done']))+'</div><div class="card-actions">'+(i?'<button class="text-link" data-first="'+card.id+'">Varsayılan yap</button>':'')+'<button class="text-link" data-rename="'+card.id+'">Adını değiştir</button><button class="text-link" data-remove="'+card.id+'">Sil</button></div></li>').join('')+'</ol>'
+        ? '<ol class="card-list">'+cards.map((card,i)=>'<li><div><span class="mini-card" aria-hidden="true"></span><p><strong>'+escaped(card.name)+'</strong><small>•••• '+card.last+' · '+card.brand+' kredi kartı · Son kullanma '+card.until+'</small></p>'+(i?'<span class="order">'+(i+1)+'. sıra</span>':tag(['Varsayılan','done']))+'</div><div class="card-actions">'+(i?'<button class="text-link" data-first="'+card.id+'">Varsayılan yap</button>':'')+'<button class="text-link" data-rename="'+card.id+'">Adını değiştir</button><button class="text-link" data-remove="'+card.id+'">Sil</button></div></li>').join('')+'</ol>'
         : emptyState(contractTexts.empty.cards))+'<p class="form-error" role="alert" hidden></p>'+linkButton('kart-ekle/','Kart ekle');
       const cardOf=id=>cards.find(item=>item.id===id);
       $$('[data-first]').forEach(button=>button.onclick=async()=>draw(await services.card.first(button.dataset.first)));

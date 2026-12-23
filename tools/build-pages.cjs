@@ -74,8 +74,42 @@ const banner=(root,id,extra='')=>{
 };
 // role: who the question is for, where the page does not say it.
 const accordions=(items,named)=>items.map(({q,a,role})=>'<details><summary>'+(named && role?'<span>'+fill(q)+'<small>'+roles[role].name+' için</small></span>':fill(q))+'</summary><p>'+fill(a)+'</p></details>').join('');
-const sections=items=>items.map(([title,text])=>'\n      <h2>'+fill(title)+'</h2><p>'+fill(text)+'</p>').join('');
-const articleCard=(root,item)=>'<a class="article" href="'+root+'rehber/'+item.slug+'/"><picture><img loading="lazy" alt="" width="880" height="495" src="'+root+'assets/'+item.image+'.webp"></picture><span>'+item.type+'</span><strong>'+fill(item.title)+'</strong></a>';
+const anchor=text=>plain(text).toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>'cgiosu'['çğıöşü'.indexOf(c)]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const sections=items=>items.map(([title,text])=>'\n      <h2 id="'+anchor(title)+'">'+fill(title)+'</h2><p>'+fill(text)+'</p>').join('');
+const contents=(name,items)=>'<div class="contents" role="navigation" aria-label="'+name+'"><strong>'+name+'</strong>'+items.map(([title])=>'<a href="#'+anchor(title)+'">'+fill(title)+'</a>').join('')+'</div>';
+const articleCard=(root,item,feature)=>'<a class="article'+(feature?' feature':'')+'" href="'+root+'rehber/'+item.slug+'/"><picture><img loading="lazy" alt="" width="1440" height="810" src="'+root+'assets/'+item.image+'.webp"></picture><span>'+item.type+'</span><strong>'+fill(item.title)+'</strong>'+(feature?'<small>'+fill(item.description)+'</small>':'')+'</a>';
+
+// The landing's section below the badges: what changes for this role, next to its example cards.
+const sample=([,,symbol,title,rows,result],extra='')=>'<div class="sample"'+extra+'><div class="sample-title">'+icon(symbol)+'<strong>'+title+'</strong><small>Örnek</small></div>'+rows.map(([key,value])=>'<div class="spec"><span>'+key+'</span><b>'+fill(value)+'</b></div>').join('')+'<div class="stamp">'+icon('tick')+result+'</div></div>';
+function aboutRole(id,shown){
+  const {about,steps}=roles[id], [,,symbol,title,,result]=steps[about.before];
+  return '\n    <div class="about" data-about="'+id+'"'+(shown?'':' hidden')+'>'+
+    '<div><h2>'+about.lead+'</h2><ul>'+about.points.map(([name,text])=>'<li><i>'+icon(name)+'</i><p>'+text+'</p></li>').join('')+'</ul></div>'+
+    '<div class="example-bg"><div class="about-cards"><div class="about-before">'+icon(symbol)+'<span><strong>'+title+'</strong><small>'+result+'</small></span>'+icon('tick')+'</div>'+sample(steps[about.step])+'</div></div></div>';
+}
+
+// Role pages: the four steps. Each step stands next to its own example card and the cards pile up
+// like papers while the page scrolls.
+const step=(entry,i)=>'<li class="step"><div class="step-text"><i>'+(i+1)+'</i><h3>'+entry[0]+'</h3><p>'+entry[1]+'</p></div>'+sample(entry,' style="--at:'+(i+1)+'"')+'</li>';
+
+// Role pages: small drawings for the topics. They repeat what the text says, so readers skip them.
+const line=(name,value='')=>'<div class="spec"><span>'+name+'</span><b>'+(value?fill(value):icon('tick'))+'</b></div>';
+const arts={
+  cards:()=>'<div class="pay-card back"></div><div class="pay-card"><i></i><span>•••• 4242</span></div>',
+  lines:()=>'<div class="art-paper">'+['Kira','Depozito','Emlakçı komisyonu','GarantiKiram Hak Edişi'].map(name=>line(name)).join('')+'<em>Ödemeyi Onayla</em></div>',
+  whole:()=>'<div class="art-sum"><span>Hesabınıza geçen<small>Örnek</small></span><strong>{commissionTotal}</strong><u><s></s></u><div class="spec"><span>GarantiKiram Hak Edişi</span><b>{none}</b></div></div>',
+  places:()=>'<div class="art-paper">'+[['Taşınmaz','Kadıköy / İstanbul'],['Kiralama yetkisi','Onaylandı'],['Kira sözleşmesi','Taraflar onayladı'],['Komisyon','{commissionTotal}']].map(row=>line(...row)).join('')+'</div>',
+  retries:()=>'<div class="art-days">'+[1,2,3].map(day=>'<div><span>'+day+'. gün</span><i>'+icon('card')+'</i><i>'+icon('card')+'</i></div>').join('')+'<div class="both">'+icon('bell')+'<span>Ev Sahibi</span><span>Kiracı</span></div></div>',
+  shares:()=>'<div class="art-parts"><div><b>Ev Sahibi</b></div><div><b>Ev Sahibi</b><s>Kiracı</s></div><div><s>Kiracı</s></div></div>',
+  deposit:()=>'<div class="art-sum"><span>Hesabınıza geçen<small>Örnek</small></span><strong>{deposit}</strong><div class="spec"><span>Açıklama</span><b>depozito</b></div></div>',
+  umbrella:root=>'<img loading="lazy" src="'+root+'assets/kira-alacak-sigortasi-nedir.webp" width="1440" height="810" alt="">',
+  handover:root=>'<img loading="lazy" src="'+root+config.roles.evsahibi.banner+'" width="1800" height="1200" alt="">',
+  door:root=>'<img loading="lazy" src="'+root+config.roles.kiraci.banner+'" width="1536" height="1024" alt="">'
+};
+const photos=['umbrella','handover','door'];
+const topic=root=>({id,title,text,art,size,dark,plain:bare})=>'<section class="topic'+(dark?' dark':'')+(bare?' bare':'')+(photos.includes(art)?' with-photo':'')+'" style="--size:'+size+'"'+(id?' id="'+id+'"':'')+'>'+
+  (art?'<div class="art art-'+art+'" aria-hidden="true">'+fill(arts[art](root))+'</div>':'')+
+  '<div class="topic-text"><h2>'+title+'</h2>'+text.map(words=>'<p>'+words+'</p>').join('')+'</div></section>';
 
 function home(root){
   const first=roleIds[0], role=roles[first];
@@ -96,7 +130,7 @@ function home(root){
     heroTitle:role.title[0]+'<br><span>'+role.title[1]+'</span>',
     heroStory:role.story,
     join:role.join,
-    about:role.about
+    about:roleIds.map(id=>aboutRole(id,id===first)).join('')
   };
 }
 
@@ -120,7 +154,6 @@ function rolePage(id){
     if(id!=='emlakci')fields+=choice('deposit','Depozito',deposits)+amount('deposit-amount','Depozito tutarı','').replace('class="field"','class="field" id="deposit-other" hidden')+choice('payer','GarantiKiram Hak Edişini kim ödeyecek?',payers);
     if(id==='kiraci')fields+='          <label class="checkline field"><span>Emlakçı var</span><input role="switch" type="checkbox" id="broker" checked></label>\n';
     if(id!=='evsahibi')fields+=amount('commission','Emlakçı komisyonu, KDV hariç','30.000').replace('class="field"','class="field" id="commission-line"').replace('<p class="field-error"','<small id="commission-hint">En fazla 1 aylık kira; daha düşük girilebilir.</small><p class="field-error"');
-    const side=roleIds.find(other=>config.roles[other].banner!==config.roles[id].banner)||id;
     return {
       content:'pages/role',
       page:'role',
@@ -134,11 +167,10 @@ function rolePage(id){
       heading:role.page.heading,
       intro:role.page.intro,
       join:role.join,
-      steps:role.steps.map(([title,text],i)=>'<li class="step"><button type="button" aria-controls="sample-'+i+'" aria-pressed="'+(i===0)+'"><i>'+(i+1)+'</i><span><strong>'+title+'</strong> '+text+'</span></button></li>').join(''),
-      samples:role.steps.map(([,,symbol,title,rows,result],i)=>'<div class="sample" id="sample-'+i+'"'+(i?' hidden':'')+'><div class="sample-title">'+icon(symbol)+'<strong>'+title+'</strong><small>Örnek</small></div>'+rows.map(([key,value])=>'<div class="spec"><span>'+key+'</span><b>'+fill(value)+'</b></div>').join('')+'<div class="stamp">'+icon('tick')+result+'</div></div>').join(''),
-      topics:role.topics.map(({id,title,text})=>'<section'+(id?' id="'+id+'"':'')+'><h2>'+title+'</h2>'+text.map(line=>'<p>'+line+'</p>').join('')+'</section>').join(''),
-      sideImage:config.roles[side].banner,
-      sideAlt:attr(config.roles[side].bannerAlt),
+      steps:role.steps.map(step).join(''),
+      topics:role.topics.map(topic(root)).join(''),
+      closingPhoto:banner(root,id,' loading="lazy"'),
+      exampleWide:role.example.head.length>2?' wide':'',
       exampleTitle:role.example.title,
       exampleText:fill(role.example.text),
       exampleTable:exampleTable(role.example),
@@ -156,7 +188,7 @@ const how=root=>({
   page:'how',
   title:'Nasıl çalışır? | GarantiKiram',
   description:'Kiracı, Emlakçı ya da Ev Sahibi: rolünüzü seçin, GarantiKiram’ın adımlarını ve ücretlerini kendi açınızdan görün.',
-  roleCards:roleIds.map(id=>'<a class="role-card" data-role-card href="'+root+id+'/">'+icon(roles[id].icon)+'<strong>'+roles[id].name+' için</strong><span>'+roles[id].card+'</span>'+icon('ileri')+'</a>').join('')
+  roleCards:roleIds.map(id=>'<a class="role-card" data-role-card href="'+root+id+'/"><picture>'+banner(root,id)+'</picture><strong>'+roles[id].name+' için</strong><span>'+roles[id].card+'</span>'+icon('ileri')+'</a>').join('')
 });
 
 const guideIndex=root=>({
@@ -164,7 +196,8 @@ const guideIndex=root=>({
   page:'guide',
   title:'Kira rehberi | GarantiKiram',
   description:'Kirayı kredi kartıyla ödeme, dijital kira sözleşmesi, depozito, Kira Güvence Sigortası ve emlakçı komisyonu hakkında kısa yazılar.',
-  articles:guide.map(item=>articleCard(root,item)).join('')
+  feature:articleCard(root,guide[0],true),
+  articles:guide.slice(1).map(item=>articleCard(root,item)).join('')
 });
 
 const article=item=>root=>({
@@ -187,6 +220,9 @@ const article=item=>root=>({
   }),
   heading:fill(item.title),
   image:item.image,
+  lead:fill(item.description),
+  contents:contents('Bu yazıda',item.sections),
+  example:item.example?sample(roles[item.example[0]].steps[item.example[1]]):'',
   sections:sections(item.sections),
   linkText:item.link[0],
   linkHref:item.link[1],
@@ -215,6 +251,7 @@ const legalPage=item=>()=>({
   description:item.description,
   heading:item.title,
   note:item.note,
+  contents:contents('Bu metinde',item.sections),
   sections:(item.intro?'<p>'+item.intro+'</p>':'')+sections(item.sections)
 });
 

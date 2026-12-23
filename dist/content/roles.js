@@ -8,7 +8,16 @@
       // Landing
       title:['Kirayı kredi kartıyla ödemek mi?','Evet, oluyor.'],
       story:'Depozito, ilk kira, aylık kira… Hepsi kartınızdan, tek yerden.',
-      about:'Ev tutarken depozito, ilk kira ve Emlakçı komisyonu hep aynı güne denk gelir. GarantiKiram’da hepsini kredi kartınızla, tek seferde ödersiniz. Kira sözleşmenizi de kendi ekranınızdan onaylarsınız. Sonrası kolay: Kiranız her ay sözleşmenizde yazan günde kartınızdan çekilir, Ev Sahibinizin hesabına geçer.',
+      about:{
+        lead:'Ev tutarken depozito, ilk kira ve Emlakçı komisyonu hep aynı güne denk gelir.',
+        points:[
+          ['card','GarantiKiram’da hepsini <b>kredi kartınızla, tek seferde</b> ödersiniz.'],
+          ['page','Kira sözleşmenizi de <b>kendi ekranınızdan</b> onaylarsınız.'],
+          ['takvim','Sonrası kolay: Kiranız her ay <b>sözleşmenizde yazan günde</b> kartınızdan çekilir, Ev Sahibinizin hesabına geçer.']
+        ],
+        // The example cards: the step before, in one line, and the step with the amounts.
+        before:1, step:3
+      },
       join:'Hemen Başla',
       card:'Depozitoyu, komisyonu ve kirayı kredi kartıyla ödemek isteyenler için.',
       // Role page
@@ -29,11 +38,11 @@
           'card','İlk ödeme',[['Depozito ve ilk kira','{depositAndRent}'],['Emlakçı komisyonu + KDV','{commissionTotal}'],['Hak Ediş + KDV','{service}'],['Toplam','{firstPayment}']],'Ödeme alındı']
       ],
       topics:[
-        {title:'Hangi kartla ödeyebilirsiniz?',
+        {title:'Hangi kartla ödeyebilirsiniz?', art:'cards', size:5, dark:true,
           text:['Bankası fark etmez; adınıza düzenlenmiş bir kredi kartı yeterli. Ek kartınızı da kullanabilirsiniz.']},
-        {title:'Sürpriz yok: Ne ödeyeceğinizi baştan görürsünüz.',
+        {title:'Sürpriz yok: Ne ödeyeceğinizi baştan görürsünüz.', art:'lines', size:7,
           text:['Kira, depozito, varsa Emlakçı komisyonu ve GarantiKiram’ın hizmet bedeli (Hak Ediş), ödemeden önce satır satır önünüze gelir. Siz “Ödemeyi Onayla” demeden kartınızdan çekim yapılmaz. O ana kadar hiçbir ücret ödemeden vazgeçebilirsiniz.']},
-        {id:'sozlesme-tasima', title:'Zaten kirada mı oturuyorsunuz?',
+        {id:'sozlesme-tasima', title:'Zaten kirada mı oturuyorsunuz?', art:'handover', size:12,
           text:['Ev değiştirmeniz gerekmez. Mevcut kira sözleşmenizi GarantiKiram’a taşıyabilirsiniz: Siz ya da Ev Sahibiniz başlatır, diğeriniz onaylar. İlk kiranız onay anında değil, sözleşmenizdeki kira ödeme gününde kartınızdan çekilir. Yeniden depozito ya da Emlakçı komisyonu ödemezsiniz.']}
       ],
       example:{
@@ -59,7 +68,15 @@
       // Landing
       title:['Evi siz kiralayın,','komisyonun peşinden koşmayın.'],
       story:'Ev Sahibi ile Kiracıyı aynı sözleşmede buluşturun, komisyonunuz kartla tahsil edilsin.',
-      about:'Sözleşmeyi siz hazırlarsınız, Ev Sahibi ve Kiracı kendi ekranlarından onaylar. Kimde beklediğini tek bakışta görürsünüz. Komisyonunuz, Kiracının ilk ödemesiyle birlikte kartından alınır. Faturanızı yüklersiniz, komisyonunuz hesabınıza geçer. GarantiKiram komisyonunuzdan pay almaz.',
+      about:{
+        lead:'Sözleşmeyi siz hazırlarsınız, Ev Sahibi ve Kiracı kendi ekranlarından onaylar.',
+        points:[
+          ['user','Kimde beklediğini <b>tek bakışta</b> görürsünüz.'],
+          ['card','Komisyonunuz, Kiracının <b>ilk ödemesiyle birlikte</b> kartından alınır.'],
+          ['page','Faturanızı yüklersiniz, komisyonunuz hesabınıza geçer. <b>GarantiKiram komisyonunuzdan pay almaz.</b>']
+        ],
+        before:2, step:3
+      },
       join:'Emlakçı Olarak Üye Olun',
       card:'Kira sözleşmesini başlatıp komisyonunu tek panelden izlemek isteyenler için.',
       // Role page
@@ -80,9 +97,9 @@
           'card','Komisyon',[['Komisyon','{commission}'],['KDV','{commissionVat}'],['Hesabınıza geçen','{commissionTotal}']],'Fatura görüldü']
       ],
       topics:[
-        {title:'Komisyonunuz size kalır.',
+        {title:'Komisyonunuz size kalır.', art:'whole', size:5, dark:true,
           text:['GarantiKiram, Emlakçı komisyonundan Hak Ediş almaz. Komisyonu Kiracı öder ve tutarını ödeme öncesinde ayrı satırda görür.']},
-        {title:'Hangi ev, hangi sözleşme, hangi komisyon?',
+        {title:'Hangi ev, hangi sözleşme, hangi komisyon?', art:'places', size:7,
           text:['Aramakla uğraşmazsınız. Portföyünüz, yetkileriniz, sözleşmeleriniz ve komisyonlarınız aynı yerde durur.']}
       ],
       example:{
@@ -105,7 +122,15 @@
       // Landing
       title:['“Kira yattı mı?”','diye sormaya son.'],
       story:'Kira, Kiracınızın kartından çekilsin, hesabınıza geçsin. Siz ekrandan bakın, yeter.',
-      about:'GarantiKiram’da kira sözleşmenizi hazırlar, Kiracınızı davet edersiniz; o da kendi ekranından onaylar. Kira her ay Kiracınızın kartından çekilir, Garanti BBVA altyapısıyla IBAN’ınıza aktarılır. Çekim yapılamazsa ikinize de aynı anda haber veririz. Kira Güvence ve Hukuki Koruma sigortalarınız pakete dahildir.',
+      about:{
+        lead:'GarantiKiram’da kira sözleşmenizi hazırlar, Kiracınızı davet edersiniz; o da kendi ekranından onaylar.',
+        points:[
+          ['card','Kira her ay Kiracınızın kartından çekilir, <b>Garanti BBVA altyapısıyla IBAN’ınıza</b> aktarılır.'],
+          ['bell','Çekim yapılamazsa <b>ikinize de aynı anda</b> haber veririz.'],
+          ['shield','<b>Kira Güvence ve Hukuki Koruma</b> sigortalarınız pakete dahildir.']
+        ],
+        before:2, step:3
+      },
       join:'Evinizi Ekleyin',
       card:'Kirasını her ay banka hesabına almak isteyenler için.',
       // Role page
@@ -126,18 +151,18 @@
           'card','Aylık kira',[['Kira','{rent}'],['Hak Ediş payınız','{ownerMonthlyService}'],['Hesabınıza geçen','{ownerMonthlyRent}']],'Kira aktarıldı']
       ],
       topics:[
-        {id:'kira-guvence', title:'İçiniz daha da rahat olsun: Kira Güvence Sigortası',
+        {id:'kira-guvence', title:'İçiniz daha da rahat olsun: Kira Güvence Sigortası', art:'umbrella', size:5,
           text:['Kiracınız kirayı ödemezse devreye giren bir sigorta. Pakete dahildir, primini GarantiKiram öder. Poliçeyi sigorta şirketi düzenler.']},
-        {title:'Kira ödenmezse ne olur?',
+        {title:'Kira ödenmezse ne olur?', art:'retries', size:7,
           text:['Önce biz deneriz: Çekim 3 gün boyunca, günde 2 kez tekrarlanır. Size de Kiracınıza da aynı anda haber veririz.',
             'Kira yine ödenmezse Kiracınıza hatırlatma göndeririz. Bundan sonrası için ihtarı noterden siz gönderirsiniz. Kira Güvence Sigortanız varsa ve ikinci kira da ödenmediyse ikinci ihtarın ardından tahliye davası açar, hasar ihbarını sigorta şirketine yaparsınız. Şirket onay verirse ödenmeyen kiraları poliçe şartlarına göre size öder.']},
-        {title:'Tahliye davasının masrafını kim karşılar?',
+        {title:'Tahliye davasının masrafını kim karşılar?', size:12, plain:true,
           text:['İhtar ve dava süreci Ev Sahibine aittir; masrafları GarantiKiram hizmetine dahil değildir. GarantiKiram ihtar göndermez, davaya taraf olmaz. Hangi ayın ödendiğini, hangisinin geciktiğini ise Kira Ödemelerim sayfasında hazır bulursunuz.']},
-        {title:'GarantiKiram Hak Edişini kim öder?',
+        {title:'GarantiKiram Hak Edişini kim öder?', art:'shares', size:7,
           text:['Hak Ediş, GarantiKiram’ın hizmet bedelidir. Siz, Kiracınız ya da yarı yarıya ikiniz ödeyebilirsiniz; sözleşmeyi hazırlarken seçersiniz. Sizin payınız varsa kiradan düşülür, kalanı hesabınıza geçer. Kart eklemeniz gerekmez.']},
-        {title:'Depozito kimde kalır?',
+        {title:'Depozito kimde kalır?', size:5, dark:true, art:'deposit',
           text:['Sizde. Depozito, “depozito” açıklamasıyla hesabınıza aktarılır. Kanuna uygun şekilde saklamak ve kira bittiğinde iade etmek sizin sorumluluğunuzdadır.']},
-        {id:'sozlesme-tasima', title:'Kiracınız zaten evde mi?',
+        {id:'sozlesme-tasima', title:'Kiracınız zaten evde mi?', art:'door', size:12,
           text:['Yeni sözleşme yapmanız gerekmez. Mevcut kira sözleşmenizi GarantiKiram’a siz de Kiracınız da taşıyabilir: Biri başlatır, diğeri bilgileri kontrol eder; onaylar, düzeltme ister ya da reddeder. İlk kira onay anında değil, sözleşmedeki kira ödeme gününde Kiracınızın kartından çekilir. Yeniden depozito ya da Emlakçı komisyonu alınmaz.']}
       ],
       example:{

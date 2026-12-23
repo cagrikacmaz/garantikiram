@@ -21,6 +21,7 @@ jobs:
           node-version: 22
       - run: node tests/fees.test.cjs
       - run: node tests/services.test.cjs
+      - run: node tests/contracts.test.cjs
       - run: node tools/build-pages.cjs --check
       - run: node tests/links.test.cjs
       - run: node tests/terms.test.cjs

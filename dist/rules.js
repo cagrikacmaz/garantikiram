@@ -52,6 +52,11 @@
     maskedPhone: number => number.slice(0,4) + ' *** ** ' + number.slice(-2),
     maskedEmail: address => address.replace(/^(.{1,2})[^@]*/,'$1***'),
     maskedNationalId: number => number.slice(0,2) + '*******' + number.slice(-2),
+    // Hikmet Aydın: H. A*****
+    maskedName: name => {
+      const words = name.trim().split(/\s+/);
+      return words[0][0] + '. ' + (words.length > 1 ? words.at(-1)[0] : '') + '*****';
+    },
     date: iso => iso.split('-').reverse().join('.')
   };
 })(typeof window !== 'undefined' ? window.GK : module.exports);

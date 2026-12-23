@@ -1,6 +1,6 @@
 // Messages of the system. The first group is word for word from the product requirements and
 // changes only with them. The second group covers what they leave open and waits for the client.
-// The names of the first and second group are also the error codes of services/mock.js.
+// The names of the first and second group are also the error codes of the files in services/.
 (function (scope) {
   scope.messages = {
     depositTooHigh:'Depozito en fazla 3 aylık kira tutarı kadar olabilir.',
@@ -23,6 +23,25 @@
     cardQuestion:'GarantiKiram sadece kredi kartı sahiplerine hizmet vermektedir. Kredi kartınız var mı?',
     cardOffer:'Garanti BBVA’nın size kredi kartı teklifinde bulunmasını ister misiniz?',
     cardLater:'Şimdilik devam edebilirsiniz. Kira ödemesi için ödeme adımında adınıza düzenlenmiş bir kredi kartı tanımlamanız gerekecek.',
+    payerNeeded:'GarantiKiram Hakedişini kimin ödeyeceğini seçmeden devam edemezsiniz.',
+    agentNotListed:'Bu emlakçı listemizde yok, lütfen bilgilerini giriniz.',
+    oneRole:'Bir kira sözleşmesinde tek bir profil (Ev Sahibi, Kiracı, Emlakçı) üzerinden işlem yapabilirsiniz; aynı kişi / kuruma ikinci bir profil tanımlanamaz.',
+    depositApproval:'Depozito Onay Metni’ni okuyup kabul etmeden kira sözleşmesi oluşturulamaz.',
+    depositApprovalInvited:'Depozito Onay Metni’ni okuyup kabul edin.',
+    shareApproval:'Sözleşme ve Hakediş Onay Formundaki tüm kutuları onaylayın.',
+    codeInvite:'Davet kodunu kontrol edip tekrar deneyiniz.',
+    inviteExpired:'Bu davet bağlantısı için geçerli süre dolmuştur. Lütfen yeni davetiye isteyiniz.',
+    correctionLimit:'Lütfen GarantiKiram Danışma Hattını arayınız.',
+    cardAdded:'Kartınız eklendi.',
+    cardUnusable:'Bu kart kullanılamıyor. Lütfen başka bir kart tanımlayın.',
+    cardOwner:'Yalnızca adınıza düzenlenmiş kartları kaydedebilirsiniz.',
+    cardUnverified:'Bu kart doğrulanamıyor. Başka bir kart deneyin.',
+    cardKnown:'Bu kart zaten kayıtlı.',
+    cardRemove:'Bu kartı silmek istediğinize emin misiniz?',
+    cardInUse:'Bu kart devam eden ödemeleriniz için kullanılıyor. Silmeden önce başka bir kart ekleyip varsayılan yapınız.',
+    paymentFailed:'Ödemeniz alınamamıştır. Lütfen başka bir kart ile tekrar deneyiniz.',
+    paid:'Ödemeniz başarı ile tamamlanmıştır. Kira sözleşmeniz mail adresinize iletilmiştir ve ek olarak HESABIM sayfasındaki Kira Sözleşmelerim başlığı altına kaydedilmiştir.',
+    paidPhoneOnly:'Ödemeniz başarı ile tamamlanmıştır. Kira sözleşmeniz HESABIM sayfasındaki Kira Sözleşmelerim başlığı altına kaydedilmiştir. E-posta adresinizi eklerseniz sözleşmenizi ayrıca e-posta adresinize de gönderebiliriz.',
 
     // Draft
     signInLocked:'Şifre 5 kez hatalı girildi. Yeni şifre belirleyin ya da en az 15 dakika sonra tekrar deneyin.',
@@ -40,6 +59,21 @@
     ibanInvalid:'Geçersiz IBAN. TR ile başlayan 26 haneyi kontrol edip yeniden yazın.',
     ibanName:'IBAN Bilgileri Eşleşmiyor. Hesap adınıza kayıtlı olmalı. Başka bir IBAN yazıp tekrar deneyin.',
     ibanVerified:'IBAN Doğrulandı',
+    contractGone:'Bu kayıt bulunamadı. Hesabım sayfasından yeniden deneyin.',
+    contractMoved:'Sözleşmenin durumu değişti. Sayfayı yenileyip son haline bakın.',
+    contractMissing:'Sözleşmede eksik bilgi var. Eksik adımı tamamlayın.',
+    contractRunning:'Bu taşınmaz için başka bir sözleşme süreci var. Önce onu sonuçlandırın.',
+    withdrawalApproval:'Devam etmek için çekilme kısıtını okuyup kutuyu işaretleyin.',
+    inviteChannel:'Her taraf için en az bir gönderim yolu seçin.',
+    inviteProfile:'Onay vermek için bu roldeki profilinizi tamamlayın.',
+    correctionToday:'Bir günde en fazla bir düzeltme isteyebilirsiniz. Yarın tekrar deneyin.',
+    correctionWeek:'Bir haftada en fazla 3 düzeltme isteyebilirsiniz. Daha sonra tekrar deneyin.',
+    correctionSame:'Sözleşmedekinden farklı bir değer yazın.',
+    commissionTooHigh:'Komisyon en fazla bir aylık kira olabilir.',
+    propertyKnown:'Bu taşınmaz listenizde zaten var.',
+    propertyUnknown:'Bu taşınmaz Mülklerim listenizde yok. Önce mülkünüzü ekleyin.',
+    agentNotMember:'Bu emlakçının GarantiKiram’da Emlakçı profili henüz yok. Üye olduğunda yetki verebilirsiniz.',
+    cardSampleOnly:'Bu bir önizlemedir ve yalnızca örnek kartlar kabul edilir. “Örnek kartı kullan” düğmesine dokunun.',
 
     firstName:'Adınızı yazın.',
     lastName:'Soyadınızı yazın.',
@@ -66,6 +100,22 @@
     reach:'Size dönebilmemiz için cep telefonu ya da e-posta yazın.',
     role:'Rolünüzü seçin.',
     topic:'Bir konu seçin.',
-    messageEmpty:'Mesajınızı yazın.'
+    messageEmpty:'Mesajınızı yazın.',
+    partyName:'Ad ve soyadını yazın.',
+    partyCompany:'Şirket unvanını yazın.',
+    partyReach:'Davetiyeyi gönderebilmemiz için cep telefonu ya da e-posta yazın.',
+    partyPhone:'Cep telefonunu 05 ile başlayan 11 hane olarak yazın.',
+    partyEmail:'E-posta adresini ornek@eposta.com biçiminde yazın.',
+    property:'Bir taşınmaz seçin.',
+    agent:'Listeden bir emlakçı seçin ya da yeni emlakçı ekleyin.',
+    startDate:'Başlangıç tarihini bugün ya da sonrası olarak seçin.',
+    rent:'Aylık kira tutarını yazın.',
+    payday:'Ödeme gününü seçin.',
+    depositAmount:'Depozito tutarını yazın.',
+    commission:'Komisyon tutarını yazın.',
+    cardHolder:'Kartın üzerindeki adı ve soyadı yazın.',
+    cardNumber:'Kart numarasını 16 hane olarak yazın.',
+    cardUntil:'Son kullanma tarihini ay ve yıl olarak yazın.',
+    cardCode:'Kartın arkasındaki 3 haneli kodu yazın.'
   };
 })(typeof window !== 'undefined' ? window.GK : module.exports);

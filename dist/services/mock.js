@@ -1,11 +1,12 @@
 // Stand-in for every service the site will talk to: membership, codes by SMS and e-mail, Garanti
-// BBVA, Google and Apple sign-in, e-Devlet, UAVT addresses and the IBAN check. The pages only call
-// window.GK.services, so the real site replaces this one file. Every function returns a promise.
+// BBVA, Google and Apple sign-in, e-Devlet, UAVT addresses and the IBAN check. Rental contracts,
+// cards and payments are in contracts.js, next to this file. The pages only call window.GK.services,
+// so the real site replaces this folder. Every function returns a promise.
 // A failed call throws a ServiceError; its code is a key of content/messages.js.
 //
 // Everything stays in this browser, under one localStorage key. Nothing is sent anywhere.
 (function (scope, {config, rules, show, demoData}) {
-  const KEY = 'gk-demo', VERSION = 1;
+  const KEY = 'gk-demo', VERSION = 2;
   const SECOND = 1000, MINUTE = 60 * SECOND;
   const CODE = {life:180 * SECOND, resend:60 * SECOND, attempts:3, sends:5};
   const LOCK = {after:5, warnAt:3, time:15 * MINUTE};
@@ -24,9 +25,16 @@
 
   // Storage
   const copy = value => JSON.parse(JSON.stringify(value));
+  const inDays = days => new Date(Date.now() + days * 24 * 60 * MINUTE).toISOString();
   const fresh = () => ({
-    version:VERSION, session:null, code:null, reset:null, message:null, tries:{}, failing:false,
-    members:config.flags.demoHelpers ? copy(demoData.members).map(member => ({links:{},marketing:{},approvals:[],...member,password:fingerprint(demoData.password)})) : []
+    version:VERSION, session:null, code:null, reset:null, message:null, tries:{}, failing:false, access:[],
+    ...(config.flags.demoHelpers
+      ? {
+          members:copy(demoData.members).map(member => ({links:{},marketing:{},approvals:[],cards:[],...member,password:fingerprint(demoData.password)})),
+          contracts:copy(demoData.contracts(inDays)),
+          notices:copy(demoData.notices(inDays))
+        }
+      : {members:[],contracts:[],notices:[]})
   });
   function read() {
     let data = null;
@@ -36,12 +44,19 @@
   function write(data) {
     try { localStorage.setItem(KEY,JSON.stringify(data)); } catch { fail('storageOff'); }
   }
-  // A call waits like a request would, then reads, works and writes back, also when it fails.
+  // Reads, works and writes back, also when the work fails.
+  const upkeep = [];
+  function run(work,input) {
+    const data = read();
+    for (const task of upkeep) task(data);
+    try { return work(data,...input); } finally { write(data); }
+  }
+  // A call waits like a request would. A look is what a page asks for while it opens.
   const call = work => async (...input) => {
     await new Promise(done => setTimeout(done,typeof window === 'undefined' ? 0 : 350));
-    const data = read();
-    try { return work(data,...input); } finally { write(data); }
+    return run(work,input);
   };
+  const look = work => async (...input) => run(work,input);
   // Enough to compare two passwords. The typed password is not kept.
   function fingerprint(text) {
     let sum = 0;
@@ -69,17 +84,20 @@
   const signedIn = data => data.members.find(member => member.id === data.session) || fail('signedOut');
   const newId = () => 'uye-' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
   const stamp = ids => ids.map(id => ({id,at:new Date().toISOString()}));
-  function progress(member) {
+  function progress(data,member) {
     const [joined,chosen,complete,paid] = config.profileProgress;
     const profiles = Object.values(member.profiles);
-    if (member.paid) return paid;
+    if (data.contracts.some(({payment,parties}) => payment && Object.values(parties).some(party => party?.member === member.id))) return paid;
     if (profiles.some(profile => profile.complete)) return complete;
     return profiles.length ? chosen : joined;
   }
-  // What the pages see of a member.
-  function publicView(member) {
+  // The profile the member works with. The last chosen one, unless only another one is finished.
+  const activeRole = member => member.profiles[member.role]?.complete ? member.role : TYPES.find(type => member.profiles[type]?.complete) || member.role;
+  // What the pages see of a member. contracts.js adds where the member stands with the contracts.
+  const summary = {of:null};
+  function publicView(data,member) {
     const {password, ...rest} = copy(member);
-    return {...rest,hasPassword:password !== null,progress:progress(member)};
+    return {...rest,hasPassword:password !== null,progress:progress(data,member),active:activeRole(member),rentals:summary.of?.(data,member) || null};
   }
 
   // Codes
@@ -116,8 +134,9 @@
     // The signed-in member, or null. Does not wait: every page asks for it.
     async current() {
       const data = read();
+      for (const task of upkeep) task(data);
       const found = data.members.find(item => item.id === data.session);
-      return found ? publicView(found) : null;
+      return found ? publicView(data,found) : null;
     },
     // form: firstName, lastName, channel, value, password, marketing, role, approvals
     signUp:call((data,{password,...form}) => sendCode(data,'signUp',form,{form:{...form,password:fingerprint(password)}})),
@@ -129,7 +148,7 @@
         id:newId(), firstName:form.firstName, lastName:form.lastName, role:form.role, password:form.password,
         phone:null, email:null, [form.channel]:{value:form.value,verified:true},
         links:{}, marketing:{[form.channel]:form.marketing}, approvals:stamp(form.approvals),
-        card:null, customer:null, identity:null, address:null, profiles:{}
+        card:null, cards:[], customer:null, identity:null, address:null, profiles:{}
       });
       return {existing:false,channel:form.channel};
     }),
@@ -144,7 +163,7 @@
     }),
     confirmSignIn:call((data,typed) => {
       data.session = useCode(data,'signIn',typed).member;
-      return publicView(signedIn(data));
+      return publicView(data,signedIn(data));
     }),
     resendCode:call(data => {
       const {purpose,channel,value,sent,attempts,...details} = data.code || fail('codeExpired');
@@ -179,7 +198,14 @@
       const current = signedIn(data);
       current.card = hasCard ? 'yes' : wantsOffer ? 'applied' : 'waiting';
       if (current.card === 'applied') current.lead = 'LD-' + Date.now().toString(36).toUpperCase();
-      return publicView(current);
+      return publicView(data,current);
+    }),
+    // Marketing messages only. choices: phone and email, true or false.
+    setMarketing:call((data,choices) => {
+      const current = signedIn(data);
+      Object.assign(current.marketing,choices);
+      current.marketingAt = new Date(Date.now()).toISOString();
+      return publicView(data,current);
     }),
     // The channel that was not used for membership.
     addContact:call((data,contact) => {
@@ -192,7 +218,7 @@
       const {channel,value} = useCode(data,'contact',typed);
       const current = signedIn(data);
       current[channel] = {value,verified:true};
-      return publicView(current);
+      return publicView(data,current);
     })
   };
 
@@ -204,7 +230,7 @@
       const linked = data.members.find(item => item.links[name] === given.subject);
       if (linked) {
         data.session = linked.id;
-        return {status:'signedIn',member:publicView(linked)};
+        return {status:'signedIn',member:publicView(data,linked)};
       }
       const owner = findBy(data,{channel:'email',value:given.email}) || (given.phone && findBy(data,{channel:'phone',value:given.phone}));
       data.connecting = {name,account,member:owner ? owner.id : null};
@@ -219,14 +245,14 @@
       found.links[name] = given.subject;
       data.session = found.id;
       data.connecting = null;
-      return publicView(found);
+      return publicView(data,found);
     }),
     // Without a password there would be no way left to sign in.
     disconnect:call((data,name) => {
       const current = signedIn(data);
       if (current.password === null) fail('passwordFirst');
       delete current.links[name];
-      return publicView(current);
+      return publicView(data,current);
     }),
     signUp:call((data,{firstName,lastName,marketing,approvals,role}) => {
       const {name,account} = data.connecting || fail('connection');
@@ -237,14 +263,14 @@
         email:{value:given.email,verified:true},
         links:{[name]:given.subject}, marketing, approvals:stamp(approvals),
         // The bank also tells whether there is a credit card.
-        card:bank ? 'yes' : null, customer:bank ? true : null,
+        card:bank ? 'yes' : null, cards:[], customer:bank ? true : null,
         identity:bank ? {nationalId:given.nationalId,birthDate:given.birthDate,gender:null,source:'garanti'} : null,
         address:null, profiles:{}
       };
       data.members.push(created);
       data.session = created.id;
       data.connecting = null;
-      return publicView(created);
+      return publicView(data,created);
     })
   };
 
@@ -288,13 +314,20 @@
       if (current.profiles[type]?.complete) fail('profileExists');
       current.profiles[type] ||= {complete:false};
       current.role = type;
-      return publicView(current);
+      return publicView(data,current);
+    }),
+    // Goes on with another finished profile.
+    use:call((data,type) => {
+      const current = signedIn(data);
+      if (!current.profiles[type]?.complete) fail('choose');
+      current.role = type;
+      return publicView(data,current);
     }),
     // Keeps the answers of one step, so an unfinished profile can be continued.
     save:call((data,type,fields) => {
       const current = signedIn(data);
       for (const [name,value] of Object.entries(fields)) (PERSONAL.includes(name) ? current : current.profiles[type])[name] = value;
-      return publicView(current);
+      return publicView(data,current);
     }),
     complete:call((data,type,approvals = []) => {
       const current = signedIn(data), draft = current.profiles[type];
@@ -303,7 +336,7 @@
       current.identity.source = 'edevlet';
       current.approvals.push(...stamp(approvals));
       Object.assign(draft,{complete:true,at:new Date().toISOString()});
-      return publicView(current);
+      return publicView(data,current);
     })
   };
 
@@ -324,14 +357,19 @@
       return {failing,message,session};
     },
     async setFailing(on) { write({...read(),failing:on}); },
-    async enter(id) {
+    // role: which profile to open, when it matters.
+    async enter(id,role) {
       const data = read();
       data.session = id;
+      const current = signedIn(data);
+      if (role) current.role = role;
       write(data);
-      return publicView(signedIn(data));
+      return publicView(data,current);
     },
     async reset() { try { localStorage.removeItem(KEY); } catch {} }
   };
 
   scope.services = {member,provider,edevlet,address,addressOf,bank,profile,contact,demo};
+  // For contracts.js only.
+  scope.mock = {call,look,fail,signedIn,activeRole,publicView,sendCode,codeState,useCode,stamp,copy,read,write,upkeep,summary};
 })(...(typeof window !== 'undefined' ? [window.GK,window.GK] : [module.exports,{...require('../config.js'),...require('../rules.js'),...require('./demo-data.js')}]));

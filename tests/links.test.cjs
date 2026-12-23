@@ -6,6 +6,7 @@ const dist=path.join(__dirname,'..','dist');
 const {roles}=require('../dist/content/roles.js');
 const {panels}=require('../dist/content/panels.js');
 const {cookies}=require('../dist/content/cookies.js');
+const {account}=require('../dist/content/account.js');
 
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(item=>item.isDirectory()?walk(path.join(dir,item.name)):path.join(dir,item.name));
 const pages=walk(dist).filter(file=>file.endsWith('.html'));
@@ -32,20 +33,28 @@ function check(from,link){
 
 for(const [file,text] of html){
   for(const [,link] of text.matchAll(/\s(?:href|src)="([^"]*)"/g))check(file,link);
-  for(const [,control] of text.matchAll(/\s(?:for|aria-controls|aria-labelledby|aria-describedby)="([^"]+)"/g)){
-    // The panel heading is written when a panel opens.
-    if(control!=='dialog-title' && !ids.get(file).has(control))errors.push(name(file)+': missing id '+control);
+  for(const [,controls] of text.matchAll(/\s(?:for|aria-controls|aria-labelledby|aria-describedby)="([^"]+)"/g)){
+    for(const control of controls.split(' ')){
+      // The panel heading is written when a panel opens.
+      if(control!=='dialog-title' && !ids.get(file).has(control))errors.push(name(file)+': missing id '+control);
+    }
   }
   for(const [,panel] of text.matchAll(/data-panel="([^"]+)"/g))if(!panels[panel])errors.push(name(file)+': missing panel '+panel);
   const all=[...text.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   if(new Set(all).size!==all.length)errors.push(name(file)+': repeated id');
 }
-// Links that site.js writes: panel texts and the section carried to the role pages.
+// Links that the scripts write: panel texts, the cards of the welcome page, the next pages of the
+// account area and the section carried to the role pages.
 const home=path.join(dist,'index.html');
 for(const role of Object.keys(roles)){
   for(const text of [cookies.text,...Object.values(panels).map(panel=>panel[1])]){
     for(const [,link] of text.matchAll(/href="([^"]*)"/g))check(home,link.replaceAll('{root}','./').replaceAll('{role}',role));
   }
+  for(const card of account.welcome.cards)check(home,'./'+card.at(-1).replace('{role}',role));
+}
+for(const name of ['account','membership','profile','presenter']){
+  const text=fs.readFileSync(path.join(dist,name+'.js'),'utf8');
+  for(const [,link] of text.matchAll(/'(?=[a-z-]+\/)([a-z/-]+\/(?:\?\w+=\w*)?)["'>]/g))check(home,'./'+link);
 }
 const script=fs.readFileSync(path.join(dist,'site.js'),'utf8');
 for(const text of html.values()){

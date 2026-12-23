@@ -8,6 +8,8 @@ Date.now=()=>now;
 const pass=seconds=>{now+=seconds*1000;};
 const {rules,show}=require('../dist/rules.js');
 const {config}=require('../dist/config.js');
+// The sample accounts are part of what is tested, also when a build leaves them out.
+config.flags.demoHelpers=true;
 const {messages}=require('../dist/content/messages.js');
 const {demoData}=require('../dist/services/demo-data.js');
 const {services}=require('../dist/services/mock.js');
@@ -119,8 +121,10 @@ const tests={
     await refuses(provider.match('Yanlis123'),'signInPassword');
     assert.equal((await provider.match(demoData.password)).id,'hikmet');
     await refuses(member.signIn(phone('05000000002'),demoData.password),'signInWithGaranti');
+    assert.deepEqual((await provider.disconnect('garanti')).links,{});
     assert.equal((await provider.connect('garanti')).status,'new');
     const bankMember=await provider.signUp({firstName:'Ahmet',lastName:'Yılmaz',marketing:{},approvals:[],role:'kiraci'});
+    await refuses(provider.disconnect('garanti'),'passwordFirst');
     assert.deepEqual([bankMember.card,bankMember.customer,bankMember.identity.gender],['yes',true,null]);
     await demo.setFailing(true);
     await refuses(provider.connect('garanti'),'garantiFailed');

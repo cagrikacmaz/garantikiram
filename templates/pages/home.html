@@ -8,7 +8,7 @@
         <p>{{heroStory}}</p>
       </div>
       <div class="actions">
-        <a class="btn" href="{{root}}uye-ol/">Hemen Başlayın</a>
+        <a class="btn" id="join" href="{{root}}uye-ol/">{{join}}</a>
         <a class="btn outline" data-role-link href="{{root}}kiraci/">Nasıl Çalışır?</a>
       </div>
     </div>
@@ -21,7 +21,7 @@
     </button>
     <button data-panel="payment">
       <svg class="feature-art" viewBox="0 0 58 58" aria-hidden="true"><path class="tint" d="M4 24V13a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v11Z"/><path d="M26 42H8a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v12M4 17h46M4 23h46M11 33h9"/><circle class="tint" cx="42" cy="40" r="12"/><circle cx="42" cy="40" r="12"/><path d="m36.8 40.1 3.5 3.5 7-7.2"/></svg>
-      <span><strong>Güvenli kira ödemesi</strong><small>Garanti BBVA altyapısıyla</small></span>
+      <span><strong>Kartla kira ödemesi</strong><small>Garanti BBVA altyapısıyla</small></span>
     </button>
     <button data-panel="cover">
       <svg class="feature-art" viewBox="0 0 58 58" aria-hidden="true"><path class="tint" d="M29 5c6 4.2 12 7 20 8v13Q49 44 29 54Z"/><path d="M29 4q9 6.2 20 8v13q0 18-20 28Q9 43 9 25V12q11-1.8 20-8Zm-9.3 23.5 6.1 6.3 12.6-13"/></svg>
@@ -29,10 +29,6 @@
     </button>
    </div>
   </section>
-  <section class="wrap block" id="nedir">
-    <div class="about">
-      <h2>GarantiKiram nedir?</h2>
-      <ul class="about-lines" id="about-lines">{{aboutLines}}</ul>
-      <a class="about-link" data-role-link href="{{root}}kiraci/"><span id="about-more">{{aboutMore}}</span><svg class="ic"><use href="#ileri"/></svg></a>
-    </div>
+  <section class="wrap block" aria-label="GarantiKiram hakkında">
+    <p class="about" id="about" aria-live="polite">{{about}}</p>
   </section>

@@ -98,7 +98,7 @@ const sectionWatch=new IntersectionObserver(items=>{
 },{rootMargin:'-24% 0px -65% 0px'});
 $$('a[href^="#"]',menu).forEach(a=>sectionWatch.observe($(a.hash)));
 
-// Landing: the tabs change the banner, the story and the section below.
+// Landing: the tabs change the banner, the story, the button and the paragraph below.
 let role=document.body.dataset.role||'kiraci';
 if(document.body.dataset.role)arrival.setRole(role);
 if(document.body.dataset.page==='home'){
@@ -115,14 +115,13 @@ function setRole(id){
   $('#story p').textContent=data.story;
   reveal($('#story'));
   $$('[data-role-link]').forEach(a=>a.setAttribute('href',root+id+'/'));
-  $('#about-lines').innerHTML=data.about.map(line=>'<li>'+icon('tick')+'<span>'+line+'</span></li>').join('')+
-    '<li class="guarantee">'+icon('shield')+'<span><strong>Güvence</strong>'+data.guarantee+'</span></li>';
-  $('#about-more').textContent=data.more;
-  reveal($('#about-lines'));
+  $('#join').textContent=data.join;
+  $('#about').textContent=data.about;
+  reveal($('#about'));
 }
 
 // Interim page: carry the section the visitor asked for to the role page.
-const wantedSections={guvenceler:'Güvenceleri görmek için rolünüzü seçin.',ucretler:'Ücretleri görmek için rolünüzü seçin.'};
+const wantedSections={ucretler:'Ücretleri görmek için rolünüzü seçin.'};
 if(document.body.dataset.page==='how'){
   const wanted=new URLSearchParams(location.search).get('bolum');
   if(Object.hasOwn(wantedSections,wanted||'')){
@@ -131,7 +130,7 @@ if(document.body.dataset.page==='how'){
   }
 }
 
-// Role page: steps with an example card, one open guarantee at a time.
+// Role page: steps with an example card.
 $$('#steps button').forEach((button,id,all)=>button.onclick=()=>{
   all.forEach((b,j)=>{
     b.setAttribute('aria-pressed',String(j===id));
@@ -139,9 +138,6 @@ $$('#steps button').forEach((button,id,all)=>button.onclick=()=>{
   });
   reveal($('#sample-'+id));
 });
-$('#cover-list')?.addEventListener('toggle',e=>{
-  if(e.target.open)$$('#cover-list details').forEach(d=>{if(d!==e.target)d.open=false});
-},true);
 
 function formatMoney(input){
   const caret=input.selectionStart;

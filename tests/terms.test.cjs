@@ -28,7 +28,7 @@ const patterns=[
   ['old name of the status',/Sona erdi(?!\p{L})/u],
   ['Kira Güvence is included',/Kira Güvence[^.<|]*isteğe bağlı|isteğe bağlı[^.<|]*Kira Güvence/iu],
   ['sen: verb',/\p{L}(?:(?<!(?<!\p{L})[Vv])ersin|arsın|ırsın|irsin|ursun|ürsün|diğin|dığın|duğun|düğün|tiğin|tığın)(?!\p{L})/u],
-  ['sen: possessive',/(?<!\p{L})(?:[Pp]rofilini|[Rr]olünü|[Kk]iranı|[Kk]iran|[Dd]epozitonu|[Ss]özleşmeni|[Pp]ortföyünü|[Kk]iracını|[Ee]mlakçını|[Kk]iracın|[Kk]artınla|[Dd]ilersen|[Ii̇İ]stersen)(?!\p{L})/u],
+  ['sen: possessive',/(?<!\p{L})(?:[Pp]rofilini(?! oluşturur)|[Rr]olünü|[Kk]iranı|[Kk]iran|[Dd]epozitonu|[Ss]özleşmeni|[Pp]ortföyünü|[Kk]iracını|[Ee]mlakçını|[Kk]iracın|[Kk]artınla|[Dd]ilersen|[Ii̇İ]stersen)(?!\p{L})/u],
   ['sen: request',/(?<![\p{L}-])(?:gör|öde|seç|incele|izle)(?=[<.,;'’ ]|$)/u]
 ];
 function findings(text){
@@ -43,7 +43,7 @@ const samples=[
   ['GarantiKiram Hakedişini',true],['HAKEDİŞ',true],['GarantiKiram Hak Edişini',false],['hak ediş payınız',false],['Banka işlem komisyonu (%3)',true],
   ['Durum: Sona erdi',true],['sözleşme sona erdiğinde',false],['Sözleşmeyi e-Devlet’te mi onaylıyoruz?',false],
   ['Kira Güvence Sigortası, isteğe bağlı',true],['Kira Güvence pakete dahildir. DASK isteğe bağlıdır.',false],['Depozito yok',false],
-  ['Kiranı kartınla öde',true],['Onayları takip edersin.',true],['Kiranızı kartınızla ödeyin',false],['kiranız çekilsin',false],['hata versin',false],['Adımları gör</a>',true]
+  ['Kiranı kartınla öde',true],['Onayları takip edersin.',true],['Kiranızı kartınızla ödeyin',false],['kiranız çekilsin',false],['hata versin',false],['Adımları gör</a>',true],['Profilini oluştur',true],['Ev Sahibi profilini oluşturur',false]
 ];
 for(const [text,expected] of samples){
   if(findings(text).length>0!==expected){console.error('The check is wrong for: '+text);process.exit(1);}

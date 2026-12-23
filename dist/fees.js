@@ -25,7 +25,9 @@
     const service = round(serviceNet + serviceVat);
     const first = split(service, tenantShares[payer]);
 
-    const monthlyService = round(round(rent * rates.service) * (1 + rates.vat));
+    const monthlyServiceNet = round(rent * rates.service);
+    const monthlyServiceVat = round(monthlyServiceNet * rates.vat);
+    const monthlyService = round(monthlyServiceNet + monthlyServiceVat);
     const monthly = split(monthlyService, tenantShares[payer]);
 
     return {
@@ -33,7 +35,8 @@
       commission:fee.net, commissionVat:fee.vat, commissionTotal:fee.total,
       serviceNet, serviceVat, service,
       ownerService:first.owner, tenantService:first.tenant,
-      monthlyService, ownerMonthlyService:monthly.owner, tenantMonthlyService:monthly.tenant,
+      monthlyServiceNet, monthlyServiceVat, monthlyService,
+      ownerMonthlyService:monthly.owner, tenantMonthlyService:monthly.tenant,
       firstPayment:round(deposit + rent + fee.total + first.tenant),
       monthlyPayment:round(rent + monthly.tenant),
       ownerFirstRent:round(rent - first.owner),

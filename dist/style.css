@@ -84,7 +84,10 @@ nav a:not(.btn):hover,.login:hover,nav a[aria-current]{color:var(--accent)}
 .roles .ic{width:1.28em;height:1.28em;stroke-width:1.8}
 h1{font-size:clamp(4rem,5.6vw,5.35rem);line-height:1.023;font-weight:600;letter-spacing:-.038em;margin:clamp(32px,2.8vw,50px) 0 clamp(20px,1.65vw,32px)}
 h1 span{color:var(--accent)}
-#story p{font-size:clamp(1.1rem,1.39vw,1.28rem);line-height:1.59;letter-spacing:-.01em;max-width:min(38.5vw,528px);text-wrap:balance;min-height:4.77em;color:#39494b}
+#story p{font-size:clamp(1.1rem,1.39vw,1.28rem);line-height:1.59;letter-spacing:-.01em;max-width:min(38.5vw,528px);text-wrap:balance;color:#39494b}
+/* Room for the longest title and story, so the tabs stay in place when the role changes. */
+#story{--title:clamp(2.7rem,4.3vw,4.15rem);min-height:calc(var(--title)*3.07 + clamp(6.75rem,8.9vw,8.9rem))}
+#story h1{max-width:min(44vw,640px);font-size:var(--title)}
 .actions{display:flex;gap:15px;margin-top:clamp(27px,2.5vw,44px)}
 .actions .btn:first-child{min-width:176px}
 .features{border-bottom:1px solid #e6e9e5}
@@ -106,7 +109,7 @@ h1 span{color:var(--accent)}
 .switcher button{color:#4e5c58;border:1px solid transparent;padding:10px clamp(16px,1.6vw,28px);font-size:.96rem;border-radius:32px;font-weight:540;line-height:1.35}
 .switcher button:hover{color:var(--green)}
 .switcher button[aria-pressed="true"]{background:white;border-color:#e2eae5;color:var(--green);font-weight:635;box-shadow:0 1px 4px #193c2d0c}
-.steps-layout,.two-col,.calculator,.faq{display:grid;align-items:center;gap:7%}
+.steps-layout,.calculator,.faq{display:grid;align-items:center;gap:7%}
 .steps-layout{grid-template-columns:43fr 50fr}
 .step{border-bottom:1px solid var(--line)}
 .step button{width:100%;display:flex;align-items:center;gap:17px;min-height:76px;font-size:clamp(1.12rem,1.6vw,1.42rem);font-weight:580;letter-spacing:-.026em;padding-block:16px;line-height:1.3}
@@ -114,7 +117,7 @@ h1 span{color:var(--accent)}
 .step i{font-style:normal;font-weight:590;width:32px;height:32px;font-size:1rem;display:grid;place-items:center;border-radius:50%;border:1px solid #c9d6ce;flex-shrink:0}
 .step button[aria-expanded=true] i{background:var(--green);border-color:var(--green);color:white}
 .step p{padding:0 0 25px 49px}
-.steps-layout .text-link,.protection .text-link,.faq .text-link{margin-top:26px}
+.faq .text-link{margin-top:26px}
 .example-bg{display:grid;place-items:center;padding:clamp(36px,4.2vw,70px) 7%;background:#e9f1eb;border-radius:24px;min-height:390px}
 .sample{background:white;border:1px solid #dbe4dd;box-shadow:0 14px 45px rgba(25,58,45,.09);border-radius:16px;max-width:400px;width:100%;padding:clamp(24px,2.3vw,36px)}
 .sample-title{display:flex;align-items:center;gap:10px;margin-bottom:18px}
@@ -126,11 +129,7 @@ h1 span{color:var(--accent)}
 .spec b{font-weight:565;color:var(--ink);text-align:right}
 .stamp{margin-top:14px;display:flex;align-items:center;gap:8px;color:var(--green);font-weight:570;font-size:.94rem}
 .stamp .ic{width:21px;height:21px;stroke-width:2.2}
-.two-col{grid-template-columns:47fr 46fr;align-items:stretch}
-.protection,.guide{background:var(--bg)}
-.building{position:relative;min-height:415px}
-.building img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:51% center;border-radius:22px}
-.protection h2{margin-bottom:24px}
+.guide{background:var(--bg)}
 .accordions details{border-bottom:1px solid #d6dfd9}
 summary{display:flex;cursor:pointer;gap:20px;align-items:center;justify-content:space-between;list-style:none;font-size:clamp(1.04rem,1.35vw,1.22rem);font-weight:575;line-height:1.45;padding-block:21px;letter-spacing:-.022em}
 summary::-webkit-details-marker{display:none}
@@ -218,22 +217,8 @@ dialog::backdrop{background:#0b2824a1;backdrop-filter:blur(5px)}
 .dialog-body form .btn{margin:0}
 .dialog-body .switcher{margin:22px 0}
 .dialog-body .switcher button{flex:1;text-align:center;font-size:.9rem;padding:10px 5px}
-/* Landing: what GarantiKiram is. The link covers the whole block. */
-.about{position:relative;display:grid;grid-template-columns:36fr 56fr;grid-template-rows:1fr auto;gap:18px 8%;padding:clamp(40px,4.6vw,76px);border-radius:24px;background:#e9f1eb;transition:background-color .2s}
-.about:has(.about-link:hover){background:#e1ece4}
-.about-lines{grid-column:2;grid-row:1/3;list-style:none;margin:0;padding:0}
-.about-lines li{display:flex;gap:15px;padding-block:17px;font-size:clamp(1.03rem,1.3vw,1.18rem);line-height:1.5;border-bottom:1px solid #cddbd2}
-.about-lines li:first-child{padding-top:4px}
-.about-lines .ic{margin-top:.12em;width:22px;height:22px;color:var(--accent)}
-.about-lines .guarantee{margin-top:20px;padding:20px 22px;border:0;border-radius:16px;background:white}
-.about-lines .guarantee strong{display:block;color:var(--green)}
-.about-link{align-self:end;justify-self:start;display:inline-flex;align-items:center;gap:9px;color:var(--green);font-weight:600;line-height:1.4}
-.about-link span{text-wrap:balance}
-.about-link::after{content:'';position:absolute;inset:0;border-radius:24px}
-.about-link:focus-visible{outline:none}
-.about-link:focus-visible::after{outline:3px solid #159464;outline-offset:5px}
-.about-link .ic{width:20px;height:20px;transition:transform .2s}
-.about-link:hover .ic{transform:translateX(4px)}
+/* Landing: what GarantiKiram is */
+.about{max-width:33em;font-size:clamp(1.28rem,2.05vw,1.8rem);line-height:1.5;letter-spacing:-.02em;color:var(--ink);text-wrap:pretty}
 /* Inner pages */
 body{display:flex;flex-direction:column;min-height:100dvh}
 main{flex:1 0 auto}
@@ -258,19 +243,30 @@ main{flex:1 0 auto}
 .lead-text{max-width:min(38.5vw,528px);font-size:clamp(1.06rem,1.3vw,1.2rem);color:#39494b}
 ol.steps{list-style:none;margin:0;padding:0}
 .steps .step button{font-size:clamp(1.03rem,1.25vw,1.16rem);line-height:1.45;letter-spacing:-.018em}
-.step button[aria-pressed=true]{color:var(--green)}
+.steps .step button{font-weight:430;color:var(--text)}
+.steps .step strong{display:block;font-weight:620;color:var(--ink)}
+.step button:is(:hover,[aria-pressed=true]) strong{color:var(--green)}
 .step button[aria-pressed=true] i{background:var(--green);border-color:var(--green);color:white}
-.benefits,.pricing{background:var(--bg)}
-.benefits ul{list-style:none;margin:clamp(24px,2.6vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 7%}
-.benefits li{display:flex;gap:14px;align-items:flex-start;padding-block:19px;border-top:1px solid #d6dfd9;font-size:clamp(1.03rem,1.25vw,1.15rem);line-height:1.5}
-.benefits .ic{width:22px;height:22px;margin-top:.1em;color:var(--accent)}
-.protection-body h2{margin-bottom:24px}
-.protection-body .text-link{margin-top:26px}
-.rate{display:grid;grid-template-columns:45fr 48fr;gap:16px 7%;align-items:center;padding-bottom:clamp(30px,3vw,46px);border-bottom:1px solid #d6dfd9}
-.rate strong{font-size:clamp(1.9rem,3.2vw,3rem);font-weight:590;line-height:1.12;letter-spacing:-.04em;color:var(--green);text-wrap:balance}
-.rate ul{margin:0;padding-left:1.15em;color:var(--text)}
-.rate li{padding-block:5px;line-height:1.5}
-.rate li::marker{color:var(--accent)}
+.pricing{background:var(--bg)}
+/* Role page: short answers next to a photograph, then the worked example. */
+.topics{display:grid;grid-template-columns:40fr 53fr;gap:7%;align-items:start;padding-bottom:var(--pad)}
+.topics-photo{position:sticky;top:110px;overflow:hidden;aspect-ratio:1.04;border-radius:22px}
+.topics-photo img{width:100%;height:100%;object-fit:cover;object-position:51% center}
+.topic-list section{scroll-margin-top:110px;padding-block:28px;border-top:1px solid var(--line)}
+.topic-list section:first-child{padding-top:0;border-top:0}
+.topic-list section:last-child{padding-bottom:0}
+.topic-list h2{margin-bottom:10px;font-size:clamp(1.3rem,1.85vw,1.65rem);line-height:1.25;letter-spacing:-.03em;text-wrap:balance}
+.topic-list p{max-width:62ch}
+.topic-list p+p{margin-top:12px}
+.worked{display:grid;gap:22px;margin-top:20px}
+.worked p{max-width:75ch;font-size:1.03rem}
+.sum-table{width:100%;max-width:680px;border-collapse:collapse;line-height:1.45;font-variant-numeric:tabular-nums}
+.sum-table :is(th,td){padding:13px 0;border-bottom:1px solid #d6dfd9;text-align:left;font-weight:430}
+.sum-table :is(td,th:last-child:not([scope=row])){padding-left:16px;text-align:right;white-space:nowrap}
+.sum-table thead th{padding-top:0;font-size:.92rem;color:var(--muted)}
+.sum-table .sum :is(th,td){padding-top:18px;border-bottom:0;font-size:1.18rem;font-weight:640;color:var(--ink)}
+.worked .data-table{font-variant-numeric:tabular-nums}
+.worked .data-table tbody th{font-weight:600}
 .calculator-title{margin:clamp(30px,3vw,46px) 0 26px;font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.25}
 .field small{display:block;margin-top:6px;font-size:.9rem;color:var(--muted);line-height:1.45}
 .field.checkline{padding-top:20px;border-top:1px solid var(--line)}
@@ -289,6 +285,7 @@ ol.steps{list-style:none;margin:0;padding:0}
 .notice{margin-bottom:34px;padding:18px 22px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:.97rem}
 .faq-groups{display:grid;gap:clamp(34px,3.8vw,60px)}
 .faq-groups .faq h2{padding-top:19px;font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.3}
+.faq-groups summary small{display:block;margin-top:3px;font-size:.88rem;font-weight:450;letter-spacing:0;color:var(--muted)}
 .faq-tools{display:grid;gap:18px;margin-bottom:clamp(34px,3.8vw,60px)}
 .faq-tools .field{max-width:560px}
 .faq-tools .fine{min-height:1.65em}
@@ -721,7 +718,7 @@ dialog[open],.update{animation:lift .23s ease-out}
  .features .wrap{padding-block:24px}
  .feature-art{width:41px}
  .features small{font-size:.9rem}
- .steps-layout,.calculator,.two-col{gap:5%;grid-template-columns:1fr 1fr}
+ .steps-layout,.calculator{gap:5%;grid-template-columns:1fr 1fr}
  .inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .inputs label:only-child,.inputs label:has(+[hidden]){grid-column:1/-1}
  .money,select,.input{padding-left:12px}
@@ -749,7 +746,6 @@ dialog[open],.update{animation:lift .23s ease-out}
  .cookie-band .wrap{flex-direction:column;align-items:stretch}
  .lead-text{max-width:47vw}
  .role-hero{min-height:440px}
- .about{gap:18px 6%;padding:40px}
  .faq{gap:5%}
  .spec{font-size:.87rem}
 }
@@ -768,7 +764,9 @@ dialog[open],.update{animation:lift .23s ease-out}
  .roles :is(button,a){font-size:clamp(.86rem,2.75vw,1.04rem);padding:10px 0 14px;gap:6px}
  .roles :is(button,a)::after{height:2px}
  h1{font-size:clamp(2.6rem,11.05vw,4rem);line-height:1.055;letter-spacing:-.033em;margin:27px 0 16px}
- #story p{font-size:1rem;line-height:1.52;max-width:100%;min-height:4.68em;letter-spacing:-.012em;text-wrap:pretty}
+ #story{--title:clamp(2.3rem,10.4vw,3.6rem);min-height:0}
+ #story h1{max-width:100%}
+ #story p{font-size:1rem;line-height:1.52;max-width:100%;letter-spacing:-.012em;text-wrap:pretty}
  .actions{gap:12px;margin-top:24px}
  .actions .btn,.actions .btn:first-child{padding:0 12px;min-width:0;font-size:.965rem;min-height:50px;flex:1;gap:7px}
  .photo{position:relative;order:2;inset:auto;width:100%;height:clamp(240px,66vw,370px);margin-top:18px}
@@ -784,18 +782,17 @@ dialog[open],.update{animation:lift .23s ease-out}
  .section-head{align-items:start;flex-direction:column;margin-bottom:27px}
  .switcher{width:min(100%,440px)}
  .switcher button{text-align:center;flex:1;white-space:nowrap;padding-inline:3px;font-size:.94rem}
- .steps-layout,.two-col,.calculator,.faq{grid-template-columns:minmax(0,1fr);gap:30px}
+ .steps-layout,.calculator,.faq,.topics{grid-template-columns:minmax(0,1fr);gap:30px}
+ .topics-photo{position:static;aspect-ratio:1.7;border-radius:16px}
+ .topic-list section{padding-block:22px}
  .step button{min-height:64px}
  .step p{padding:0 0 22px}
  .example-bg{min-height:0;padding:26px 5%;border-radius:18px}
  .sample{padding:20px}
  .sample-title{gap:8px;margin-bottom:12px}
  .sample-title strong{font-size:1.03rem}
- .two-col{gap:34px}
- .building{min-height:0;aspect-ratio:1.7}
- .building img{border-radius:16px}
- .protection h2 br,.faq h2 br{display:none}
- .protection h2,.faq h2{max-width:16ch}
+ .faq h2 br{display:none}
+ .faq h2{max-width:16ch}
  .receipt strong{font-size:2.35rem}
  .receipt .spec{font-size:.93rem}
  .guide .section-head{align-items:center;flex-direction:row;gap:10px}
@@ -812,21 +809,15 @@ dialog[open],.update{animation:lift .23s ease-out}
  .foot-bottom{flex-direction:column}
  footer{padding:44px 0 28px}
  .lead-text{max-width:100%}
+ .role-hero .actions{flex-wrap:wrap}
+ .role-hero .actions .btn{flex:1 1 auto}
  .role-hero h1{font-size:clamp(2.1rem,9vw,3.1rem);margin:26px 0 14px}
- .about{display:flex;flex-direction:column;gap:20px;padding:28px 22px 0;border-radius:18px}
- .about-lines li{padding-block:14px;gap:12px}
- .about-lines .guarantee{margin-top:18px;padding:17px 18px}
- .about-link{align-self:stretch;justify-content:space-between;margin-inline:-22px;padding:17px 22px;border-top:1px solid #cddbd2}
- .about-link::after{border-radius:18px}
  .role-cards{grid-template-columns:minmax(0,1fr);gap:14px}
  .role-card{grid-template-columns:auto 1fr auto;gap:5px 14px;padding:20px;border-radius:18px}
  .role-card .ic:first-child{grid-column:1;grid-row:1/3;width:27px;height:27px;margin:2px 0 0}
  .role-card strong{font-size:1.16rem}
  .role-card span{grid-column:2;font-size:.95rem;line-height:1.5}
  .role-card .ic:last-child{grid-column:3;grid-row:1/3}
- .benefits ul,.rate{grid-template-columns:minmax(0,1fr)}
- .benefits li{padding-block:15px}
- .protection-body .building{aspect-ratio:1.7}
  .join-card{flex-direction:column;align-items:stretch;border-radius:18px}
  .reading>img{border-radius:14px}
  .faq-groups .faq{gap:4px}
@@ -875,7 +866,6 @@ dialog[open],.update{animation:lift .23s ease-out}
  .account{gap:10px}
  .login{font-size:.86rem}
  .roles :is(button,a){font-size:.81rem;gap:4px}
- #story p{min-height:6.08em}
  .roles .ic{width:16px}
  .actions{gap:8px}
  .lead .actions .btn{flex:auto}

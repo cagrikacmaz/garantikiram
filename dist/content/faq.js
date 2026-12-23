@@ -1,50 +1,71 @@
-// Frequently asked questions. A question is also listed on the pages of the roles it names.
-// The answers are drafts, except the ones marked "client", which are the client's own wording.
+// Frequently asked questions, by topic. "role" and "place": also on the page of that role, under
+// "Aklınıza takılanlar", in that order. Those are the client's wording, as are the ones marked
+// "client". The other answers are drafts. Values in braces come from config.js and fees.js.
 (function (scope) {
   scope.faq = [
     ['Kira sözleşmesi',[
       // client
-      { q:'Kira sözleşmem nasıl oluşturulur?', roles:['evsahibi'],
+      { q:'Kira sözleşmem nasıl oluşturulur?',
         a:'Sözleşmeyi Ev Sahibi ya da Emlakçı GarantiKiram’da oluşturur; tüm taraflar onaylayıp ilk ödeme tamamlanınca GK Sözleşme Barkod Numaralı sözleşme PDF’i taraflara gönderilir.' },
-      { q:'Kira sözleşmesini kim başlatabilir?', roles:['kiraci','emlakci'],
-        a:'Yalnızca Ev Sahibi ya da Emlakçı başlatabilir. Kiracı gelen daveti inceler; onaylar, reddeder ya da düzeltme ister.' },
-      { q:'Sözleşmeyi e-Devlet’te mi onaylıyoruz?', roles:['kiraci'],
+      { q:'Sözleşmeyi ben başlatabilir miyim?', role:'kiraci', place:1,
+        a:'Yeni bir ev tutuyorsanız sözleşmeyi Ev Sahibiniz ya da Emlakçınız başlatır. Oturduğunuz evin sözleşmesini taşımak istiyorsanız siz de Ev Sahibiniz de başlatabilir.' },
+      { q:'Sözleşmeyi e-Devlet’te mi onaylıyoruz?',
         a:'Hayır. Kira sözleşmesi GarantiKiram’da onaylanır.' },
-      { q:'Davetiye nasıl gönderilir?', roles:['evsahibi','emlakci'],
-        a:'SMS, WhatsApp, e-posta ya da Telegram ile gönderebilirsiniz. Göndermeden önce mesajın önizlemesini görürsünüz.' }
+      { q:'Davetiye nasıl gönderilir?',
+        a:'SMS, WhatsApp, e-posta ya da Telegram ile gönderebilirsiniz. Göndermeden önce mesajın önizlemesini görürsünüz.' },
+      { q:'Emlakçıyla çalışmak zorunda mıyım?', role:'evsahibi', place:2,
+        a:'Hayır. Sözleşmeyi kendiniz hazırlayabilir ya da bir Emlakçıya yetki verebilirsiniz.' },
+      { q:'Emlakçıya verdiğim yetkiyi geri alabilir miyim?', role:'evsahibi', place:3,
+        a:'Evet, istediğiniz an. Mülklerim sayfasından geri alırsınız.' }
     ]],
     ['Ödeme ve ücretler',[
-      { q:'Her ay yeniden ödeme yapmam gerekir mi?', roles:['kiraci'],
+      { q:'Her ay yeniden ödeme yapmam gerekir mi?',
         a:'Hayır. İlk ödemeden sonra aylık kiranız, sözleşmedeki ödeme gününde kayıtlı kredi kartınızdan otomatik çekilir.' },
-      { q:'Kredi kartım yoksa GarantiKiram’ı kullanabilir miyim?', roles:['kiraci'],
+      { q:'Kredi kartım yoksa GarantiKiram’ı kullanabilir miyim?',
         a:'Kredi kartı yalnızca Kiracı için zorunludur ve herhangi bir bankanın kartı olabilir. Ev Sahibi ve Emlakçı kartla ödeme yapmaz, IBAN verir.' },
+      { q:'GarantiKiram Hak Edişi ne demek?', role:'kiraci', place:3,
+        a:'Bizim hizmet bedelimiz. Depozitonun ve kiranın {serviceRate}’i + KDV’dir; Emlakçı komisyonundan alınmaz. Siz, Ev Sahibiniz ya da yarı yarıya ikiniz ödeyebilirsiniz.' },
       // client
-      { q:'GarantiKiram Hak Edişini kim öder?', roles:['kiraci','evsahibi'],
+      { q:'GarantiKiram Hak Edişini kim öder?',
         a:'Sözleşmeyi oluşturan; Ev Sahibi, Kiracı ya da %50 - %50 seçeneklerinden birini seçer. Seçim depozitoya ve tüm kira ödemelerine uygulanır.' },
-      { q:'Kira ödeme gününde çekilemezse ne olur?', roles:['evsahibi'],
-        a:'Kayıtlı kartlar 3 gün üst üste, günde 2 kez yeniden denenir. Kiracı ve Ev Sahibi aynı anda bilgilendirilir. 3 günün sonunda ödeme alınamazsa sözleşme temerrüde düşer ve otomatik tahsilat durur.' }
+      { q:'Kartımdan çekim yapılamazsa ne olur?', role:'kiraci', place:4,
+        a:'Hemen telaşlanmayın. 3 gün boyunca, günde 2 kez yeniden deneriz; size de Ev Sahibinize de haber veririz. Yine olmazsa kiranız gecikmiş sayılır ve otomatik çekim durur.' },
+      { q:'Garanti BBVA’da hesabım olması şart mı?', role:'evsahibi', place:1,
+        a:'Hayır. Adınıza kayıtlı bir IBAN yeterli, bankası fark etmez.' },
+      // client
+      { q:'Kart bilgilerim nerede saklanır?',
+        a:'Kartınız GarantiPay altyapısında saklanır. GarantiKiram kart numaranızı görmez; yalnızca maskeli kart bilgisi gösterilir.' }
     ]],
-    ['Depozito ve güvence',[
-      // client
-      { q:'Depozitom nereye ödenir?', roles:['kiraci'],
-        a:'Depozito ödeme sonrası “depozito” açıklamasıyla Ev Sahibinin kiranın yattığı hesabına aktarılır.' },
-      { q:'Depozitoyu kim iade eder?', roles:['evsahibi'],
+    ['Depozito ve sigorta',[
+      { q:'Depozitom kime gidiyor?', role:'kiraci', place:2,
+        a:'Doğrudan Ev Sahibinizin hesabına, “depozito” açıklamasıyla. Evden çıkarken iadesini de Ev Sahibinizden istersiniz.' },
+      { q:'Depozitoyu kim iade eder?',
         a:'İade Kiracı ile Ev Sahibi arasındadır. Depozito Ev Sahibinin hesabında durur, GarantiKiram iadeye aracılık etmez.' },
-      { q:'Sigorta yaptırmak zorunda mıyım?', roles:['evsahibi'],
-        a:'Hayır. Kira Güvence ve Hukuki Koruma sigortaları pakete dahildir, primlerini GarantiKiram öder. Yalnızca DASK ve Konut sigortası isteğe bağlıdır; isterseniz GarantiKiramsigorta.com.tr’de alırsınız.' },
-      // client
-      { q:'Kart bilgilerim nerede saklanır?', roles:[],
-        a:'Kartınız GarantiPay altyapısında saklanır. GarantiKiram kart numaranızı görmez; yalnızca maskeli kart bilgisi gösterilir.' },
-      // client
-      { q:'GarantiKiram’dan nasıl çekilirim?', roles:[],
-        a:'Kiracı istediği zaman GarantiKiram hizmetinden çekilebilir; Ev Sahibine bildirim gider. Çekilme kira sözleşmesini geçersiz kılmaz, yalnızca GarantiKiram hizmeti iptal edilir.' }
+      { q:'Sigorta yaptırmak zorunda mıyım?',
+        a:'Hayır. Kira Güvence ve Hukuki Koruma sigortaları Ev Sahibi için pakete dahildir, primlerini GarantiKiram öder. Yalnızca DASK ve Konut sigortası isteğe bağlıdır; isterseniz GarantiKiramsigorta.com.tr’de alırsınız.' }
+    ]],
+    ['Yenileme ve ayrılma',[
+      { q:'Hizmetim nasıl yenilenir?', role:'kiraci', place:5,
+        a:'Kendiliğinden yenilenmez, önce size sorarız. Süreniz dolmadan 45 gün önce devam etmek isteyip istemediğinizi sorarız. “Hayır” derseniz ya da yanıt vermezseniz hizmet, süre sonunda biter. Kira sözleşmeniz devam eder; kiranızı Ev Sahibinize doğrudan ödersiniz.' },
+      { q:'İstediğim zaman ayrılabilir miyim?', role:'kiraci', place:6,
+        a:'Evet. Talebiniz alındığı anda işleme konulur, kartınızdan kira çekimi hemen durur. GarantiKiram üzerinden yapılan Kira Güvence ve Kira Ödeyen Ferdi Kaza sigortaları da o tarihte sona erer. Kira sözleşmeniz devam eder; sonraki kiralarınızı Ev Sahibinize doğrudan ödersiniz.' },
+      { q:'Vazgeçersem ne olur?', role:'evsahibi', place:4,
+        a:'Hak Edişin tamamını Kiracınız ödüyorsa, o ilk ödemeyi yapana kadar vazgeçebilirsiniz. Hak Edişte sizin de payınız varsa sözleşmeyi onayladıktan sonra Kiracınızın onayı gerekir. İlk ödemeden sonra tek başınıza çekilemezsiniz. Payınız varsa süre dolmadan 45 gün önce devam etmek isteyip istemediğinizi sorarız.' },
+      { q:'Kiracım GarantiKiram’dan ayrılırsa ne olur?', role:'evsahibi', place:5,
+        a:'Size hemen haber veririz. Kartla tahsilat hemen durur, Kira Güvence Sigortanız da sona erer. Kira sözleşmeniz devam eder; Kiracınız kirayı size doğrudan öder.' }
     ]],
     ['Emlakçılar için',[
-      { q:'Emlakçı komisyonundan kesinti yapılır mı?', roles:['emlakci'],
+      { q:'Komisyon faturasını kime keserim?', role:'emlakci', place:1,
+        a:'Kiracıya. Faturayı siz keser, GarantiKiram’a yüklersiniz. Komisyonunuz, fatura görüldükten sonra aktarılır.' },
+      { q:'Komisyonun üst sınırı var mı?', role:'emlakci', place:2,
+        a:'Evet, en fazla bir aylık kira + KDV. Daha düşük bir tutar da girebilirsiniz.' },
+      { q:'Ev Sahibi henüz üye değilse?', role:'emlakci', place:3,
+        a:'Sorun değil. Davetinizi açar, üye olur, profilini oluşturur ve yetkiyi onaylar.' },
+      { q:'Ev Sahibi başka Emlakçılara da yetki verebilir mi?', role:'emlakci', place:4,
+        a:'Evet. Ama komisyon yalnızca sözleşmede adı geçen Emlakçıya ödenir.' },
+      { q:'Emlakçı komisyonundan kesinti yapılır mı?',
         a:'Hayır. Emlakçı komisyonundan GarantiKiram Hak Edişi alınmaz, panel kullanımı da ücretsizdir. Faturanız doğrulanınca komisyonunuz KDV dahil hesabınıza aktarılır.' },
-      { q:'Komisyon en fazla ne kadar olabilir?', roles:['emlakci'],
-        a:'En fazla bir aylık kira ve KDV’si kadar olabilir. Tamamını Kiracı öder.' },
-      { q:'Kiralama yetkisini nasıl alırım?', roles:['emlakci'],
+      { q:'Kiralama yetkisini nasıl alırım?',
         a:'Taşınmazı portföyünüze ekleyip Ev Sahibine yetki talebi gönderirsiniz. Ev Sahibi onaylayınca yetki o taşınmaz için tanımlanır ve sözleşmeyi başlatabilirsiniz.' }
     ]]
   ];

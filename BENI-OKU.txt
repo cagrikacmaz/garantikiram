@@ -14,4 +14,6 @@ Metin, oran veya görsel değişikliğinden sonra sayfaları yeniden üretin: no
 
 orijinal-gorseller klasöründe tasarımda kullanılan görsellerin kaynak kopyaları ve iletilen logo referansı bulunur. Bu klasör siteyi çalıştırmak için gerekli değildir.
 
+Üyelik, giriş ve profil ekranları örnek verilerle çalışır. Giriş sayfasındaki sarı kutuda üç örnek hesap bulunur, 6 haneli her kod geçer. Yazılanlar yalnızca kendi tarayıcınızda kalır. Gerçek kimlik ya da banka bilgisi yazmayın. Hata ekranlarını görmek için sayfanın üstündeki sarı şeritte "Doğrulamalar hata versin" anahtarını açın. Baştan başlamak için "Demo verisini sıfırla" düğmesine basın.
+
 Gerçek üyelik, banka, sigorta ve e-Devlet servisleri bağlı değildir. Hukuki sayfalardaki metinler örnektir. Ücretler örnek hesaptır. Geliştirme notları README.md dosyasındadır.

@@ -6,7 +6,7 @@ const root = document.body.dataset.root;
 const icon = id => '<svg class="ic" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const digits = new Intl.NumberFormat('tr-TR', {maximumFractionDigits:0});
 const numberOf = input => Number(input.value.replace(/[^0-9]/g,''));
-const specs = lines => lines.map(([key,val]) => '<div class="spec"><span>'+key+'</span><b>'+(typeof val === 'number' ? money(val) : val)+'</b></div>').join('');
+const specs = lines => lines.map(([key,val]) => '<div class="spec"><span>'+key+'</span>'+(typeof val === 'number' ? '<b class="amount">'+money(val) : '<b>'+val)+'</b></div>').join('');
 const reveal = node => {
   node.classList.remove('update');
   void node.offsetWidth;
@@ -49,7 +49,24 @@ const session=services.member.current();
 session.then(member=>{
   $$('[data-guest]').forEach(node=>node.hidden=Boolean(member));
   $$('[data-member]').forEach(node=>node.hidden=!member);
-  $$('[data-unfinished]').forEach(node=>node.hidden=!member || Object.values(member.profiles).some(profile=>profile.complete));
+  const ready=Object.keys(roles).filter(id=>member?.profiles[id]?.complete);
+  $$('[data-unfinished]').forEach(node=>node.hidden=!member || ready.length>0);
+  // More than one profile: every page offers the other one.
+  if(ready.length<2)return;
+  const others=ready.filter(id=>id!==member.active), use=async id=>{
+    await services.profile.use(id);
+    arrival.setRole(id);
+    location.href=root+'hesabim/';
+  };
+  $$('[data-other-profile]').forEach(button=>{
+    button.hidden=false;
+    button.innerHTML='Diğer profil'+(others.length===1?'<small>'+roles[others[0]].name+'</small>':'');
+    button.onclick=()=>{
+      if(others.length===1)return use(others[0]);
+      openPanel('Diğer profil','Hangi profille devam etmek istersiniz?','<div class="options">'+others.map(id=>'<button type="button" class="choice" data-use="'+id+'">'+icon(roles[id].icon)+'<span>'+roles[id].name+'</span></button>').join('')+'</div>');
+      $$('[data-use]').forEach(choice=>choice.onclick=()=>use(choice.dataset.use));
+    };
+  });
 });
 $$('[data-sign-out]').forEach(button=>button.onclick=async()=>{
   await services.member.signOut();
@@ -245,7 +262,9 @@ $$('[data-panel]').forEach(b=>b.onclick=()=>{
   const [title,html]=panels[b.dataset.panel];
   openPanel('GarantiKiram',title,html.replaceAll('{root}',root).replaceAll('{role}',role));
 });
-$$('[data-insurance]').forEach(b=>b.onclick=()=>{
+// Also for the buttons that the panel and the payment page write later.
+document.addEventListener('click',e=>{
+  if(!e.target.closest('[data-insurance]'))return;
   const {title,body:text,go,notReady}=insurancePanel;
   openPanel('GarantiKiram · Sigorta',title,text+(config.insuranceSiteLive
     ? '<a class="btn" href="https://'+config.insuranceSite.toLowerCase()+'/" target="_blank" rel="noopener noreferrer">'+go+'</a>'

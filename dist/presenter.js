@@ -3,7 +3,10 @@
 // Loaded only while demoHelpers is on in config.js. Not part of the product.
 const {demoData}=window.GK;
 const failingSwitch=$('[data-demo-failing]');
-$$('[data-demo-enter]').forEach(button=>button.onclick=async()=>go(nextPage(await services.demo.enter(button.dataset.demoEnter))));
+$$('[data-demo-enter]').forEach(button=>button.onclick=async()=>{
+  draft.drop(inviteKey);
+  go(nextPage(await services.demo.enter(button.dataset.demoEnter)));
+});
 $$('[data-demo-credentials]').forEach(button=>button.onclick=()=>{
   const {phone}=demoData.members.find(member=>member.id===button.dataset.demoCredentials);
   $('#contact').value=show.phone(phone.value);
@@ -13,7 +16,7 @@ $$('[data-demo-credentials]').forEach(button=>button.onclick=()=>{
 });
 $$('[data-demo-reset]').forEach(button=>button.onclick=async()=>{
   await services.demo.reset();
-  for(const key of ['gk-uyelik','gk-giris'])draft.drop(key);
+  for(const key of ['gk-uyelik','gk-giris',returnKey,inviteKey])draft.drop(key);
   go('giris/');
 });
 $('[data-demo-code]')?.addEventListener('click',()=>{
@@ -23,10 +26,10 @@ $('[data-demo-code]')?.addEventListener('click',()=>{
 $$('[name=demo-account]').forEach(input=>input.onchange=()=>{window.GK.demoAccount=input.value});
 
 const fillButton=$('[data-demo-fill]');
-const offerFill=()=>{fillButton.hidden=!window.GK.fillDemo};
+const showFillButton=()=>{fillButton.hidden=!window.GK.fillDemo};
 fillButton.onclick=()=>window.GK.fillDemo();
-document.addEventListener('gk-screen',offerFill);
-setTimeout(offerFill,0);
+document.addEventListener('gk-screen',showFillButton);
+setTimeout(showFillButton,0);
 
 const showFailing=on=>{
   failingSwitch.checked=on;
@@ -52,3 +55,22 @@ document.addEventListener('gk-reset',async()=>{
   const link=$('#open-link');
   if(link)link.onclick=window.GK.openResetLink;
 });
+
+// The other people of the contract on this page, to go through it with one browser. Someone who is
+// not a member yet gets the page behind the link of the invitation.
+const peopleBox=$('[data-demo-others]');
+async function showPeople(){
+  const id=new URLSearchParams(location.search).get('no'), people=id?await services.demo.others(id):[];
+  peopleBox.hidden=!people.length;
+  peopleBox.innerHTML='<p>Diğer tarafın ekranına geç</p>'+people.map(({role,name},i)=>'<button type="button" data-person="'+i+'">'+escaped(name)+' olarak devam et<small>'+roles[role].name+'</small></button>').join('');
+  $$('[data-person]').forEach(button=>button.onclick=async()=>{
+    const {role,member,next}=people[button.dataset.person];
+    draft.drop(inviteKey);
+    await (member?services.demo.enter(member,role):services.member.signOut());
+    go(member?stepPage({id,me:role,next}):invitePage({id,role}));
+  });
+}
+if(peopleBox){
+  document.addEventListener('gk-contract',showPeople);
+  showPeople();
+}

@@ -73,9 +73,9 @@
       skip:'Şimdilik atla',
       // For a role whose profile is finished: what comes next, the button and its page.
       next:{
-        kiraci:['Kiracı profiliniz hazır. Ev Sahibi ya da Emlakçı sizi davet ettiğinde davetiyeniz hesabınızda görünür.','Davetiyelerinizi görün','hesabim/'],
-        emlakci:['Emlakçı profiliniz hazır. Artık kira sözleşmesi başlatabilirsiniz.','Kira Sözleşmesi Oluştur','hesabim/'],
-        evsahibi:['Ev Sahibi profiliniz hazır. Artık kira sözleşmesi başlatabilirsiniz.','Kira Sözleşmesi Oluştur','hesabim/']
+        kiraci:['Kiracı profiliniz hazır. Ev Sahibi ya da Emlakçı sizi davet ettiğinde davetiyeniz hesabınızda görünür.','Davetiyelerinizi görün','hesabim/?bolum=bildirimler'],
+        emlakci:['Emlakçı profiliniz hazır. Artık kira sözleşmesi başlatabilirsiniz.','Kira Sözleşmesi Oluştur','kira-sozlesmesi/'],
+        evsahibi:['Ev Sahibi profiliniz hazır. Artık kira sözleşmesi başlatabilirsiniz.','Kira Sözleşmesi Oluştur','kira-sozlesmesi/']
       },
       toAccount:'Hesabıma git',
       // For a role without a profile, when another profile is finished.
@@ -97,7 +97,8 @@
       done:{
         kiraci:'Ev Sahibi ya da Emlakçı sizi kira sözleşmesine davet ettiğinde davetiyeniz hesabınızda görünür.',
         emlakci:'Artık kira sözleşmesi başlatabilirsiniz.',
-        evsahibi:'Artık kira sözleşmesi başlatabilirsiniz.'
+        evsahibi:'Artık kira sözleşmesi başlatabilirsiniz.',
+        invited:['Sırada davetiyeniz var.','Davetiyeye dön']
       },
       edevlet:{
         title:'e-Devlet’e yönlendirileceksiniz',
@@ -123,11 +124,6 @@
       text:'Sonraki girişlerinizi cep telefonunuz ya da e-posta adresiniz ve GarantiKiram şifrenizle yaparsınız.',
       setPassword:'Şifre belirle',
       back:'Vazgeç'
-    },
-    // Until the rental contract steps exist. Draft
-    contractSoon:{
-      title:'Kira sözleşmesi adımları hazırlanıyor',
-      text:'Profiliniz hazır. Kira sözleşmesi oluşturma, davet ve ödeme adımları bir sonraki önizlemede açılıyor.'
     }
   };
 })(typeof window !== 'undefined' ? window.GK : module.exports);

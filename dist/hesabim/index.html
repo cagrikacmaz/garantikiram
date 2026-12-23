@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hesabım | GarantiKiram</title>
-  <meta name="description" content="GarantiKiram hesabınız: profilleriniz ve hesap bilgileriniz.">
+  <meta name="description" content="GarantiKiram hesabınız: kira sözleşmeleriniz, ödemeleriniz ve hesap bilgileriniz.">
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex,nofollow">
   <link rel="canonical" href="https://cagrikacmaz.github.io/garantikiram/v2/hesabim/">
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="GarantiKiram">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:title" content="Hesabım">
-  <meta property="og:description" content="GarantiKiram hesabınız: profilleriniz ve hesap bilgileriniz.">
+  <meta property="og:description" content="GarantiKiram hesabınız: kira sözleşmeleriniz, ödemeleriniz ve hesap bilgileriniz.">
   <meta property="og:url" content="https://cagrikacmaz.github.io/garantikiram/v2/hesabim/">
   <meta property="og:image" content="https://cagrikacmaz.github.io/garantikiram/v2/assets/paylasim.jpg">
   <meta property="og:image:width" content="1200">
@@ -29,13 +29,19 @@
   <script src="../content/messages.js" defer></script>
   <script src="../content/legal.js" defer></script>
   <script src="../content/account.js" defer></script>
+  <script src="../content/contract.js" defer></script>
+  <script src="../fees.js" defer></script>
+  <script src="../contract.js" defer></script>
   <script src="../content/panels.js" defer></script>
   <script src="../content/cookies.js" defer></script>
   <script src="../services/demo-data.js" defer></script>
   <script src="../services/mock.js" defer></script>
+  <script src="../services/contracts.js" defer></script>
   <script src="../site.js" defer></script>
   <script src="../account.js" defer></script>
+  <script src="../contract-parts.js" defer></script>
   <script src="../profile.js" defer></script>
+  <script src="../panel.js" defer></script>
   <script src="../presenter.js" defer></script>
 </head>
 <body id="ana-sayfa" data-root="../" data-page="account">
@@ -54,6 +60,7 @@
   <symbol id="page" viewBox="0 0 24 24"><path d="M13.5 2.5H6.8a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10.4a2 2 0 0 0 2-2V8.2Zm0 0v5.7h5.7M8.5 12h7M8.5 16h5"/></symbol>
   <symbol id="card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9.3h20M6.1 15h3.5"/></symbol>
   <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8.1 3.2v6.3c0 4.5-3.1 8.1-8.1 10.5-5-2.4-8.1-6-8.1-10.5V5.2Z"/><path d="m8.5 11.5 2.4 2.4 4.8-5"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M5.2 17.2h13.6c-1.4-1.6-1.9-3-1.9-6.4 0-3.4-2-5.6-4.9-5.6s-4.9 2.2-4.9 5.6c0 3.4-.5 4.8-1.9 6.4ZM10 20.2c.5.6 1.2.9 2 .9s1.5-.3 2-.9M12 5.2V3.2"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
  </defs>
 </svg>
@@ -81,9 +88,11 @@
       <a href="../sss/">SSS</a>
       <a class="btn mobile-only" data-guest href="../uye-ol/">Üye Ol</a>
       <a class="btn mobile-only" data-unfinished hidden href="../profil/">Profilinizi tamamlayın</a>
+      <button class="mobile-only other-profile" data-other-profile hidden></button>
     </nav>
     <div class="account">
       <a class="login" data-guest href="../giris/"><svg class="ic"><use href="#user"/></svg><span>Giriş Yap</span></a>
+      <button class="other-profile signup" data-other-profile hidden></button>
       <a class="login" data-member hidden href="../hesabim/"><svg class="ic"><use href="#user"/></svg><span>Hesabım</span></a>
       <a class="btn signup" data-guest href="../uye-ol/">Üye Ol</a>
       <a class="btn signup" data-unfinished hidden href="../profil/">Profilinizi tamamlayın</a>
@@ -99,28 +108,18 @@
     <div><button type="button" data-demo-fill hidden>Bu ekranı örnek bilgiyle doldur</button><label><input type="checkbox" role="switch" data-demo-failing>Doğrulamalar hata versin</label><button type="button" data-demo-reset>Demo verisini sıfırla</button></div>
   </div>
 </details>
-  <section class="wrap block my-account" data-for-member hidden>
-    <div class="page-head">
-      <h1 id="greeting"></h1>
-    </div>
-    <div class="account-top">
-      <div class="progress-card">
-        <label for="account-progress">Hesabınız <span id="progress-text"></span> tamamlandı</label>
-        <progress id="account-progress" max="100" value="0"></progress>
-        <p id="next-text"></p>
-        <a class="btn" id="next-link" href="../profil/"></a>
+  <section class="wrap block panel" data-for-member hidden>
+    <div class="panel-head">
+      <div>
+        <p class="role-now" id="panel-role"></p>
+        <h1 id="panel-title" tabindex="-1"></h1>
       </div>
-      <div class="contract-card">
-        <h2>Kira sözleşmesi</h2>
-        <p>Henüz sözleşmeniz yok.</p>
-        <button class="btn outline" id="start-contract">Kira Sözleşmesi Oluştur</button>
-      </div>
+      <div id="panel-action"></div>
     </div>
-    <h2>Profilleriniz</h2>
-    <div class="profile-list" id="profile-list"></div>
-    <h2>Hesap bilgileriniz</h2>
-    <div class="specs" id="account-details"></div>
-    <p class="fine"><button class="text-link" data-sign-out>Güvenli çıkış</button></p>
+    <div class="panel-grid">
+      <div class="panel-menu" id="panel-menu" role="navigation" aria-label="Hesap menüsü"></div>
+      <div class="panel-body" id="panel-body"></div>
+    </div>
   </section>
   <noscript><section class="wrap block"><noscript><p class="notice">Bu sayfa JavaScript ile çalışır. Tarayıcınızda JavaScript’i açıp sayfayı yenileyin.</p></noscript></section></noscript>
 </main>

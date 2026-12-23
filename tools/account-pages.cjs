@@ -6,6 +6,7 @@ const {approvals}=require('../dist/content/legal.js');
 const {messages}=require('../dist/content/messages.js');
 const {contact:contactTexts}=require('../dist/content/contact.js');
 const {demoData}=require('../dist/services/demo-data.js');
+const contractPages=require('./contract-pages.cjs');
 
 module.exports=({roles,roleIds,icon,attr})=>{
   const {demoHelpers,garantiLogin,socialLogin}=config.flags;
@@ -15,8 +16,8 @@ module.exports=({roles,roleIds,icon,attr})=>{
   const errorLine=id=>'<p class="field-error" id="'+id+'-error" hidden></p>';
   const note=(id,text)=>text?'<small id="'+id+'-note">'+text+'</small>':'';
   const describedBy=(id,text)=>' aria-describedby="'+(text?id+'-note ':'')+id+'-error"';
-  const input=(id,label,{attributes='autocomplete="off"',text=''}={})=>
-    '          <div class="field"><label for="'+id+'">'+label+'</label><input class="input" type="text" id="'+id+'" '+attributes+describedBy(id,text)+'>'+note(id,text)+errorLine(id)+'</div>\n';
+  const input=(id,label,{type='text',attributes='autocomplete="off"',text=''}={})=>
+    '          <div class="field"><label for="'+id+'">'+label+'</label><input class="input" type="'+type+'" id="'+id+'" '+attributes+describedBy(id,text)+'>'+note(id,text)+errorLine(id)+'</div>\n';
   const number=(length,extra='')=>'inputmode="numeric" maxlength="'+length+'" autocomplete="off"'+extra;
   const passwordInput=(id,label,autocomplete,text='')=>
     '          <div class="field"><label for="'+id+'">'+label+'</label><div class="input with-button"><input type="password" id="'+id+'" autocomplete="'+autocomplete+'"'+describedBy(id,text)+'><button type="button" data-show="'+id+'" aria-label="'+label+': göster">Göster</button></div>'+note(id,text)+errorLine(id)+'</div>\n';
@@ -36,8 +37,8 @@ module.exports=({roles,roleIds,icon,attr})=>{
     errorLine(id)+'<p class="verified" id="'+id+'-found" role="status" hidden></p></div>\n';
 
   const names=input('first-name','Ad',{attributes:'autocomplete="given-name"'})+input('last-name','Soyad',{attributes:'autocomplete="family-name"'});
-  const phoneInput=(id,text)=>input(id,'Cep telefonu',{attributes:'inputmode="tel" autocomplete="tel" maxlength="17" placeholder="05XX XXX XX XX" data-phone',text});
-  const emailInput=(id,text)=>input(id,'E-posta',{attributes:'inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="ornek@eposta.com"',text});
+  const phoneInput=(id,text,fill='tel')=>input(id,'Cep telefonu',{attributes:'inputmode="tel" autocomplete="'+fill+'" maxlength="17" placeholder="05XX XXX XX XX" data-phone',text});
+  const emailInput=(id,text,fill='email')=>input(id,'E-posta',{attributes:'inputmode="email" autocomplete="'+fill+'" autocapitalize="none" spellcheck="false" placeholder="ornek@eposta.com"',text});
   const contact=input('contact','Cep telefonu ya da e-posta',{attributes:'autocomplete="username" autocapitalize="none" spellcheck="false"'});
   const newPassword=passwordInput('password','Şifre','new-password','En az 8 karakter. En az 1 büyük harf, 1 küçük harf ve 1 rakam.')+passwordInput('password-repeat','Şifre tekrarı','new-password');
   const joinApprovals=approval('approve-kvkk','kvkk')+approval('approve-terms','kullanici-sozlesmesi');
@@ -79,7 +80,8 @@ module.exports=({roles,roleIds,icon,attr})=>{
     page:name,
     title:title+' | GarantiKiram',
     description,
-    scripts:['content/roles.js','content/messages.js','content/legal.js','content/account.js'],
+    scripts:['content/messages.js','content/legal.js','content/account.js','content/contract.js','fees.js','contract.js'],
+    services:['services/contracts.js'],
     pageScripts:['account.js',...scripts,...(demoHelpers?['presenter.js']:[])],
     presenter:presenter(),
     noscript,
@@ -89,9 +91,9 @@ module.exports=({roles,roleIds,icon,attr})=>{
 
   // One subject per screen. The order and what is asked again is decided in profile.js.
   const next='Devam et';
-  const step=(name,title,text,fields,{button=next,extra=''}={})=>
+  const step=(name,title,text,fields,{button=next,extra='',after='',back='<button type="button" class="text-link" data-back>Geri</button>'}={})=>
     '    <form data-step="'+name+'" novalidate hidden>\n          <div class="step-head"><h1 tabindex="-1">'+title+'</h1>'+(text?'<p class="entry-lead">'+text+'</p>':'')+'</div>\n'+fields+
-    '          <p class="form-error" role="alert" hidden></p>\n          <div class="step-actions"><button class="btn">'+button+'</button>'+extra+'<button type="button" class="text-link" data-back>Geri</button></div>\n    </form>\n';
+    '          <p class="form-error" role="alert" hidden></p>\n          <div class="step-actions"><button class="btn">'+button+'</button>'+extra+back+'</div>\n'+after+'    </form>\n';
   const months=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   const yesNo=[['yes','Evet'],['no','Hayır']];
   const later=(name,text)=>'<button type="button" class="text-link" data-later="'+name+'">'+text+'</button>';
@@ -168,6 +170,7 @@ module.exports=({roles,roleIds,icon,attr})=>{
       campaignTitle:account.welcome.campaign[0], campaignText:account.welcome.campaign[1]
     })),
     page('profil','profile','Hesabımı Tamamla','Kiracı, Ev Sahibi ya da Emlakçı profilinizi adım adım oluşturun.',['profile.js'],()=>({steps})),
-    page('hesabim','account','Hesabım','GarantiKiram hesabınız: profilleriniz ve hesap bilgileriniz.',['profile.js'])
+    page('hesabim','account','Hesabım','GarantiKiram hesabınız: kira sözleşmeleriniz, ödemeleriniz ve hesap bilgileriniz.',['contract-parts.js','profile.js','panel.js']),
+    ...contractPages({page,step,input,number,picked,select,selectField,textArea,approval,address,phoneInput,emailInput,code,errorLine,describedBy,note,icon,presenter})
   ];
 };

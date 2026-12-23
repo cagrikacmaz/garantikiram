@@ -1,5 +1,5 @@
 'use strict';
-// Hoş geldiniz, Hesabımı Tamamla and Hesabım. All three are for members.
+// Hoş geldiniz and Hesabımı Tamamla. Hesabım, in panel.js, uses the rows about a member too.
 const welcomeTexts=account.welcome;
 
 // Leaving the profile for later is always possible, with a short note.
@@ -41,7 +41,6 @@ function welcome(member){
     const leave=$('.welcome [data-skip]');
     leave.textContent=ready?toAccount:skip;
     leave.onclick=ready?()=>go('hesabim/'):askSkip;
-    leave.hidden=page==='hesabim/';
   }
   $$('[data-welcome-role]').forEach(button=>button.onclick=()=>{
     setWelcomeRole(button.dataset.welcomeRole);
@@ -57,24 +56,16 @@ function askUnlink(name,member){
   openPanel('Bağlı hesap',title.replace('{name}',account.providers[name].name),'<p>'+(ready?text:messages.passwordFirst)+'</p><p class="form-error" role="alert" hidden></p><button class="btn" id="unlink-go">'+(ready?button:setPassword)+'</button><button class="text-link" id="unlink-back">'+back+'</button>');
   $('#unlink-back').onclick=closePanel;
   $('#unlink-go').onclick=()=>{
-    if(ready)return submitting(dialog,async()=>{myAccount(await services.provider.disconnect(name));closePanel()});
+    if(ready)return submitting(dialog,async()=>{myDetails(await services.provider.disconnect(name));closePanel()});
     draft.write('gk-giris',member.phone?.verified?show.phone(member.phone.value):member.email.value);
     go('sifremi-unuttum/');
   };
 }
 
-function myAccount(member){
-  $('#greeting').textContent=welcomeTexts.greeting+' '+member.firstName;
+// The profiles and the details of a member in Hesabım.
+function myDetails(member){
   progressBar($('#account-progress'),member);
-  const done=hasProfile(member), all=Object.keys(roles);
-  const started=all.find(type=>member.profiles[type] && !member.profiles[type].complete);
-  const missing=all.some(type=>!member.profiles[type]?.complete);
-  $('#next-text').textContent=done?'Profiliniz hazır. İlk ödemeyle birlikte %100 olur.':'Kira sözleşmesi başlatmak için profilinizi tamamlayın.';
-  $('#next-link').hidden=done;
-  $('#next-link').textContent=started?'Kaldığınız yerden devam edin':welcomeTexts.complete;
-  if(started)$('#next-link').href=root+'profil/?tur='+started;
-
-  $('#profile-list').innerHTML=all.map(type=>{
+  $('#profile-list').innerHTML=Object.keys(roles).map(type=>{
     const own=member.profiles[type], name=roles[type].name;
     const head=icon(roles[type].icon)+'<h3>'+name+'</h3>';
     if(own?.complete)return '<div class="profile-card">'+head+'<p class="state done">Hazır</p><details><summary>Bilgileri görün</summary><div class="specs">'+specs(profileDetails(type,member))+'</div></details></div>';
@@ -89,14 +80,6 @@ function myAccount(member){
     ...Object.keys(member.links).map(name=>['Bağlı hesap',account.providers[name].name+' <button class="text-link" data-unlink="'+name+'">'+account.unlink.button+'</button>'])
   ]);
   $$('[data-unlink]').forEach(button=>button.onclick=()=>askUnlink(button.dataset.unlink,member));
-
-  // Only an owner or an agent starts a rental contract, and only with a finished profile.
-  $('#start-contract').onclick=()=>{
-    const {title,text}=account.contractSoon;
-    if(member.profiles.evsahibi?.complete || member.profiles.emlakci?.complete)openPanel('Kira sözleşmesi',title,'<p>'+text+'</p>');
-    else if(member.profiles.kiraci?.complete)openPanel('Kira sözleşmesi','Kiracı kira sözleşmesi başlatamaz','<p>'+messages.tenantCannotStart+'</p>');
-    else openPanel('Kira sözleşmesi','Önce profilinizi tamamlayın','<p>'+messages.profileNeeded+'</p><a class="btn" href="'+root+'profil/">'+welcomeTexts.complete+'</a>');
-  };
 }
 
 // Rows about a member, for the summary and for Hesabım.
@@ -354,54 +337,6 @@ function addressStep(id,title,saved,result,read,key){
   };
 }
 
-// UAVT address: the next list opens when the one before it is answered.
-function addressPicker(id){
-  const lists=$$('select',$('#'+id)), found=$('#'+id+'-found');
-  let answer=null;
-  const chosen=()=>lists.map(list=>list.value).filter(Boolean);
-  async function open(level){
-    lists.forEach((list,i)=>{
-      if(i<level)return;
-      list.length=1;
-      list.closest('.field').hidden=true;
-    });
-    found.hidden=true;
-    answer=null;
-    if(level===lists.length)return look();
-    for(const name of await services.address.options(chosen()))lists[level].add(new Option(name,name));
-    lists[level].closest('.field').hidden=false;
-  }
-  function look(){
-    answer=services.address.find(chosen()).then(({code})=>{
-      found.textContent='UAVT Adres Kodu: '+code;
-      found.hidden=false;
-      fieldError($('#'+id),'');
-      return {value:chosen()};
-    },error=>{
-      const message=messageOf(error);
-      answer=null;
-      fieldError($('#'+id),message);
-      return {message};
-    });
-    return answer;
-  }
-  lists.forEach((list,i)=>list.onchange=()=>{fieldError($('#'+id),'');open(list.value?i+1:i)});
-  return {
-    async set(path=[]){
-      await open(0);
-      for(const [i,name] of (path||[]).entries()){
-        lists[i].value=name;
-        await open(i+1);
-      }
-    },
-    async value(){
-      if(chosen().length<lists.length)return {message:messages.address};
-      return answer||look();
-    }
-  };
-}
-
-const screenOf=name=>screens.find(node=>node.dataset.step===name);
 const asked=()=>stepsOf(type,member).filter(name=>!own().known.includes(name));
 const firstOpen=()=>asked().find(name=>!steps[name].answered(own(),member));
 function showProgress(name){
@@ -430,14 +365,7 @@ async function afterStep(name,edit,replace){
   const list=asked();
   return openStep(edit?firstOpen()||'summary':list[list.indexOf(name)+1]||firstOpen()||'summary',{replace});
 }
-function offerSample(name){
-  const sample=steps[name]?.sample;
-  window.GK.fillDemo=sample && (async()=>{
-    $$('[aria-invalid=true]',screenOf(name)).forEach(field=>fieldError(field,''));
-    await sample();
-  });
-  document.dispatchEvent(new Event('gk-screen'));
-}
+const offerSample=name=>offerFill(name,steps[name]?.sample);
 function fillSummary(){
   $('#summary').innerHTML=stepsOf(type,member).map(name=>'<section><h2>'+steps[name].title+'</h2><button type="button" class="text-link" data-edit="'+name+'" aria-label="'+steps[name].title+': değiştir">Değiştir</button><div class="specs">'+specs(steps[name].rows(own(),member))+'</div></section>').join('');
   $$('[data-edit]').forEach(button=>button.onclick=()=>openStep(button.dataset.edit,{edit:true}));
@@ -476,7 +404,6 @@ async function wizard(current){
   formatTyping($('#iban'),text=>text.replace(/\s/g,'').toUpperCase().slice(0,26),show.iban);
   $('#iban').addEventListener('input',()=>steps.iban.verified());
   $('#authority').addEventListener('change',()=>{$('#document-field').hidden=pickedValue('authority')!=='vekalet'});
-  $('[data-account-link]').href=root+'hesabim/';
   $('#another').onclick=()=>chooseType();
 
   $$('[data-type]').forEach(button=>button.onclick=async()=>{
@@ -512,7 +439,11 @@ async function wizard(current){
     submitting(summary,async()=>{
       member=await services.profile.complete(type,type==='emlakci'?['emlakci-sozlesmesi']:[]);
       $('#done-title').textContent=roles[type].name+' profiliniz hazır';
-      $('#done-text').textContent=account.profile.done[type];
+      // The next step: the invitation that waited for this profile, or what the role starts with.
+      const invited=draft.read(inviteKey), [,button,page]=welcomeTexts.next[type];
+      $('#done-text').textContent=invited?account.profile.done.invited[0]:account.profile.done[type];
+      $('[data-account-link]').textContent=invited?account.profile.done.invited[1]:button;
+      $('[data-account-link]').href=root+(invited?nextPage(member):page);
       $('#another').hidden=Object.keys(roles).every(id=>member.profiles[id]?.complete);
       showScreen('done',{replace:true});
       showProgress('done');
@@ -557,4 +488,5 @@ async function wizard(current){
   else chooseType({replace:true});
 }
 
-forMember({welcome,account:myAccount,profile:wizard}[document.body.dataset.page]);
+const memberPage={welcome,profile:wizard}[document.body.dataset.page];
+if(memberPage)forMember(memberPage);

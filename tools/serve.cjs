@@ -6,7 +6,7 @@ const http=require('node:http');
 const path=require('node:path');
 const base=path.join(__dirname,'..','dist');
 const port=Number(process.argv[2])||4173;
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.xml':'application/xml; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
 
 http.createServer((request,response)=>{
   const url=new URL(request.url,'http://localhost');

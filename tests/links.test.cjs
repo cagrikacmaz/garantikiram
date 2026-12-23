@@ -7,6 +7,7 @@ const {roles}=require('../dist/content/roles.js');
 const {panels}=require('../dist/content/panels.js');
 const {cookies}=require('../dist/content/cookies.js');
 const {account}=require('../dist/content/account.js');
+const {contractTexts}=require('../dist/content/contract.js');
 const {config}=require('../dist/config.js');
 
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(item=>item.isDirectory()?walk(path.join(dir,item.name)):path.join(dir,item.name));
@@ -53,13 +54,20 @@ for(const role of Object.keys(roles)){
   }
   for(const card of account.welcome.cards)check(home,'./'+card.at(-1).replace('{role}',role));
 }
-for(const name of ['account','membership','profile','session','contact','presenter']){
+for(const name of ['account','membership','profile','session','contact','presenter','panel','contract-parts','contract-form','contract-status','invitation','payment','card','property','document']){
   const text=fs.readFileSync(path.join(dist,name+'.js'),'utf8');
   for(const [,link] of text.matchAll(/'(?=[a-z-]+\/)([a-z/-]+\/(?:\?\w+=\w*)?)["'>]/g))check(home,'./'+link);
 }
+// The next steps of a contract and the sections of the panel.
+for(const [,,page] of Object.values(contractTexts.next))check(home,'./'+page);
+const knownSection=(from,text)=>{
+  for(const [,section] of text.matchAll(/hesabim\/\?bolum=([\w-]+)/g))if(!contractTexts.menu[section])errors.push(from+': the panel has no section '+section);
+};
+for(const [file,text] of html)knownSection(name(file),text);
+for(const file of fs.readdirSync(dist).filter(file=>file.endsWith('.js')))knownSection(file,fs.readFileSync(path.join(dist,file),'utf8'));
 const script=fs.readFileSync(path.join(dist,'site.js'),'utf8');
 for(const text of html.values()){
-  for(const [,section] of text.matchAll(/\?bolum=([\w-]+)/g)){
+  for(const [,section] of text.matchAll(/(?<!hesabim\/)\?bolum=([\w-]+)/g)){
     if(!script.includes(section+':'))errors.push('site.js does not know the section '+section);
     for(const role of Object.keys(roles))check(home,'./'+role+'/#'+section);
   }

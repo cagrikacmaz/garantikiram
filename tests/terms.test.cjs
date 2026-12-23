@@ -15,8 +15,8 @@ const phrases=[
 const patterns=[
   ['TL as a currency',/(?<![\p{L}_])TL(?![\p{L}\p{N}_])/u],
   ['lira sign',/₺/],
-  // "Kaza Sigortası" is a product; "<Name> Sigorta" is a company.
-  ['name of an insurer',/\p{Lu}\p{L}+ Sigorta(?!\p{L})/u],
+  // "Kaza Sigortası" is a product; "<Name> Sigorta" is a company. GarantiKiram Sigorta is our own.
+  ['name of an insurer',/(?<!\p{L})(?!GarantiKiram )\p{Lu}\p{L}+ Sigorta(?!\p{L})/u],
   // Not the file names, which keep the words of the first version.
   ['e-Kira',/e-kira(?!-)/iu],
   ['em dash',/\u2014/],

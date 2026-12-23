@@ -2,7 +2,9 @@
 
 v1, `v1-canli` etiketindeki sürümdür. v2, `v2` dalında aşama aşama ilerler ve her aşamanın sonunda bu liste güncellenir.
 
-Parantez içindeki A, D, K ve Y kodları kapsam listesinin maddeleridir. PRD ile başlayanlar ürün gereksinim dokümanının bölümleridir. Kodu olmayan iki tür satır var: "toplantı", müşteri toplantısında kararlaştırılan işler, "teknik", sitenin yapısıyla ilgili işler.
+Son bölüm, 23.12.2026 tarihli gereksinimlerle değişen kuralları anlatır. Önceki aşamalarda yazan bir kural onunla çelişiyorsa son bölüm geçerlidir.
+
+Parantez içindeki A, D, K ve Y kodları kapsam listesinin, R, T ve P kodları 23.12.2026 güncellemesinin maddeleridir. PRD ile başlayanlar ürün gereksinim dokümanının bölümleridir. Kodu olmayan iki tür satır var: "toplantı", müşteri toplantısında kararlaştırılan işler, "teknik", sitenin yapısıyla ilgili işler.
 
 ## Faz 1: Tanıtım sitesi
 
@@ -166,3 +168,48 @@ Durum: tamamlandı. Etiket: `v2-faz3`.
 - Sözleşme, davet, kart, ödeme, mülk ve bildirim servisleri sahte servis katmanına eklendi. (teknik)
 - Örnek hesaplara her durumdan bir sözleşme kondu. Sunum araçları sözleşmedeki diğer kişiye tek dokunuşla geçiyor. (teknik)
 - Site 31 sayfaya çıktı. Sözleşme ve ödeme kurallarının testi eklendi. (teknik)
+
+## 23.12.2026 güncellemesi
+
+Durum: tamamlandı. Etiket: `v2-prd23`.
+
+### Değişen kurallar
+
+- GarantiKiram Hak Edişi %1,2 yerine %1 + KDV oldu. Oran yalnızca ayar dosyasında duruyor. (R-01)
+- Banka POS komisyonu tamamen kalktı: hesaplama, rol sayfaları, formlar, belge ve mesajlarda yer almıyor. (R-02)
+- "Hakediş" yazımı her yerde "Hak Ediş" oldu. (R-03)
+- e-Devlet çıkarıldı. Profildeki bilgiler üyenin kendi beyanı, değiştirirken bunun kira sözleşmesine etkisi hatırlatılıyor. (R-04)
+- "Depozito yok" seçeneği hesaplamada, sözleşme formunda ve düzeltme talebinde ilk sırada. Seçilince Hak Ediş yalnızca ilk kiradan hesaplanıyor, Depozito Onay Metni gösterilmiyor, belgede "Depozito alınmamıştır." yazıyor. (R-05)
+- Kira Güvence ve Hukuki Koruma sigortaları her Ev Sahibi için pakete dahil. İsteğe bağlı olanlar yalnızca DASK ve Konut. (R-06)
+- "Sona erdi" durumunun adı "Hizmet iptal edildi" oldu. Kira sözleşmesinin kendisi geçerli kalıyor. (R-07)
+- Hiçbir onay kutusu doğrudan işaretlenemiyor. Kutuya ya da bağlantıya dokununca metin açılıyor, sonuna gelince onaylanıyor. (R-08)
+- Onay kayıtlarının yeni numaraları kullanılıyor, ekranda görünmüyor. (R-09)
+- Girilen bilgilerin sorumluluğunu anlatan metin sözleşme, taşınmaz, davet, onay ve taşıma ekranlarının altında. (R-10)
+
+### Ana sayfa ve rol sayfaları
+
+- Ana sayfanın ve üç rol sayfasının metinleri yenilendi: başlıklar, dört adım, konu blokları, örnek tablolar, sorular, düğmeler. (T-01)
+- Ana sayfanın sırası: rol başlığı, düğmeler, rolün tanıtım paragrafı. "GarantiKiram nedir?" sorusu gösterilmiyor. (T-02)
+- Güvenceler bölümü, menüdeki ve alt bilgideki bağlantılarıyla birlikte kalktı. (T-03)
+- Ücret hesaplama, "Aklınıza takılanlar" ve rehber yazıları rol sayfalarında. SSS ve Kira Rehberi sayfaları duruyor. (T-04)
+- Hesaplamada sigorta seçeneği yok. Depozito: yok, 1, 2, 3 kira ya da elle yazılan tutar. (T-05)
+- Metinlerdeki eski oran, komisyon, sigorta, taşıma ve ayrılma cümleleri yeni kurallara göre düzeltildi. (T-06)
+
+### Sözleşme başlatma ve mevcut sözleşmeyi taşıma
+
+- "Kira Sözleşmesi Oluştur" üç profilde de aynı düğme ve Kiracıda da etkin. (P-01)
+- Ev Sahibi ve Kiracı önce seçim yapıyor: yeni sözleşme ya da mevcut sözleşmeyi taşıma. Yeni sözleşme Kiracıya kapalı, nedeni yanında yazıyor. Emlakçı bu soruyu görmüyor. (P-01, PRD §8.1)
+- Taşımayı Ev Sahibi de Kiracı da başlatabiliyor: altı adımlı form, önizleme ve beyan, davetiye. Depozito ve Emlakçı alanı yok. Yarım kalan form saklanıyor. (P-02, PRD §25.5)
+- İlk kira yenileme tarihi, başlangıç tarihi ve döneme göre hesaplanıyor, elle değiştirilebiliyor. (PRD §25.5)
+- Karşı taraf onaylıyor, yanlış bilgileri işaretleyip düzeltme istiyor ya da gerekçesini yazarak reddediyor. (P-02)
+- Talepler Kira Sözleşmelerim'de "Taşıma talepleri" başlığında, durumuyla duruyor. (P-02)
+- Aynı taşınmazda iki taraf da talep açarsa Ev Sahibinin talebi geçerli oluyor, Kiracınınki kapanıyor. (P-02)
+- Eski sözleşmenin PDF'i yüklenmiyor, yalnızca dosya adı tarayıcıda kalıyor. (P-02)
+- Taşımada onay anında çekim yok. Form düzenli ödemeyi gösteriyor, düğme "Düzenli Ödemeyi Onayla". Onay kira ödeme gününe denk gelirse ilk kira o gün çekiliyor ve formda yazıyor. (P-03)
+- Ödemeden önce isteğe bağlı sigorta adımı eklendi. Pakete dahil sigortalar fiyatsız bilgi olarak duruyor, seçilebilenler DASK ve Konut. Adım ödemeyi bekletmiyor. (P-04, PRD §10, §18.2)
+- Kapora, tadilat ve mahsup, yenileme ve dönem ortasında ayrılma bu kapsamda çalışan akış olarak yok. (P-05)
+
+### Yapı
+
+- Ücret testi yeni oranlarla, sözleşme testi depozitosuz sözleşme ve iki yönlü taşımayla genişletildi. Terim testi eski oran, komisyon ve yazımı yakalıyor. (teknik)
+- Site 32 sayfaya çıktı. (teknik)

@@ -19,6 +19,7 @@ Kısaca değişenler:
 - Ücret hesabı yeni oranlara geçti ve tam kuruşla çalışıyor.
 - Üyelik, iki adımlı giriş, karşılama ve üç rol için profil ekranları eklendi.
 - Hesabım paneli, adım adım kira sözleşmesi, davet, ödeme ve yazdırılabilir sözleşme belgesi eklendi.
+- Süren bir kira sözleşmesi GarantiKiram'a taşınabiliyor. Kurallar 23.12.2026 tarihli gereksinimlere göre güncel.
 
 Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 
@@ -29,6 +30,7 @@ Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 | Faz 1 | Tanıtım sitesi: ana sayfa, rol sayfaları, ücret hesaplama, rehber, SSS, hukuki sayfalar | Tamamlandı | `v2-faz1` |
 | Faz 2 | Üyelik, giriş, karşılama, profil | Tamamlandı | `v2-faz2` |
 | Faz 3 | Panel, kira sözleşmesi, davet, ödeme, PDF | Tamamlandı | `v2-faz3` |
+| 23.12.2026 güncellemesi | Yeni oran ve kurallar, yeni site metinleri, mevcut sözleşmeyi taşıma | Tamamlandı | `v2-prd23` |
 
 ## Yerelde açma
 
@@ -42,9 +44,9 @@ Site http://localhost:4173/ ve http://localhost:4173/garantikiram/ adreslerinde 
 
 | Adres | İçerik |
 |---|---|
-| `/` | Ana sayfa: rol sekmeleri, üç maddelik şerit, "GarantiKiram nedir?" |
-| `/nasil-calisir/` | Rol seçimi. `?bolum=guvenceler` ve `?bolum=ucretler` istenen bölümü rol sayfasına taşır |
-| `/kiraci/`, `/emlakci/`, `/evsahibi/` | Adımlar, faydalar, güvenceler, ücret hesaplama, sorular |
+| `/` | Ana sayfa: rol sekmeleri, üç maddelik şerit, rolün tanıtım paragrafı |
+| `/nasil-calisir/` | Rol seçimi. `?bolum=ucretler` istenen bölümü rol sayfasına taşır |
+| `/kiraci/`, `/emlakci/`, `/evsahibi/` | Dört adım, konu blokları, örnek tablo, ücret hesaplama, sorular, rehber yazıları |
 | `/rehber/` ve altındaki yazılar | Kira rehberi |
 | `/sss/` | Sıkça sorulan sorular, arama ve konu süzgeci |
 | `/bize-ulasin/` | İletişim formu. Telefon, e-posta ve adres `config.js` içinde boşken gizlidir |
@@ -55,16 +57,17 @@ Site http://localhost:4173/ ve http://localhost:4173/garantikiram/ adreslerinde 
 | `/hosgeldin/` | Karşılama: rol, tanıtım filmi, sonraki adım |
 | `/profil/?tur=kiraci` | Hesabımı Tamamla adımları. `tur` değeri `kiraci`, `emlakci` ya da `evsahibi` olur |
 | `/hesabim/` | Panel. `?bolum=` ile bölümler: `sozlesmeler`, `odemeler`, `kartlar`, `mulkler`, `portfoy`, `komisyonlar`, `bildirimler`, `bilgiler` ve diğerleri |
-| `/kira-sozlesmesi/` | Sözleşme rehberi ve sekiz adım. `?no=` yarım kalan sözleşmeyi açar |
+| `/kira-sozlesmesi/` | Yeni sözleşme ya da taşıma seçimi, sözleşme rehberi ve sekiz adım. `?no=` yarım kalan sözleşmeyi açar |
+| `/sozlesme-tasima/?no=` | Mevcut kira sözleşmesini taşıma formu ve önizlemesi |
 | `/sozlesme-durumu/?no=` | Davetiyeler, onaylar, düzeltme talebi, hesaba geçecek tutarlar |
 | `/davet/?no=&rol=` | Davet edilen kişinin sayfası. Üye olmayana da açılır |
-| `/odeme/?no=` | Ön bilgilendirme, ödeme onayı, kart, banka sayfası, sonuç |
+| `/odeme/?no=` | Ön bilgilendirme, isteğe bağlı sigorta, ödeme onayı, kart, banka sayfası, sonuç. Taşımada önce kart seçilir ve düzenli ödeme onaylanır |
 | `/kart-ekle/`, `/mulk-ekle/` | Kart ve taşınmaz ekleme |
 | `/sozlesme-belgesi/?no=` | Kira sözleşmesi belgesi, A4 |
 
-Hesap sayfaları yalnızca giriş yapan üyeye açılır, ziyaretçiler Giriş sayfasına yönlenir. Tek istisna `/davet/` sayfasıdır. Kira sözleşmesini yalnızca Ev Sahibi ya da Emlakçı başlatabilir.
+Hesap sayfaları yalnızca giriş yapan üyeye açılır, ziyaretçiler Giriş sayfasına yönlenir. Tek istisna `/davet/` sayfasıdır. Yeni kira sözleşmesini yalnızca Ev Sahibi ya da Emlakçı başlatabilir. Mevcut sözleşmeyi Ev Sahibi de Kiracı da taşıyabilir.
 
-Girişten sonra açılan sayfa: tamamlanmış sözleşme varsa panel, yarım kalan sözleşme varsa kalınan adım, profil yoksa karşılama. Profili hazır, sözleşmesi olmayan Ev Sahibi ve Emlakçı sözleşme rehberine, Kiracı gelen davetiyelere gider.
+Girişten sonra açılan sayfa: tamamlanmış sözleşme varsa panel, yarım kalan sözleşme varsa kalınan adım, profil yoksa karşılama. Profili hazır, sözleşmesi olmayan Ev Sahibi sözleşme seçimine, Emlakçı sözleşme rehberine, Kiracı gelen davetiyelere gider.
 
 ## Klasörler
 
@@ -94,21 +97,21 @@ node tools/build-pages.cjs
 - `dist/content/`: metinler. Taslak olanlar dosya içinde "Draft" notuyla işaretlidir.
 - `dist/fees.js`: ücret hesabı. Arayüzden bağımsızdır, tarayıcıda ve Node'da çalışır.
 - `dist/rules.js`: telefon, e-posta, şifre, T.C. kimlik numarası, IBAN ve tarih kuralları.
-- `dist/contract.js`: sözleşme kuralları. Durumlar, süreler, sıradaki adım, düzeltme hakları.
-- `dist/services/mock.js`, `dist/services/contracts.js`: sunucunun yerini tutan sahte servisler. Aşağıda anlatılıyor.
+- `dist/contract.js`: sözleşme kuralları. Durumlar, süreler, sıradaki adım, düzeltme hakları, taşınan sözleşmenin yenileme ve çekim tarihleri.
+- `dist/services/mock.js`, `dist/services/contracts.js`, `dist/services/transfers.js`: sunucunun yerini tutan sahte servisler. Aşağıda anlatılıyor.
 - `dist/account.js`, `dist/membership.js`, `dist/profile.js`, `dist/panel.js`: üyelik, profil ve panel. Ekranların alanları `tools/account-pages.cjs` içinde tanımlıdır.
-- `dist/contract-form.js`, `dist/contract-status.js`, `dist/invitation.js`, `dist/payment.js`, `dist/card.js`, `dist/property.js`, `dist/document.js`: sözleşme, davet, ödeme ve belge. Alanlar `tools/contract-pages.cjs` içindedir, ortak parçalar `dist/contract-parts.js` içinde.
+- `dist/contract-form.js`, `dist/transfer-form.js`, `dist/contract-status.js`, `dist/invitation.js`, `dist/payment.js`, `dist/card.js`, `dist/property.js`, `dist/document.js`: sözleşme, taşıma, davet, ödeme ve belge. Alanlar `tools/contract-pages.cjs` içindedir, ortak parçalar `dist/contract-parts.js` içinde.
 - `dist/content/contract.js`: panelin ve sözleşmenin metinleri, durum adları, davet mesajları.
 - `dist/session.js`: boşta kalan oturum. Anahtarı `sessionTimeout`, süreleri `sessionTime`. `demoHelpers` açıkken çalışmaz.
 - `dist/site.js`, `dist/style.css`: davranış ve görünüm.
 
 ## Sahte servisler: neler gerçek değil
 
-Sayfalar yalnızca `GK.services` işlevlerini çağırır. `mock.js` içinde üyelik ve kod, Garanti BBVA, Google ve Apple girişi, e-Devlet, UAVT adresi, IBAN kontrolü, profil ve iletişim formu; `contracts.js` içinde sözleşme, davet, kart, ödeme, belge, mülk ve bildirim bulunur. Gerçek sisteme geçişte yalnızca bu iki dosya değişir. Her işlev bir söz (promise) döndürür. Hata, `dist/content/messages.js` içindeki mesajın adını taşır.
+Sayfalar yalnızca `GK.services` işlevlerini çağırır. `mock.js` içinde üyelik ve kod, Garanti BBVA, Google ve Apple girişi, UAVT adresi, IBAN kontrolü, profil ve iletişim formu; `contracts.js` içinde sözleşme, davet, kart, ödeme, belge, mülk ve bildirim; `transfers.js` içinde mevcut sözleşmeyi taşıma bulunur. Gerçek sisteme geçişte yalnızca bu üç dosya değişir. Her işlev bir söz (promise) döndürür. Hata, `dist/content/messages.js` içindeki mesajın adını taşır.
 
-Gerçek olanlar: alan kuralları, kodun 180 saniyelik süresi, 60 saniyelik yeni kod beklemesi, 3 deneme hakkı, saatte 5 kod sınırı, 5 hatalı şifreden sonraki 15 dakikalık kilit, davet süreleri, düzeltme sınırları, depozito ve komisyon üst sınırı, ödeme tutarları.
+Gerçek olanlar: alan kuralları, kodun 180 saniyelik süresi, 60 saniyelik yeni kod beklemesi, 3 deneme hakkı, saatte 5 kod sınırı, 5 hatalı şifreden sonraki 15 dakikalık kilit, davet süreleri, düzeltme sınırları, depozito ve komisyon üst sınırı, ödeme tutarları, taşınan sözleşmenin ilk çekim tarihi, iki taşıma talebi arasındaki öncelik.
 
-Sahte olanlar: SMS, WhatsApp, Telegram ve e-posta gönderilmez, banka, GarantiPay ve e-Devlet sayfaları açılmaz, karttan para çekilmez, vekaletname dosyası yüklenmez, form mesajı kimseye ulaşmaz. 6 haneli her kod geçer. "PDF indir" tarayıcının yazdırma penceresini açar.
+Sahte olanlar: SMS, WhatsApp, Telegram ve e-posta gönderilmez, banka, GarantiPay ve sigorta sayfaları açılmaz, karttan para çekilmez, vekaletname ve eski sözleşme dosyası yüklenmez, form mesajı kimseye ulaşmaz. 6 haneli her kod geçer. "PDF indir" tarayıcının yazdırma penceresini açar.
 
 Kart ekleme ekranı yalnızca üç örnek numarayı tanır, başka numara kabul edilmez: `4111 1111 1111 1111` ve `5555 5555 5555 4444` eklenir, `4000 0000 0000 0002` reddedilir. Son kullanma tarihi ve güvenlik kodu hiçbir yere yazılmaz.
 
@@ -120,9 +123,11 @@ Kart ekleme ekranı yalnızca üç örnek numarayı tanır, başka numara kabul 
 - Sözleşme, davet ve ödeme sayfalarında "[ad] olarak devam et" düğmeleri: sözleşmedeki diğer kişiye ve onu bekleyen ekrana tek dokunuşla geçer.
 - "Bu ekranı örnek bilgiyle doldur".
 - "Demo verisini sıfırla": üyelikleri ve yarım kalan formları siler.
-- **Hata gösterme:** "Doğrulamalar hata versin" anahtarı açıkken bütün sahte kontroller hata verir: kod, şifre, Garanti BBVA, Google, Apple, e-Devlet, UAVT adresi, IBAN ve profilin son onayı. Anahtar kapatılınca aynı işlem geçer. Hata göstermenin tek yolu budur.
+- **Hata gösterme:** "Doğrulamalar hata versin" anahtarı açıkken bütün sahte kontroller hata verir: kod, şifre, Garanti BBVA, Google, Apple, UAVT adresi, IBAN, kart, ödeme ve profilin son onayı. Anahtar kapatılınca aynı işlem geçer. Hata göstermenin tek yolu budur.
 
-Bütün zinciri tek tarayıcıda göstermek için: Hikmet Aydın ile girin, "Kira Sözleşmesi Oluştur" ile sekiz adımı örnek bilgiyle doldurup davetiyeyi gönderin. "Elif Kaya olarak devam et" ile daveti onaylayıp ödeyin. Sonra "Hikmet Aydın olarak devam et" ile Ev Sahibinin ekranına dönün.
+Bütün zinciri tek tarayıcıda göstermek için: Hikmet Aydın ile girin, "Kira Sözleşmesi Oluştur" düğmesine basıp yeni sözleşmeyi seçin, sekiz adımı örnek bilgiyle doldurup davetiyeyi gönderin. "Elif Kaya olarak devam et" ile daveti onaylayıp ödeyin. Sonra "Hikmet Aydın olarak devam et" ile Ev Sahibinin ekranına dönün.
+
+Taşımayı göstermek için aynı düğmeden "Mevcut kira sözleşmesini GarantiKiram'a taşı" seçilir. Hikmet Aydın ile de Elif Kaya ile de başlatılabilir. Kira ödeme günü olarak bugünün günü seçilirse ilk kira onayla birlikte çekilir, başka bir gün seçilirse onayda çekim yapılmaz.
 
 Hikmet Aydın'ın panelinde her durumdan bir sözleşme durur. Onun Kiracı profili ve Derya Şahin'in paneli boş ekranları gösterir.
 
@@ -139,7 +144,7 @@ node tests/links.test.cjs
 node tests/terms.test.cjs
 ```
 
-Sırasıyla ücret hesabını, üyelik ve profil kurallarını, sözleşme ve ödeme kurallarını, sayfaların kaynaklarıyla aynı olduğunu, site içi bağlantıları ve kullanılmaması gereken terimleri denetler.
+Sırasıyla ücret hesabını, üyelik ve profil kurallarını, sözleşme, taşıma ve ödeme kurallarını, sayfaların kaynaklarıyla aynı olduğunu, site içi bağlantıları ve kullanılmaması gereken terimleri denetler.
 
 ## Tarayıcıda saklananlar
 
@@ -167,12 +172,12 @@ gh workflow run deploy.yml --ref main
 ## Yayın öncesi
 
 - `v2`, `main` dalına alınırken `deploy.yml` tek sürüm yayınlayacak biçimde yeniden düzenlenmeli.
-- `demoHelpers` kapatılmalı, `dist/services/mock.js` ve `dist/services/contracts.js` gerçek servislerle değiştirilmeli.
+- `demoHelpers` kapatılmalı, `dist/services` içindeki sahte servisler gerçekleriyle değiştirilmeli.
 - `siteUrl` değeri sitenin kendi adresi yapılmalı. Paylaşım etiketleri ve `dist/sitemap.xml` bu adresle üretilir.
 - Google ve Apple düğmeleri, şirketlerin güncel marka kurallarıyla karşılaştırılmalı.
 - `searchEngines` değeri `true` yapılmalı. O zamana kadar her sayfa aramalara kapalıdır, bağlantı testi de bunu denetler.
 - Hukuki metinler ve taslak metinler onaylı sürümleriyle değiştirilmeli.
-- Garanti BBVA POS işlem komisyonu oranı ve Danışma Hattı numarası kesinleşmeli.
+- Danışma Hattı numarası ve iletişim bilgileri kesinleşmeli.
 - Sigorta sitesi açıldığında `insuranceSiteLive` değeri `true` yapılmalı.
 - Logo, iletilen düşük çözünürlüklü referans üzerinden tipografik olarak dizildi. Nihai vektör logo ile değiştirilebilir.
 

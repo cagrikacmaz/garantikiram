@@ -70,7 +70,16 @@
       ],
       complete:'Profilinizi tamamlayın',
       completeText:'Birkaç kısa adım. İstediğiniz yerde bırakıp sonra devam edebilirsiniz.',
-      skip:'Şimdilik atla'
+      skip:'Şimdilik atla',
+      // For a role whose profile is finished: what comes next, the button and its page.
+      next:{
+        kiraci:['Kiracı profiliniz hazır. Ev Sahibi ya da Emlakçı sizi davet ettiğinde davetiyeniz hesabınızda görünür.','Davetiyelerinizi görün','hesabim/'],
+        emlakci:['Emlakçı profiliniz hazır. Artık kira sözleşmesi başlatabilirsiniz.','Kira Sözleşmesi Oluştur','hesabim/'],
+        evsahibi:['Ev Sahibi profiliniz hazır. Artık kira sözleşmesi başlatabilirsiniz.','Kira Sözleşmesi Oluştur','hesabim/']
+      },
+      toAccount:'Hesabıma git',
+      // For a role without a profile, when another profile is finished.
+      another:['{name} profiliniz henüz yok. İsterseniz onu da ekleyebilirsiniz.','{name} profili oluştur']
     },
     // Draft
     skip: {

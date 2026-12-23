@@ -140,7 +140,7 @@ module.exports=({roles,roleIds,icon,attr})=>{
       question:messages.cardQuestion, offer:messages.cardOffer, cardNote:account.cardNote, cardOnlyTenant:account.cardOnlyTenant
     })),
     page('hosgeldin','welcome','Hoş geldiniz','GarantiKiram üyeliğinizin ilk ekranı: rolünüz, tanıtım filmi ve sonraki adım.',['profile.js'],()=>({
-      otherRoles:account.welcome.otherRoles, complete:account.welcome.complete, completeText:account.welcome.completeText, skip:account.welcome.skip,
+      otherRoles:account.welcome.otherRoles,
       roleButtons:roleIds.map(id=>'          <button type="button" data-welcome-role="'+id+'">'+icon(roles[id].icon)+roles[id].tab+'</button>\n').join(''),
       campaignTitle:account.welcome.campaign[0], campaignText:account.welcome.campaign[1]
     })),

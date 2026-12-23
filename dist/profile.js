@@ -8,7 +8,7 @@ function askSkip(){
   openPanel('Profil',title,'<p>'+text+'</p><button class="btn" id="skip-stay">'+stay+'</button><button class="text-link" id="skip-go">'+leave+'</button>');
   $('#skip-stay').onclick=()=>{
     closePanel();
-    if(document.body.dataset.page==='welcome')$('#complete').click();
+    if(document.body.dataset.page==='welcome')$('#next-step').click();
   };
   $('#skip-go').onclick=()=>go('hesabim/');
 }
@@ -23,12 +23,25 @@ function welcome(member){
     $('#role-name').textContent=data.name;
     $('#role-pitch').textContent=data.story;
     $$('[data-welcome-role]').forEach(button=>button.hidden=button.dataset.welcomeRole===id);
-    $('#complete').href=root+'profil/?tur='+id;
+    setNextStep(id);
     // No film address yet: the poster stands alone, without a player.
     $('#film').innerHTML=film
       ? '<video controls playsinline preload="none" poster="'+root+banner+'" src="'+film+'" aria-label="'+data.name+' tanıtım filmi"></video>'
       : '<img src="'+root+banner+'" alt=""><p>'+welcomeTexts.film+'</p>';
     $('#guides').innerHTML=welcomeTexts.cards.map(([symbol,title,text,link])=>'<a class="role-card" href="'+root+link.replace('{role}',id)+'">'+icon(symbol)+'<strong>'+title+'</strong><span>'+text+'</span>'+icon('ileri')+'</a>').join('');
+  }
+  // A finished profile is not asked for again: the button leads to what comes after it.
+  function setNextStep(id){
+    const ready=hasProfile(member), {next,another,complete,completeText,toAccount,skip}=welcomeTexts;
+    const [text,button,page]=member.profiles[id]?.complete?next[id]
+      :[...(ready?another.map(line=>line.replace('{name}',roles[id].name)):[completeText,complete]),'profil/?tur='+id];
+    $('#next-text').textContent=text;
+    $('#next-step').textContent=button;
+    $('#next-step').href=root+page;
+    const leave=$('.welcome [data-skip]');
+    leave.textContent=ready?toAccount:skip;
+    leave.onclick=ready?()=>go('hesabim/'):askSkip;
+    leave.hidden=page==='hesabim/';
   }
   $$('[data-welcome-role]').forEach(button=>button.onclick=()=>{
     setWelcomeRole(button.dataset.welcomeRole);

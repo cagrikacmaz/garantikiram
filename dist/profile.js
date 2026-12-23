@@ -438,6 +438,7 @@ async function wizard(current){
     e.preventDefault();
     submitting(summary,async()=>{
       member=await services.profile.complete(type,type==='emlakci'?['emlakci-sozlesmesi']:[]);
+      showAccount(member);
       $('#done-title').textContent=roles[type].name+' profiliniz hazır';
       // The next step: the invitation that waited for this profile, or what the role starts with.
       const invited=draft.read(inviteKey), [,button,page]=welcomeTexts.next[type];

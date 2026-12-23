@@ -107,7 +107,7 @@ Durum: tamamlandı. Etiket: `v2-faz3`.
 ### Önceki sayfalarda
 
 - Bütün site "siz" diliyle konuşuyor: rol sayfaları, adımlar, düğmeler. Sistem mesajları ve hukuki metinler aynı kaldı. (toplantı)
-- Karşılama ekranı, profili hazır olan üyeye "Profilinizi tamamlayın" yerine sıradaki adımı gösteriyor. (toplantı)
+- Karşılama ekranı, profili hazır olan üyeye "Profilinizi tamamlayın" yerine sıradaki adımı gösteriyor. Profil tamamlanınca üst başlık da sayfa yenilenmeden güncelleniyor. (toplantı)
 - Oturum 300 saniye boşta kalınca şifre yeniden isteniyor, son 60 saniyede uyarı çıkıyor. Ayar dosyasından kapatılabiliyor, sunum araçları açıkken çalışmıyor. (PRD §4)
 - Bize Ulaşın sayfası ve formu eklendi. Alt bilgiden ve panelden açılıyor. (PRD §13)
 - SSS sayfasına arama ve konu süzgeci eklendi. (Y-06)

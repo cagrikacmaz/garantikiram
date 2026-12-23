@@ -44,15 +44,14 @@ const arrival=(()=>{
   };
 })();
 
-// The header and the footer follow the session.
-const session=services.member.current();
-session.then(member=>{
+// The header and the footer follow the session. Called again when a profile is completed.
+function showAccount(member){
   $$('[data-guest]').forEach(node=>node.hidden=Boolean(member));
   $$('[data-member]').forEach(node=>node.hidden=!member);
   const ready=Object.keys(roles).filter(id=>member?.profiles[id]?.complete);
   $$('[data-unfinished]').forEach(node=>node.hidden=!member || ready.length>0);
   // More than one profile: every page offers the other one.
-  if(ready.length<2)return;
+  if(ready.length<2)return $$('[data-other-profile]').forEach(button=>button.hidden=true);
   const others=ready.filter(id=>id!==member.active), use=async id=>{
     await services.profile.use(id);
     arrival.setRole(id);
@@ -67,7 +66,9 @@ session.then(member=>{
       $$('[data-use]').forEach(choice=>choice.onclick=()=>use(choice.dataset.use));
     };
   });
-});
+}
+const session=services.member.current();
+session.then(showAccount);
 $$('[data-sign-out]').forEach(button=>button.onclick=async()=>{
   await services.member.signOut();
   location.href=root;

@@ -245,3 +245,17 @@ Metinler, kurallar ve tutarlar aynı kaldı. Yeni görünen sözler yalnızca "B
 - Üye Ol sayfasında Emlakçı fotoğrafının anahtarları kesilmiyor. (F-02)
 - Davetiye mesajı ekranındaki sayfa simgesi kesik çizgili görünmüyor, çizilme hareketi yalnızca başarı işaretinde. (F-10)
 - Artık kullanılmayan görünüm kuralları silindi. (teknik)
+
+## 25.12.2026: Telefon düzeni
+
+Durum: tamamlandı. Etiket: `v2-mobil`.
+
+Yalnızca telefon genişliğinde (760 piksele kadar) geçerli. Tablet ve bilgisayar görünümü, metinler ve kurallar aynı.
+
+- Ana sayfa, Nasıl çalışır?, üç rol sayfası, Kira Rehberi, rehber yazıları ve SSS'de üyelik butonu ekranın altında sabit duruyor. Ekranda başka bir üyelik butonu, çerez bandı, açık menü ya da klavye varken çekiliyor. Profilini tamamlayan üye çubuğu görmüyor. (M-01)
+- Rol sayfalarında çubukta "Hesapla" da var, doğrudan ücret hesaplamaya iniyor. (M-01, M-04)
+- "Nasıl çalışır?" adımları yan yana kart oldu, parmakla kaydırılıyor. (M-02)
+- 300 karakterden uzun konu metinleri "Devamını okuyun", örnek hesap tablosu "Örnek hesabı görün" ile açılıyor. Hiçbir metin silinmedi. (M-03)
+- "Ücretinizi hesaplayın" her genişlikte ücret hesaplama başlığına götürüyor. (M-04)
+- Ev Sahibi sayfası telefonda 12,9 ekrandan 9,9 ekrana, Kiracı 11,6'dan 9,3'e, Emlakçı 9,2'den 7,2'ye indi. (M-02, M-03)
+- Bağlantı testi üyelik çubuğunun doğru sayfalarda ve doğru yazıyla durduğunu da denetliyor. (teknik)

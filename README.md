@@ -21,6 +21,7 @@ Kısaca değişenler:
 - Hesabım paneli, adım adım kira sözleşmesi, davet, ödeme ve yazdırılabilir sözleşme belgesi eklendi.
 - Süren bir kira sözleşmesi GarantiKiram'a taşınabiliyor. Kurallar 23.12.2026 tarihli gereksinimlere göre güncel.
 - Son tasarım turunda her rol kendi fotoğrafını aldı; rol sayfaları, rehber, iç sayfalar ve panelin görünümü yenilendi.
+- Telefonda üyelik butonu bilgi sayfalarında hep elin altında, rol sayfaları daha kısa.
 
 Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 
@@ -33,6 +34,7 @@ Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 | Faz 3 | Panel, kira sözleşmesi, davet, ödeme, PDF | Tamamlandı | `v2-faz3` |
 | 23.12.2026 güncellemesi | Yeni oran ve kurallar, yeni site metinleri, mevcut sözleşmeyi taşıma | Tamamlandı | `v2-prd23` |
 | 24.12.2026 son tasarım turu | Başlık ölçüleri, rol fotoğrafları, adım kartları, konu blokları, rehber, iç sayfalar, panel | Tamamlandı | `v2-final` |
+| 25.12.2026 telefon düzeni | Sabit üyelik çubuğu, yana kayan adımlar, kısalan rol sayfaları | Tamamlandı | `v2-mobil` |
 
 ## Yerelde açma
 

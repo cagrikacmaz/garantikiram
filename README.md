@@ -34,7 +34,7 @@ Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 | Faz 3 | Panel, kira sözleşmesi, davet, ödeme, PDF | Tamamlandı | `v2-faz3` |
 | 23.12.2026 güncellemesi | Yeni oran ve kurallar, yeni site metinleri, mevcut sözleşmeyi taşıma | Tamamlandı | `v2-prd23` |
 | 24.12.2026 son tasarım turu | Başlık ölçüleri, rol fotoğrafları, adım kartları, konu blokları, rehber, iç sayfalar, panel | Tamamlandı | `v2-final` |
-| 25.12.2026 telefon düzeni | Sabit üyelik çubuğu, yana kayan adımlar, kısalan rol sayfaları | Tamamlandı | `v2-mobil` |
+| 25.12.2026 telefon düzeni | Sabit üyelik çubuğu, yana kayan adımlar, kısalan rol sayfaları | Tamamlandı | `d52e895` |
 
 ## Yerelde açma
 

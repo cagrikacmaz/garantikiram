@@ -248,7 +248,7 @@ Metinler, kurallar ve tutarlar aynı kaldı. Yeni görünen sözler yalnızca "B
 
 ## 25.12.2026: Telefon düzeni
 
-Durum: tamamlandı. Etiket: `v2-mobil`.
+Durum: tamamlandı. Commit: `d52e895`.
 
 Yalnızca telefon genişliğinde (760 piksele kadar) geçerli. Tablet ve bilgisayar görünümü, metinler ve kurallar aynı.
 

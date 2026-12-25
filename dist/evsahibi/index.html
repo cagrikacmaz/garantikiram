@@ -105,7 +105,7 @@
       <p class="lead-text">Sözleşmeyi hazırlayın, Kiracınızı davet edin. Kira onun kartından çekilsin, sizin IBAN’ınıza geçsin.</p>
       <div class="actions">
         <a class="btn" href="../uye-ol/">Evinizi Ekleyin</a>
-        <a class="btn outline" href="#ucretler"><svg class="ic"><use href="#hesap"/></svg>Ücretinizi hesaplayın</a>
+        <a class="btn outline" href="#hesapla"><svg class="ic"><use href="#hesap"/></svg>Ücretinizi hesaplayın</a>
       </div>
     </div>
   </section>
@@ -123,7 +123,7 @@
         </div>
         <div class="paper-card"><table class="data-table"><thead><tr><th scope="col">Hak Edişi ödeyen</th><th scope="col">Aylık kesinti (TRY)</th><th scope="col">Aylık net kira (TRY)</th><th scope="col">Yeni sözleşmede ilk ödeme (TRY)</th></tr></thead><tbody><tr><th scope="row">Kiracı</th><td data-label="Aylık kesinti (TRY)">0,00</td><td data-label="Aylık net kira (TRY)">30.000,00</td><td data-label="Yeni sözleşmede ilk ödeme (TRY)">90.000,00</td></tr><tr><th scope="row">Yarı yarıya</th><td data-label="Aylık kesinti (TRY)">180,00</td><td data-label="Aylık net kira (TRY)">29.820,00</td><td data-label="Yeni sözleşmede ilk ödeme (TRY)">89.460,00</td></tr><tr><th scope="row">Ev Sahibi</th><td data-label="Aylık kesinti (TRY)">360,00</td><td data-label="Aylık net kira (TRY)">29.640,00</td><td data-label="Yeni sözleşmede ilk ödeme (TRY)">88.920,00</td></tr></tbody></table></div>
       </div>
-      <h3 class="calculator-title">Ücret hesaplama</h3>
+      <h3 class="calculator-title" id="hesapla">Ücret hesaplama</h3>
       <div class="calculator">
         <form id="fees" novalidate>
           <div class="field"><label for="rent">Aylık kira</label><div class="money"><input type="text" inputmode="numeric" id="rent" value="30.000" maxlength="11" autocomplete="off" aria-describedby="rent-error"><span>TRY</span></div><p class="field-error" id="rent-error" hidden></p></div>
@@ -170,6 +170,11 @@
   <div class="foot-bottom"><span>© 2026 GarantiKiram</span><span>Arayüz önizlemesi. Gerçek üyelik veya ödeme işlemi yapılmaz.</span></div>
  </div>
 </footer>
+<div class="join-bar" id="join-bar" inert>
+  <a class="btn" data-guest id="join-bar-go" href="../uye-ol/">Evinizi Ekleyin</a>
+  <a class="btn" data-unfinished hidden href="../profil/">Profilinizi tamamlayın</a>
+  <a class="btn outline" id="join-bar-fees" href="#hesapla"><svg class="ic" aria-hidden="true"><use href="#hesap"/></svg><span>Hesapla</span></a>
+</div>
 <dialog id="dialog" aria-labelledby="dialog-title">
   <div class="sheet">
     <button class="icon-btn" id="dismiss" aria-label="Kapat"><svg class="ic"><use href="#close"/></svg></button>

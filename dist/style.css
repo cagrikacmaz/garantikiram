@@ -1058,5 +1058,31 @@ dialog[open],.update{animation:lift .23s ease-out}
  .features strong{font-size:1rem}
  .article{column-gap:13px}
 }
+/* Phones: join bar, steps side by side, long topic texts on request. */
+.join-bar{display:none}
+@media(max-width:760px){
+ .join-bar{display:flex;gap:10px;position:fixed;z-index:15;inset:auto 0 0;padding:10px 20px max(10px,env(safe-area-inset-bottom));background:white;border-top:1px solid var(--line);box-shadow:0 -10px 30px #0d24250f;transform:translateY(100%);visibility:hidden;transition:transform .22s ease-out,visibility .22s}
+ .join-bar.on{transform:none;visibility:visible}
+ .join-bar .btn{flex:1;min-height:52px;padding:0 16px;font-size:1rem;white-space:nowrap}
+ .join-bar .outline{flex:none;padding:0 18px}
+ /* The longest label needs the room: the calculator link keeps its icon only. */
+ [data-role=emlakci] .join-bar .outline{position:relative;padding:0 16px}
+ [data-role=emlakci] .join-bar .outline span{position:absolute;inset:0;opacity:0;overflow:hidden}
+ .how.wrap{width:100%}
+ .how .section-head{padding-inline:20px}
+ .deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:0 20px 6px;scrollbar-width:none}
+ .deck::-webkit-scrollbar{display:none}
+ .deck .step{flex:0 0 min(84%,340px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--bg);border-radius:18px;padding:22px 18px 18px}
+ .step-text,.step:first-child .step-text{padding-block:0 18px;align-content:start}
+ .deck .step-text p{grid-column:1/-1}
+ .step-text i,.step-text.now i{background:var(--green);border-color:var(--green);color:white}
+ .step-text.now h3{color:inherit}
+ .deck .sample,.deck .step:last-child .sample{flex:1;margin:0;background:white}
+ .topic-text.short p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+ .topic-text.short p+p{display:none}
+ .worked.short .paper-card,.worked.short .worked-text p+p{display:none}
+ :is(.topic-text,.worked-text)>.text-link{margin-top:12px;min-height:44px}
+ #hesapla{scroll-margin-top:24px}
+}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 

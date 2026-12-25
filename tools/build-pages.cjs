@@ -264,6 +264,7 @@ const pages=[
   ...accountPages({roles,roleIds,icon,attr})
 ];
 
+const barPages=['home','how','role','guide','article','faq'];
 function render(folder,build){
   // Every link is relative, so the site works under any path.
   const root=folder?'../'.repeat(folder.split('/').length):'./';
@@ -274,6 +275,8 @@ function render(folder,build){
   const vars={
     root,
     presenter:'',
+    // Phones: the way to membership stays at hand on the pages that inform.
+    joinBar:barPages.includes(page.page)?template('partials/join-bar').replace('{{barText}}',page.join||'Üye Ol').replace('{{barFees}}',onRole?'\n  <a class="btn outline" id="join-bar-fees" href="#hesapla"><svg class="ic" aria-hidden="true"><use href="#hesap"/></svg><span>Hesapla</span></a>':'').replaceAll('{{root}}',root)+'\n':'',
     shareType:'website',
     ...page,
     description:attr(page.description),

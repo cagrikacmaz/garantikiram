@@ -105,7 +105,7 @@
       <p class="lead-text">Depozitoyu, ilk kirayı ve Emlakçı komisyonunu kredi kartınızla ödeyin. Sonraki kiralar, sözleşmenizdeki günde kartınızdan çekilsin.</p>
       <div class="actions">
         <a class="btn" href="../uye-ol/">Hemen Başla</a>
-        <a class="btn outline" href="#ucretler"><svg class="ic"><use href="#hesap"/></svg>Ücretinizi hesaplayın</a>
+        <a class="btn outline" href="#hesapla"><svg class="ic"><use href="#hesap"/></svg>Ücretinizi hesaplayın</a>
       </div>
     </div>
   </section>
@@ -123,7 +123,7 @@
         </div>
         <div class="paper-card"><table class="sum-table"><thead><tr><th scope="col">İlk ödeme</th><th scope="col">Tutar (TRY)</th></tr></thead><tbody><tr><th scope="row">Depozito</th><td data-label="Tutar (TRY)">60.000,00</td></tr><tr><th scope="row">İlk kira</th><td data-label="Tutar (TRY)">30.000,00</td></tr><tr><th scope="row">Emlakçı komisyonu</th><td data-label="Tutar (TRY)">30.000,00</td></tr><tr><th scope="row">Emlakçı komisyonu KDV (%20)</th><td data-label="Tutar (TRY)">6.000,00</td></tr><tr><th scope="row">GarantiKiram Hak Edişi (%1)</th><td data-label="Tutar (TRY)">900,00</td></tr><tr><th scope="row">GarantiKiram Hak Edişi KDV (%20)</th><td data-label="Tutar (TRY)">180,00</td></tr><tr class="sum"><th scope="row">Toplam</th><td data-label="Tutar (TRY)">127.080,00</td></tr></tbody></table></div>
       </div>
-      <h3 class="calculator-title">Ücret hesaplama</h3>
+      <h3 class="calculator-title" id="hesapla">Ücret hesaplama</h3>
       <div class="calculator">
         <form id="fees" novalidate>
           <div class="field"><label for="rent">Aylık kira</label><div class="money"><input type="text" inputmode="numeric" id="rent" value="30.000" maxlength="11" autocomplete="off" aria-describedby="rent-error"><span>TRY</span></div><p class="field-error" id="rent-error" hidden></p></div>
@@ -172,6 +172,11 @@
   <div class="foot-bottom"><span>© 2026 GarantiKiram</span><span>Arayüz önizlemesi. Gerçek üyelik veya ödeme işlemi yapılmaz.</span></div>
  </div>
 </footer>
+<div class="join-bar" id="join-bar" inert>
+  <a class="btn" data-guest id="join-bar-go" href="../uye-ol/">Hemen Başla</a>
+  <a class="btn" data-unfinished hidden href="../profil/">Profilinizi tamamlayın</a>
+  <a class="btn outline" id="join-bar-fees" href="#hesapla"><svg class="ic" aria-hidden="true"><use href="#hesap"/></svg><span>Hesapla</span></a>
+</div>
 <dialog id="dialog" aria-labelledby="dialog-title">
   <div class="sheet">
     <button class="icon-btn" id="dismiss" aria-label="Kapat"><svg class="ic"><use href="#close"/></svg></button>

@@ -115,7 +115,7 @@ function setRole(id){
   $('#story p').textContent=data.story;
   reveal($('#story'));
   $$('[data-role-link]').forEach(a=>a.setAttribute('href',root+id+'/'));
-  $('#join').textContent=data.join;
+  $('#join').textContent=$('#join-bar-go').textContent=data.join;
   $$('[data-about]').forEach(part=>part.hidden=part.dataset.about!==id);
   reveal($('[data-about="'+id+'"] .about-cards'));
 }
@@ -305,3 +305,47 @@ const cookieActions={
 $$('[data-cookies]').forEach(b=>b.onclick=()=>cookieActions[b.dataset.cookies]());
 if(!cookieChoice())bandState(true);
 addEventListener('resize',()=>{if(!band.hidden)bandState(true)});
+
+// Phones: the join bar comes when no other way to membership is on screen, and stays away
+// from the footer, the cookie band, the open menu and the on-screen keyboard.
+const bar=$('#join-bar');
+if(bar){
+  const inView=new Set();
+  let typing=false;
+  const show=()=>{
+    const on=!inView.size && !typing && band.hidden && !menu.classList.contains('open') && Boolean($('a:not([hidden])',bar));
+    bar.classList.toggle('on',on);
+    bar.inert=!on;
+  };
+  const watch=new IntersectionObserver(items=>{
+    items.forEach(item=>item.isIntersecting?inView.add(item.target):inView.delete(item.target));
+    show();
+  },{rootMargin:'-70px 0px 0px'});
+  const own=$$('.hero .actions,.page-head,.article-head,.closing,.prose>.btn,body>footer');
+  own.forEach(node=>{inView.add(node);watch.observe(node)});
+  const feesLink=$('#join-bar-fees');
+  if(feesLink)new IntersectionObserver(([item])=>feesLink.hidden=item.isIntersecting,{rootMargin:'-20% 0px -20% 0px'}).observe($('.calculator'));
+  document.addEventListener('focusin',e=>{typing=e.target.matches('main input:not([type=checkbox])');show()});
+  document.addEventListener('focusout',()=>{typing=false;show()});
+  new MutationObserver(show).observe(band,{attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(show).observe(menu,{attributes:true,attributeFilter:['class']});
+  // A member with a finished profile needs no invitation.
+  session.then(member=>{if(member && Object.values(member.profiles).some(p=>p?.complete))bar.remove()});
+}
+
+// Phones: long topic texts and the worked example open on request. Nothing leaves the page.
+if(matchMedia('(max-width:760px)').matches){
+  const shorten=(part,label,place,focus)=>{
+    part.classList.add('short');
+    const more=document.createElement('button');
+    more.type='button';more.className='text-link';more.textContent=label;
+    more.onclick=()=>{part.classList.remove('short');more.remove();focus.tabIndex=-1;focus.focus({preventScroll:true})};
+    place.append(more);
+  };
+  $$('.topic-text').forEach(text=>{
+    const words=$$('p',text);
+    if(words.map(p=>p.textContent).join(' ').length>=300)shorten(text,'Devamını okuyun',text,words[0]);
+  });
+  const worked=$('.worked');
+  if(worked)shorten(worked,'Örnek hesabı görün',$('.worked-text',worked),$('.worked-text h2',worked));
+}

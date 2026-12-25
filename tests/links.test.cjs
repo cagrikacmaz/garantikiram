@@ -82,6 +82,16 @@ for(const pattern of [/<title>(.*?)<\/title>/,/<meta name="description" content=
     else seen.set(value,name(file));
   }
 }
+// Phones: the join bar is on the pages that inform and nowhere else, closed until the script opens it,
+// and the calculator links reach the calculator.
+const informing=/^\/(?:|nasil-calisir\/|sss\/|rehber\/.*|(?:kiraci|emlakci|evsahibi)\/)$/;
+for(const [file,text] of html){
+  const page=name(file), bar=text.match(/<div class="join-bar" id="join-bar" inert>[\s\S]*?<\/div>/)?.[0];
+  if(Boolean(bar)!==informing.test(page))errors.push(page+(bar?': has a join bar':': no join bar'));
+  const role=roles[page.replace(/\//g,'')];
+  if(bar && !bar.includes('>'+(role||page==='/' && roles.kiraci||{join:'Üye Ol'}).join+'</a>'))errors.push(page+': wrong label in the join bar');
+  if(role && [...text.matchAll(/href="#hesapla"/g)].length!==2)errors.push(page+': two links should reach the calculator');
+}
 // What search engines and shared links see.
 const {siteUrl,searchEngines}=config;
 const listed=[...fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);

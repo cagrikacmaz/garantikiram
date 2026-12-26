@@ -180,7 +180,7 @@
     menus:{
       kiraci:[['','sozlesmeler','odemeler','bildirimler'],['kartlar','bilgiler','policeler','izinler','onaylar']],
       evsahibi:[['','sozlesmeler','odemeler','mulkler'],['bildirimler','bilgiler','policeler','izinler','onaylar']],
-      emlakci:[['','sozlesmeler','portfoy','komisyonlar'],['bildirimler','kartlar','bilgiler','izinler','onaylar']],
+      emlakci:[['','sozlesmeler','portfoy','komisyonlar'],['bildirimler','bilgiler','izinler','onaylar']],
       // Before the first profile is finished.
       none:[['','bilgiler','bildirimler'],['izinler','onaylar']]
     },
@@ -230,7 +230,6 @@
     },
     // From the requirements
     cardsText:'Buradaki kart bilgileriniz kira sözleşmesi kapsamında yapılması gereken ödemeler (depozito, ilk kira, aylık kira ve seçildiyse GarantiKiram Hak Edişi) için kullanılacaktır.',
-    cardsTextAgent:'Buradaki kartlarınız GarantiKiram’a yapılacak ödemeler için kullanılır.',
     marketing:{
       text:'Kampanya ve tanıtım mesajları için izinlerinizi buradan açıp kapatabilirsiniz.',
       note:'Sözleşme, davetiye ve ödeme bildirimleri işlem mesajıdır. İzinleriniz kapalı olsa da gelmeye devam eder.',

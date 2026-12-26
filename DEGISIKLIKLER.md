@@ -259,3 +259,12 @@ Yalnızca telefon genişliğinde (760 piksele kadar) geçerli. Tablet ve bilgisa
 - "Ücretinizi hesaplayın" her genişlikte ücret hesaplama başlığına götürüyor. (M-04)
 - Ev Sahibi sayfası telefonda 12,9 ekrandan 9,9 ekrana, Kiracı 11,6'dan 9,3'e, Emlakçı 9,2'den 7,2'ye indi. (M-02, M-03)
 - Bağlantı testi üyelik çubuğunun doğru sayfalarda ve doğru yazıyla durduğunu da denetliyor. (teknik)
+
+## 26.12.2026: İlk geri bildirim düzeltmeleri
+
+Durum: tamamlandı.
+
+- Profilini tamamlayan üye ana sayfada rol sekmesini değiştirince alttaki tanıtım da değişiyor. Önceden Kiracıda kalıyordu. (G-01)
+- Danışma Hattı alt bilgide ve Bize Ulaşın sayfasında, destek e-postası Bize Ulaşın sayfasında görünüyor. (G-02)
+- Giriş yapmış ve profilini tamamlamış üyede ana sayfa kendi rolüyle açılıyor, üyelik butonunun yerinde "Hesabıma git" duruyor. Diğer rollerin sekmeleri yine geziliyor. (G-03)
+- Emlakçının panelinde Ödeme Yöntemlerim bölümü yok. Kart yalnızca Kiracının ödemeleri için ekleniyor. (G-04, PRD §16.1 ve U-63 için karar bekliyor)

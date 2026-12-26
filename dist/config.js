@@ -41,8 +41,8 @@
       }
     },
     // Shown in the footer and on Bize Ulaşın. Each one is hidden while it is empty.
-    supportPhone:'',
-    supportEmail:'',
+    supportPhone:'0530 404 30 00',
+    supportEmail:'destek@garantikiram.com.tr',
     companyAddress:'',
     insuranceSite:'GarantiKiramsigorta.com.tr',
     // Turn on when the address above answers. Until then the redirect is only explained.

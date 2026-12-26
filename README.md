@@ -184,7 +184,6 @@ gh workflow run deploy.yml --ref main
 - Google ve Apple düğmeleri, şirketlerin güncel marka kurallarıyla karşılaştırılmalı.
 - `searchEngines` değeri `true` yapılmalı. O zamana kadar her sayfa aramalara kapalıdır, bağlantı testi de bunu denetler.
 - Hukuki metinler ve taslak metinler onaylı sürümleriyle değiştirilmeli.
-- Danışma Hattı numarası ve iletişim bilgileri kesinleşmeli.
 - Sigorta sitesi açıldığında `insuranceSiteLive` değeri `true` yapılmalı.
 - Logo, iletilen düşük çözünürlüklü referans üzerinden tipografik olarak dizildi. Nihai vektör logo ile değiştirilebilir.
 

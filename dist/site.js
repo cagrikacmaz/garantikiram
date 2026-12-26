@@ -99,11 +99,20 @@ const sectionWatch=new IntersectionObserver(items=>{
 $$('a[href^="#"]',menu).forEach(a=>sectionWatch.observe($(a.hash)));
 
 // Landing: the tabs change the banner, the story, the button and the paragraph below.
-let role=document.body.dataset.role||'kiraci';
+let role=document.body.dataset.role||'kiraci', signedUp=false;
 if(document.body.dataset.role)arrival.setRole(role);
 if(document.body.dataset.page==='home'){
   $$('[data-role]').forEach(b=>b.onclick=()=>{setRole(b.dataset.role);arrival.setRole(role)});
   if(arrival.campaignRole)setRole(arrival.campaignRole);
+  // A member with a finished profile starts with their own role and goes to their account.
+  session.then(member=>{
+    if(!member?.profiles[member.active]?.complete)return;
+    const join=$('#join');
+    signedUp=true;
+    join.textContent=join.dataset.memberText;
+    join.href=root+'hesabim/';
+    if(!arrival.campaignRole)setRole(member.active);
+  });
 }
 function setRole(id){
   if(role===id)return;
@@ -115,7 +124,8 @@ function setRole(id){
   $('#story p').textContent=data.story;
   reveal($('#story'));
   $$('[data-role-link]').forEach(a=>a.setAttribute('href',root+id+'/'));
-  $('#join').textContent=$('#join-bar-go').textContent=data.join;
+  // The bar at the bottom is not there for a member with a finished profile.
+  if(!signedUp)$$('#join,#join-bar-go').forEach(link=>link.textContent=data.join);
   $$('[data-about]').forEach(part=>part.hidden=part.dataset.about!==id);
   reveal($('[data-about="'+id+'"] .about-cards'));
 }

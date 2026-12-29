@@ -44,6 +44,8 @@
     supportPhone:'0530 404 30 00',
     supportEmail:'destek@garantikiram.com.tr',
     companyAddress:'',
+    // Where “bu linkten” leads in the answer for a visitor without a credit card. Plain words while empty.
+    cardApplication:'',
     insuranceSite:'GarantiKiramsigorta.com.tr',
     // Turn on when the address above answers. Until then the redirect is only explained.
     insuranceSiteLive:false,

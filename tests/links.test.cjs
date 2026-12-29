@@ -4,6 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const dist=path.join(__dirname,'..','dist');
 const {roles}=require('../dist/content/roles.js');
+const {roleQuestions}=require('../dist/content/faq.js');
 const {panels}=require('../dist/content/panels.js');
 const {cookies}=require('../dist/content/cookies.js');
 const {account}=require('../dist/content/account.js');
@@ -92,7 +93,17 @@ for(const [file,text] of html){
   if(bar && !bar.includes('>'+(role||page==='/' && roles.kiraci||{join:'Üye Ol'}).join+'</a>'))errors.push(page+': wrong label in the join bar');
   if(role && [...text.matchAll(/href="#hesapla"/g)].length!==2)errors.push(page+': two links should reach the calculator');
 }
+// The questions of a role are the same on the landing, on the page of the role and in the full list.
+const listOf=text=>[...text.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g)].map(([,question,answer])=>question.replace(/<small>.*?<\/small>/,'').replace(/<\/?span>/g,'')+' '+answer);
 const pageOf=folder=>html.get(path.join(dist,folder,'index.html'));
+const fullList=listOf(pageOf('sss'));
+if(new Set(fullList).size!==fullList.length)errors.push('/sss/: a question is there twice');
+for(const [id,{address}] of Object.entries(roles)){
+  const own=listOf(pageOf(address).match(/<h2>Aklınıza takılanlar<\/h2>[\s\S]*?<\/section>/)[0]);
+  const landing=listOf(pageOf('').match(new RegExp('data-questions="'+id+'"[^>]*>(.*?)</div>'))[1]);
+  if(own.length!==roleQuestions[id].length || own.join()!==landing.join())errors.push('/'+address+'/: other questions than on the landing');
+  if(own.some(item=>!fullList.includes(item)))errors.push('/'+address+'/: a question is missing from /sss/');
+}
 // A role that was renamed: the old page only sends visitors on, and nothing leads to it.
 const forwards=new Map(Object.entries(roles).filter(([id,{address}])=>id!==address).map(([id,{address}])=>['/'+id+'/','/'+address+'/']));
 for(const [from,to] of forwards){

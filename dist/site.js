@@ -101,7 +101,7 @@ const sectionWatch=new IntersectionObserver(items=>{
 },{rootMargin:'-24% 0px -65% 0px'});
 $$('a[href^="#"]',menu).forEach(a=>sectionWatch.observe($(a.hash)));
 
-// Landing: the tabs change the banner, the story, the button and the paragraph below.
+// Landing: the tabs change the banner, the story, the button, the paragraph below and the questions.
 let role=document.body.dataset.role||'kiraci', signedUp=false;
 if(document.body.dataset.role)arrival.setRole(role);
 if(document.body.dataset.page==='home'){
@@ -131,6 +131,10 @@ function setRole(id){
   if(!signedUp)$$('#join,#join-bar-go').forEach(link=>link.textContent=data.join);
   $$('[data-about]').forEach(part=>part.hidden=part.dataset.about!==id);
   reveal($('[data-about="'+id+'"] .about-cards'));
+  $$('[data-questions]').forEach(part=>part.hidden=part.dataset.questions!==id);
+  $('#questions-head use').setAttribute('href','#'+data.icon);
+  $('#questions-head span').textContent=data.name+' için';
+  reveal($('[data-questions="'+id+'"]'));
 }
 
 // Interim page: carry the section the visitor asked for to the role page.

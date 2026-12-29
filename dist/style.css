@@ -134,6 +134,7 @@ summary:hover,details[open] summary{color:var(--green)}
 summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--green),var(--green)) center/100% 2px no-repeat,linear-gradient(var(--green),var(--green)) center/2px 100% no-repeat}
 details[open] summary::after{background-size:100% 2px,0 0}
 details p{padding:0 26px 24px 0;max-width:66ch}
+.accordions p a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
 
 /* Fee form and receipt */
 .calculator{grid-template-columns:45fr 48fr;align-items:start}
@@ -172,6 +173,11 @@ form .text-link{justify-self:start}
 .article strong{font-weight:600;font-size:clamp(1.22rem,1.65vw,1.52rem);letter-spacing:-.032em;line-height:1.27;max-width:26ch;text-wrap:balance}
 .faq{grid-template-columns:34fr 59fr;align-items:start}
 .faq h2{padding-top:12px}
+/* Landing: the role stands under the title, and both stay beside the questions. */
+.questions-head{position:sticky;top:calc(var(--header) + 20px)}
+.questions-head p{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:clamp(1.03rem,1.25vw,1.18rem);font-weight:570;color:var(--ink)}
+.questions-head i{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:#e3f0e8;color:var(--green)}
+.questions-head .ic{width:23px;height:23px}
 footer{background:#102f2c;color:white;padding:60px 0 24px}
 .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr .8fr;gap:36px;padding-bottom:48px}
 .foot-top>div{display:flex;flex-direction:column;align-items:start;gap:12px}
@@ -958,7 +964,7 @@ dialog[open],.update{animation:lift .23s ease-out}
  .article.feature :is(strong,small){grid-column:1}
  .article.feature strong{font-size:1.7rem}
  .article.feature small{margin-top:10px;font-size:1rem}
- .faq-groups .faq h2{position:static}
+ .faq-groups .faq h2,.questions-head{position:static}
  .example-bg{min-height:0;padding:26px 5%;border-radius:18px}
  .sample{padding:20px}
  .sample-title{gap:8px;margin-bottom:12px}
@@ -974,6 +980,8 @@ dialog[open],.update{animation:lift .23s ease-out}
  .article span{margin:0;align-self:end;font-size:.875rem}
  .article strong{font-size:1.09rem}
  .faq h2{padding:0}
+ .questions-head p{margin-top:16px}
+ .questions-head i{width:40px;height:40px;border-radius:12px}
  .faq{gap:15px}
  .foot-top{grid-template-columns:1fr 1fr;gap:30px 20px}
  .foot-top>div:first-child{grid-column:1/-1}
@@ -1065,6 +1073,8 @@ dialog[open],.update{animation:lift .23s ease-out}
  .join-bar.on{transform:none;visibility:visible}
  .join-bar .btn{flex:1;min-height:52px;padding:0 16px;font-size:1rem;white-space:nowrap}
  .join-bar .outline{flex:none;padding:0 18px}
+ /* A row reached with the keyboard stops above the bar, not under it. */
+ html:has(.join-bar.on){scroll-padding-bottom:84px}
  /* The longest label needs the room: the calculator link keeps its icon only. */
  [data-role=emlakci] .join-bar .outline{position:relative;padding:0 16px}
  [data-role=emlakci] .join-bar .outline span{position:absolute;inset:0;opacity:0;overflow:hidden}

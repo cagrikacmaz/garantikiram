@@ -9,7 +9,7 @@ const {config}=require('../dist/config.js');
 const {quote}=require('../dist/fees.js');
 const {money,percent}=require('../dist/format.js');
 const {roles}=require('../dist/content/roles.js');
-const {faq}=require('../dist/content/faq.js');
+const {faq,roleQuestions}=require('../dist/content/faq.js');
 const {guide}=require('../dist/content/guide.js');
 const {legal}=require('../dist/content/legal.js');
 const {cookies}=require('../dist/content/cookies.js');
@@ -71,8 +71,10 @@ const structured=items=>items.length?'  <script type="application/ld+json">'+JSO
 
 // alt: empty where the picture only repeats the banner or decorates a link.
 const banner=(root,id,extra='',alt=config.roles[id].bannerAlt)=>'<img src="'+root+config.roles[id].banner+'" alt="'+attr(alt)+'"'+extra+'>';
+// Words of an answer that lead somewhere once config.js has the address.
+const linked=(text,[words,name]=[])=>config[name]?text.replace(words,'<a href="'+attr(config[name])+'" target="_blank" rel="noopener noreferrer">'+words+'</a>'):text;
 // role: who the question is for, where the page does not say it.
-const accordions=(items,named)=>items.map(({q,a,role})=>'<details><summary>'+(named && role?'<span>'+fill(q)+'<small>'+roles[role].name+' için</small></span>':fill(q))+'</summary><p>'+fill(a)+'</p></details>').join('');
+const accordions=(items,named)=>items.map(({q,a,role,link})=>'<details><summary>'+(named && role?'<span>'+fill(q)+'<small>'+roles[role].name+' için</small></span>':fill(q))+'</summary><p>'+linked(fill(a),link)+'</p></details>').join('');
 const anchor=text=>plain(text).toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>'cgiosu'['çğıöşü'.indexOf(c)]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const sections=items=>items.map(([title,text])=>'\n      <h2 id="'+anchor(title)+'">'+fill(title)+'</h2><p>'+fill(text)+'</p>').join('');
 const contents=(name,items)=>'<div class="contents" role="navigation" aria-label="'+name+'"><strong>'+name+'</strong>'+items.map(([title])=>'<a href="#'+anchor(title)+'">'+fill(title)+'</a>').join('')+'</div>';
@@ -129,7 +131,10 @@ function home(root){
     heroTitle:role.title[0]+'<br><span>'+role.title[1]+'</span>',
     heroStory:role.story,
     join:role.join,
-    about:roleIds.map(id=>aboutRole(id,id===first)).join('')
+    about:roleIds.map(id=>aboutRole(id,id===first)).join(''),
+    questionsIcon:icon(role.icon),
+    questionsRole:role.name+' için',
+    questions:roleIds.map(id=>'<div class="accordions" data-questions="'+id+'"'+(id===first?'':' hidden')+'>'+accordions(roleQuestions[id])+'</div>').join('')
   };
 }
 
@@ -175,7 +180,7 @@ function rolePage(id){
       exampleTable:exampleTable(role.example),
       exampleAfter:role.example.after.map(line=>'        <p>'+fill(line)+'</p>\n').join(''),
       feeFields:fields,
-      questions:accordions(faq.flatMap(([,items])=>items).filter(item=>item.role===id).sort((a,b)=>a.place-b.place)),
+      questions:accordions(roleQuestions[id]),
       articles:guide.filter(item=>item.roles.includes(id)).map(item=>articleCard(root,item)).join(''),
       joinTitle:role.title.join(' ')
     };

@@ -139,7 +139,7 @@ function updateQuote(){
   $('#limit').classList.toggle('alert',over);
   const result=quote({role,rent:amount,deposit:+$('#deposit').value,payer:$('#payer').value,insurance:insured,premiumPayer:$('#premium').value,broker:brokerage,commission:numberOf(commission)});
   $('#result').innerHTML=amount ? '<div>'+result.title+'</div><strong>'+tl(result.total)+'</strong>'+specs(result.rows) : '<div>Sonucu görmek için aylık kirayı girin.</div>';
-  $('#rate-note').textContent=role===2?'Örnek hesaplama. Komisyon için %20 KDV varsayılmıştır. Fatura doğrulamasından sonra ödeme yapılır.':'Örnek hesaplama. Kira ve depozito için %1 hizmet bedeli ve bu bedel üzerinden %20 KDV esas alınır. Banka komisyonu hariçtir. Kesin tutarlar ödeme öncesinde gösterilir.';
+  $('#rate-note').textContent=role===2?'Örnek hesaplama. Komisyon için %20 KDV varsayılmıştır. Fatura doğrulamasından sonra ödeme yapılır.':'Örnek hesaplama. Kira ve depozito için %1 hizmet bedeli ve bu bedel üzerinden %20 KDV esas alınır. Kesin tutarlar ödeme öncesinde gösterilir.';
 }
 $('#fees').oninput=e=>{
   if(e.target===rent || e.target===commission)formatMoney(e.target);

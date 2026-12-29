@@ -22,6 +22,7 @@ Kısaca değişenler:
 - Süren bir kira sözleşmesi GarantiKiram'a taşınabiliyor. Kurallar 23.12.2026 tarihli gereksinimlere göre güncel.
 - Son tasarım turunda her rol kendi fotoğrafını aldı; rol sayfaları, rehber, iç sayfalar ve panelin görünümü yenilendi.
 - Telefonda üyelik butonu bilgi sayfalarında hep elin altında, rol sayfaları daha kısa.
+- Üçüncü rolün adı Mülk Sahibi. Roller her yerde Kiracı, Emlakçı, Mülk Sahibi sırasıyla geçiyor, her rolün kendi soruları ana sayfada da var.
 
 Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 
@@ -35,6 +36,7 @@ Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 | 23.12.2026 güncellemesi | Yeni oran ve kurallar, yeni site metinleri, mevcut sözleşmeyi taşıma | Tamamlandı | `v2-prd23` |
 | 24.12.2026 son tasarım turu | Başlık ölçüleri, rol fotoğrafları, adım kartları, konu blokları, rehber, iç sayfalar, panel | Tamamlandı | `v2-final` |
 | 25.12.2026 telefon düzeni | Sabit üyelik çubuğu, yana kayan adımlar, kısalan rol sayfaları | Tamamlandı | `d52e895` |
+| 29.12.2026 Mülk Sahibi ve rol soruları | Rolün yeni adı, sırası ve adresi, üç rol için 28 soru | Tamamlandı | `v2-mulksahibi` |
 
 ## Yerelde açma
 
@@ -48,9 +50,10 @@ Site http://localhost:4173/ ve http://localhost:4173/garantikiram/ adreslerinde 
 
 | Adres | İçerik |
 |---|---|
-| `/` | Ana sayfa: rol sekmeleri ve rolün fotoğrafı, üç maddelik şerit, rolün tanıtımı ve örnek kartları |
+| `/` | Ana sayfa: rol sekmeleri ve rolün fotoğrafı, üç maddelik şerit, rolün tanıtımı ve örnek kartları, rolün soruları |
 | `/nasil-calisir/` | Fotoğraflı üç kartla rol seçimi. `?bolum=ucretler` istenen bölümü rol sayfasına taşır |
-| `/kiraci/`, `/emlakci/`, `/evsahibi/` | Dört adım ve yanlarında üst üste binen örnek kartlar, çizimli konu blokları, örnek tablo, ücret hesaplama, sorular, rehber yazıları, son çağrı |
+| `/kiraci/`, `/emlakci/`, `/mulksahibi/` | Dört adım ve yanlarında üst üste binen örnek kartlar, çizimli konu blokları, örnek tablo, ücret hesaplama, sorular, rehber yazıları, son çağrı |
+| `/evsahibi/` | Mülk Sahibi sayfasının eski adresi. Ziyaretçiyi `/mulksahibi/` adresine götürür, site haritasında yoktur |
 | `/rehber/` ve altındaki yazılar | Kira rehberi: bir büyük, dört küçük yazı kartı. Yazılarda kapak fotoğrafı, bölüm listesi, uygun olanlarda örnek kart |
 | `/sss/` | Sıkça sorulan sorular, arama ve konu süzgeci |
 | `/bize-ulasin/` | İletişim formu. Telefon, e-posta ve adres `config.js` içinde boşken gizlidir |
@@ -59,19 +62,19 @@ Site http://localhost:4173/ ve http://localhost:4173/garantikiram/ adreslerinde 
 | `/devam-et/?ile=garanti` | Garanti BBVA, `google` ve `apple` ile devam etme |
 | `/kredi-karti/` | İlk girişten sonraki kredi kartı sorusu |
 | `/hosgeldin/` | Karşılama: rol, tanıtım filmi, sonraki adım |
-| `/profil/?tur=kiraci` | Hesabımı Tamamla adımları. `tur` değeri `kiraci`, `emlakci` ya da `evsahibi` olur |
+| `/profil/?tur=kiraci` | Hesabımı Tamamla adımları. `tur` değeri `kiraci`, `emlakci` ya da `mulksahibi` olur. Eski `evsahibi` değeri de kabul edilir |
 | `/hesabim/` | Panel. `?bolum=` ile bölümler: `sozlesmeler`, `odemeler`, `kartlar`, `mulkler`, `portfoy`, `komisyonlar`, `bildirimler`, `bilgiler` ve diğerleri |
 | `/kira-sozlesmesi/` | Yeni sözleşme ya da taşıma seçimi, sözleşme rehberi ve sekiz adım. `?no=` yarım kalan sözleşmeyi açar |
 | `/sozlesme-tasima/?no=` | Mevcut kira sözleşmesini taşıma formu ve önizlemesi |
 | `/sozlesme-durumu/?no=` | Davetiyeler, onaylar, düzeltme talebi, hesaba geçecek tutarlar |
-| `/davet/?no=&rol=` | Davet edilen kişinin sayfası. Üye olmayana da açılır |
+| `/davet/?no=&rol=` | Davet edilen kişinin sayfası. Üye olmayana da açılır. `rol`, `tur` ile aynı değerleri alır |
 | `/odeme/?no=` | Ön bilgilendirme, isteğe bağlı sigorta, ödeme onayı, kart, banka sayfası, sonuç. Taşımada önce kart seçilir ve düzenli ödeme onaylanır |
 | `/kart-ekle/`, `/mulk-ekle/` | Kart ve taşınmaz ekleme |
 | `/sozlesme-belgesi/?no=` | Kira sözleşmesi belgesi, A4 |
 
-Hesap sayfaları yalnızca giriş yapan üyeye açılır, ziyaretçiler Giriş sayfasına yönlenir. Tek istisna `/davet/` sayfasıdır. Yeni kira sözleşmesini yalnızca Ev Sahibi ya da Emlakçı başlatabilir. Mevcut sözleşmeyi Ev Sahibi de Kiracı da taşıyabilir.
+Hesap sayfaları yalnızca giriş yapan üyeye açılır, ziyaretçiler Giriş sayfasına yönlenir. Tek istisna `/davet/` sayfasıdır. Yeni kira sözleşmesini yalnızca Mülk Sahibi ya da Emlakçı başlatabilir. Mevcut sözleşmeyi Mülk Sahibi de Kiracı da taşıyabilir.
 
-Girişten sonra açılan sayfa: tamamlanmış sözleşme varsa panel, yarım kalan sözleşme varsa kalınan adım, profil yoksa karşılama. Profili hazır, sözleşmesi olmayan Ev Sahibi sözleşme seçimine, Emlakçı sözleşme rehberine, Kiracı gelen davetiyelere gider.
+Girişten sonra açılan sayfa: tamamlanmış sözleşme varsa panel, yarım kalan sözleşme varsa kalınan adım, profil yoksa karşılama. Profili hazır, sözleşmesi olmayan Kiracı gelen davetiyelere, Emlakçı sözleşme rehberine, Mülk Sahibi sözleşme seçimine gider.
 
 ## Klasörler
 
@@ -97,10 +100,12 @@ HTML dosyaları elle düzenlenmez, `templates` ve `dist/content` içeriğinden �
 node tools/build-pages.cjs
 ```
 
-- `dist/config.js`: oranlar, özellik anahtarları, rol görselleri ve filmleri, Danışma Hattı numarası, iletişim bilgileri, sigorta sitesi adresi, sitenin kendi adresi. Görsel değiştirmek tek satırdır.
+- `dist/config.js`: oranlar, özellik anahtarları, rol görselleri ve filmleri, Danışma Hattı numarası, iletişim bilgileri, sigorta sitesi adresi, kredi kartı başvuru adresi, sitenin kendi adresi. Görsel değiştirmek tek satırdır.
 - `dist/content/`: metinler. Taslak olanlar dosya içinde "Draft" notuyla işaretlidir.
   - `roles.js` içindeki `about` ana sayfadaki tanıtımdır: `lead` başlık, `points` simgeli üç satır, `before` ve `step` yanında duran örnek kartların adım sırası (0'dan başlar).
   - `roles.js` içindeki `topics` konu bloklarıdır: `size` on iki sütundan kaçını kapladığı, `art` çizimi, `dark` koyu zemin, `plain` zeminsiz satır. Çizimler `tools/build-pages.cjs` içindeki `arts` altında tanımlıdır, tutarları `fees.js` hesaplar.
+  - `faq.js` içindeki `roleQuestions` rollerin sorularıdır. Ana sayfa, rol sayfaları ve SSS aynı listeyi okur. `topic` sorunun SSS'deki konusu, `pending` onay bekleyen yanıtın işaretidir (sitede görünmez), `link` yanıttaki sözcükleri `config.js` içindeki bir adrese bağlar.
+  - `roles.js` içindeki `address`, rolün adreslerde geçen adıdır. Kodda ve tarayıcıda saklanan kayıtlarda Mülk Sahibinin anahtarı `evsahibi` olarak kaldı.
   - `guide.js` içindeki `example`, yazının yanında duran örnek kartın rolü ve adım sırasıdır. Boş bırakılabilir.
 - `dist/fees.js`: ücret hesabı. Arayüzden bağımsızdır, tarayıcıda ve Node'da çalışır.
 - `dist/rules.js`: telefon, e-posta, şifre, T.C. kimlik numarası, IBAN ve tarih kuralları.
@@ -126,13 +131,13 @@ Kart ekleme ekranı yalnızca üç örnek numarayı tanır, başka numara kabul 
 
 `dist/config.js` içinde `demoHelpers` açıkken üyelik ve profil sayfalarının üstünde kesik çizgili sarı bir şerit çıkar:
 
-- Üç örnek hesap arasında geçiş: Elif Kaya (Kiracı), Hikmet Aydın (Ev Sahibi), Derya Şahin (Emlakçı). Giriş sayfasındaki "Formu doldur" düğmesi giriş bilgilerini yazar, "Kodsuz gir" doğrudan hesabı açar.
+- Üç örnek hesap arasında geçiş: Elif Kaya (Kiracı), Derya Şahin (Emlakçı), Hikmet Aydın (Mülk Sahibi). Giriş sayfasındaki "Formu doldur" düğmesi giriş bilgilerini yazar, "Kodsuz gir" doğrudan hesabı açar.
 - Sözleşme, davet ve ödeme sayfalarında "[ad] olarak devam et" düğmeleri: sözleşmedeki diğer kişiye ve onu bekleyen ekrana tek dokunuşla geçer.
 - "Bu ekranı örnek bilgiyle doldur".
 - "Demo verisini sıfırla": üyelikleri ve yarım kalan formları siler.
 - **Hata gösterme:** "Doğrulamalar hata versin" anahtarı açıkken bütün sahte kontroller hata verir: kod, şifre, Garanti BBVA, Google, Apple, UAVT adresi, IBAN, kart, ödeme ve profilin son onayı. Anahtar kapatılınca aynı işlem geçer. Hata göstermenin tek yolu budur.
 
-Bütün zinciri tek tarayıcıda göstermek için: Hikmet Aydın ile girin, "Kira Sözleşmesi Oluştur" düğmesine basıp yeni sözleşmeyi seçin, sekiz adımı örnek bilgiyle doldurup davetiyeyi gönderin. "Elif Kaya olarak devam et" ile daveti onaylayıp ödeyin. Sonra "Hikmet Aydın olarak devam et" ile Ev Sahibinin ekranına dönün.
+Bütün zinciri tek tarayıcıda göstermek için: Hikmet Aydın ile girin, "Kira Sözleşmesi Oluştur" düğmesine basıp yeni sözleşmeyi seçin, sekiz adımı örnek bilgiyle doldurup davetiyeyi gönderin. "Elif Kaya olarak devam et" ile daveti onaylayıp ödeyin. Sonra "Hikmet Aydın olarak devam et" ile Mülk Sahibinin ekranına dönün.
 
 Taşımayı göstermek için aynı düğmeden "Mevcut kira sözleşmesini GarantiKiram'a taşı" seçilir. Hikmet Aydın ile de Elif Kaya ile de başlatılabilir. Kira ödeme günü olarak bugünün günü seçilirse ilk kira onayla birlikte çekilir, başka bir gün seçilirse onayda çekim yapılmaz.
 
@@ -151,7 +156,7 @@ node tests/links.test.cjs
 node tests/terms.test.cjs
 ```
 
-Sırasıyla ücret hesabını, üyelik ve profil kurallarını, sözleşme, taşıma ve ödeme kurallarını, sayfaların kaynaklarıyla aynı olduğunu, site içi bağlantıları ve kullanılmaması gereken terimleri denetler.
+Sırasıyla ücret hesabını, üyelik ve profil kurallarını, sözleşme, taşıma ve ödeme kurallarını, sayfaların kaynaklarıyla aynı olduğunu, site içi bağlantıları ve kullanılmaması gereken terimleri denetler. Bağlantı testi rol sorularının üç yerde aynı olduğuna ve eski adresin yenisine gittiğine, terim testi rolün eski adının kalmadığına da bakar.
 
 ## Tarayıcıda saklananlar
 
@@ -184,6 +189,8 @@ gh workflow run deploy.yml --ref main
 - Google ve Apple düğmeleri, şirketlerin güncel marka kurallarıyla karşılaştırılmalı.
 - `searchEngines` değeri `true` yapılmalı. O zamana kadar her sayfa aramalara kapalıdır, bağlantı testi de bunu denetler.
 - Hukuki metinler ve taslak metinler onaylı sürümleriyle değiştirilmeli.
+- `dist/content/faq.js` içinde `pending:true` yazan altı yanıt onaylı sözleriyle değiştirilmeli, işaret silinmeli.
+- `cardApplication` değerine kredi kartı başvurusunun adresi yazılmalı. Boşken Kiracının onuncu yanıtındaki "bu linkten" düz yazı olarak durur.
 - Sigorta sitesi açıldığında `insuranceSiteLive` değeri `true` yapılmalı.
 - Logo, iletilen düşük çözünürlüklü referans üzerinden tipografik olarak dizildi. Nihai vektör logo ile değiştirilebilir.
 

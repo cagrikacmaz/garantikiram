@@ -268,3 +268,21 @@ Durum: tamamlandı.
 - Danışma Hattı alt bilgide ve Bize Ulaşın sayfasında, destek e-postası Bize Ulaşın sayfasında görünüyor. (G-02)
 - Giriş yapmış ve profilini tamamlamış üyede ana sayfa kendi rolüyle açılıyor, üyelik butonunun yerinde "Hesabıma git" duruyor. Diğer rollerin sekmeleri yine geziliyor. (G-03)
 - Emlakçının panelinde Ödeme Yöntemlerim bölümü yok. Kart yalnızca Kiracının ödemeleri için ekleniyor. (G-04, PRD §16.1 ve U-63 için karar bekliyor)
+
+## 29.12.2026: Mülk Sahibi ve rol soruları
+
+Durum: tamamlandı. Etiket: `v2-mulksahibi`.
+
+Yalnızca sözler değişti. Akışlar, kurallar, tutarlar ve görünüm aynı. Bu bölümdeki G kodları bu turun maddeleridir, 26.12.2026 bölümündekilerden ayrıdır. Önceki bölümler yazıldıkları gibi duruyor, orada geçen Ev Sahibi bugünkü Mülk Sahibidir.
+
+- Üçüncü rolün adı her ekle Mülk Sahibi oldu: başlıklar, düğmeler, sekmeler, formlar, mesajlar, bildirimler, örnek hukuki metinler, sözleşme belgesi, sayfa başlıkları ve açıklamaları. Oturulan yer anlamındaki "ev" değişmedi. (G-01)
+- Üç rol her yerde Kiracı, Emlakçı, Mülk Sahibi sırasıyla geçiyor. Sözleşmenin taraf listeleri, durum sayfası, örnek hesaplar ve Bize Ulaşın formundaki liste de bu sırada. (G-02)
+- Mülk Sahibi sayfasının adresi `/mulksahibi/` oldu. `/evsahibi/` ziyaretçiyi aynı bölüme götürüyor ve site haritasında yok. Profil ve davet bağlantıları yeni değeri yazıyor, eski bağlantılar ve tarayıcıda önceden saklanan örnek veriler çalışmaya devam ediyor. (G-03)
+- Terim testi tersine döndü: rolün eski adı artık yasak, yenisi serbest. Testin kendi örneklerinde iki yön de var. (G-04)
+- Kiracı için 10, Emlakçı için 8, Mülk Sahibi için 10 soru ve yanıt iletildiği gibi eklendi. (G-05)
+- Ana sayfaya seçili rolün sorularını gösteren "Aklınıza takılanlar" bölümü geldi, rol sekmesiyle birlikte değişiyor. Rol sayfaları aynı soruları aynı sırayla gösteriyor. SSS'de 28 yeni soru var, aynı şeyi soran 12 eski soru kalktı, kalan 14 soru duruyor. (G-06)
+- Onay bekleyen altı yanıt veride işaretli: Kiracı 2 ve 9, Mülk Sahibi 3, 4 ve 5, Emlakçı 4. İşaret sitede görünmüyor. (G-07)
+- Kiracının onuncu yanıtındaki "bu linkten" şimdilik düz yazı. Adres `config.js` içine yazılınca bağlantı oluyor. (G-08)
+- Yeni yanıtların anlattığı ama ekranlarda henüz olmayan kurallar (ikincil kart, kısmi ödeme, fatura süresi gibi) için akışlara dokunulmadı. (G-09)
+- Telefonda klavyeyle gezerken seçili satır, alttaki sabit düğmenin altında kalmıyor. (teknik)
+- Bağlantı testi rol sorularının üç yerde aynı olduğunu ve eski adresin yenisine gittiğini de denetliyor. (teknik)

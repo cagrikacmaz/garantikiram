@@ -181,7 +181,6 @@ $$('[data-feature],[data-info]').forEach(b=>b.onclick=()=>openPanel('GarantiKira
 const questions=[
   ['Her ay yeniden ödeme yapmam gerekir mi?','İlk ödemenin ardından kira tutarı, sözleşmede belirlediğiniz günde kayıtlı kredi kartınızdan otomatik olarak çekilir. Tahsilatları panelinizden takip edebilirsiniz.'],
   ['Hizmet bedelini kim öder?','Ev sahibi ve kiracı birlikte karar verir. Tek taraf üstlenebilir veya bedeli yarı yarıya paylaşabilirler. Ücret hesaplamada her iki tarafın payını ayrı ayrı inceleyebilirsiniz.'],
-  ['Banka komisyonu hesaplamaya dahil mi?','Varsa banka komisyonu ödeme öncesinde ayrı bir satırda gösterilir. Bu sayfadaki örnek hesaplamaya banka komisyonu eklenmez.'],
   ['Kira sözleşmesini kim başlatabilir?','Ev sahibi ya da yetkilendirdiği emlakçı sözleşme taslağını oluşturup kiracıya iletebilir. Kiracı bilgileri inceleyip onay verebilir veya düzeltme talep edebilir.'],
   ['Sözleşme davetini nasıl iletebilirim?','SMS, e-posta, WhatsApp, Telegram veya uygulama içinden davet gönderebilirsiniz. Onay öncesinde taraflar koşulları gözden geçirebilir.'],
   ['Kira gününde ödenmezse ne olur?','Ev sahibi Alacak Garanti Sigortası yaptırmışsa, poliçedeki şartlara göre tazminat başvurusu yapabilir. Teminatın kapsamı ve ödeme zamanı ilgili poliçeye bağlıdır.'],
@@ -193,7 +192,7 @@ $('#questions').innerHTML=questions.map(([q,a])=>'<details><summary>'+q+'</summa
 const articles=[
  ['kirayi-kartla-odemek','Ödeme','Kiranızı kredi kartıyla öderken ilk ay ne ödersiniz?',[
    ['İlk ödeme','İlk kiraya depozito ve varsa emlakçı komisyonu eklenir. Kira ile depozito üzerinden hesaplanan hizmet bedelinin size düşen payı da bu ödemede yer alır.'],
-   ['30.000 TL kira için örnek','Depozito iki aylıksa ilk kira ve depozito toplamı 90.000 TL olur. Hizmet bedeli eşit paylaşılırsa kiracı payı KDV dahil 540 TL’dir. Ek sigorta, banka komisyonu ve emlakçı yoksa ilk toplam 90.540 TL olur.'],
+   ['30.000 TL kira için örnek','Depozito iki aylıksa ilk kira ve depozito toplamı 90.000 TL olur. Hizmet bedeli eşit paylaşılırsa kiracı payı KDV dahil 540 TL’dir. Ek sigorta ve emlakçı yoksa ilk toplam 90.540 TL olur.'],
    ['İkinci aydan itibaren','Aynı örnekte sonraki ayların her birinde karttan kira ve hizmet bedeli payı için 30.180 TL çekilir.']]],
  ['e-kira-sozlesmesi-nedir','Sözleşme','e-Kira sözleşmesi nasıl yapılır?',[
    ['Taslağı hazırlayın','Kiralayacağınız konutun bilgilerini kontrol edin. Kira bedelini, ödeme gününü ve depozitoyu taraflarla netleştirin. Ev sahibi veya yetkili emlakçı bu bilgileri sözleşme taslağına işler.'],

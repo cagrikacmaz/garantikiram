@@ -1,5 +1,5 @@
 'use strict';
-// A new property for Mülklerim of an Ev Sahibi or Portföyüm of an Emlakçı. With ?no= it was opened
+// A new property for Mülklerim of a Mülk Sahibi or Portföyüm of an Emlakçı. With ?no= it was opened
 // from a contract that is being filled in, and leads back there.
 const place=addressPicker('property-address'), samples=window.GK.demoData.samples;
 let member, contract;

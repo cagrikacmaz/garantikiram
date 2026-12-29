@@ -20,15 +20,15 @@ function resumed(member){
 }
 // An invitation that was opened before signing in. Answered or closed invitations drop it.
 const inviteKey='gk-davet';
-const invitePage=({id,role})=>'davet/?no='+id+'&rol='+role;
+const invitePage=({id,role})=>'davet/?no='+id+'&rol='+rolePath(role);
 // The page of the next step in a contract. The names of the steps come from contract.js.
-const stepPage=({id,me,next})=>contractTexts.next[next][2].replace('{id}',id).replace('{role}',me);
+const stepPage=({id,me,next})=>contractTexts.next[next][2].replace('{id}',id).replace('{role}',rolePath(me));
 // Where a member continues after signing in, and after a profile is finished.
 function nextPage(member){
   const back=resumed(member), invited=draft.read(inviteKey), {done,open}=member.rentals||{};
   if(back)return back;
   if(member.card===null)return 'kredi-karti/';
-  if(invited)return member.profiles[invited.role]?.complete?invitePage(invited):'profil/?tur='+invited.role;
+  if(invited)return member.profiles[invited.role]?.complete?invitePage(invited):'profil/?tur='+rolePath(invited.role);
   if(!hasProfile(member))return 'hosgeldin/';
   if(done)return 'hesabim/';
   if(open)return stepPage(open);

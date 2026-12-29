@@ -28,13 +28,13 @@ function welcome(member){
     $('#film').innerHTML=film
       ? '<video controls playsinline preload="none" poster="'+root+banner+'" src="'+film+'" aria-label="'+data.name+' tanıtım filmi"></video>'
       : '<img src="'+root+banner+'" alt=""><p>'+welcomeTexts.film+'</p>';
-    $('#guides').innerHTML=welcomeTexts.cards.map(([symbol,title,text,link])=>'<a class="role-card" href="'+root+link.replace('{role}',id)+'">'+icon(symbol)+'<strong>'+title+'</strong><span>'+text+'</span>'+icon('ileri')+'</a>').join('');
+    $('#guides').innerHTML=welcomeTexts.cards.map(([symbol,title,text,link])=>'<a class="role-card" href="'+root+link.replace('{role}',rolePath(id))+'">'+icon(symbol)+'<strong>'+title+'</strong><span>'+text+'</span>'+icon('ileri')+'</a>').join('');
   }
   // A finished profile is not asked for again: the button leads to what comes after it.
   function setNextStep(id){
     const ready=hasProfile(member), {next,another,complete,completeText,toAccount,skip}=welcomeTexts;
     const [text,button,page]=member.profiles[id]?.complete?next[id]
-      :[...(ready?another.map(line=>line.replace('{name}',roles[id].name)):[completeText,complete]),'profil/?tur='+id];
+      :[...(ready?another.map(line=>line.replace('{name}',roles[id].name)):[completeText,complete]),'profil/?tur='+rolePath(id)];
     $('#next-text').textContent=text;
     $('#next-step').textContent=button;
     $('#next-step').href=root+page;
@@ -69,7 +69,7 @@ function myDetails(member){
     const own=member.profiles[type], name=roles[type].name;
     const head=icon(roles[type].icon)+'<h3>'+name+'</h3>';
     if(own?.complete)return '<div class="profile-card">'+head+'<p class="state done">Hazır</p><details><summary>Bilgileri görün</summary><div class="specs">'+specs(profileDetails(type,member))+'</div></details></div>';
-    return '<div class="profile-card">'+head+'<p class="state">'+(own?'Yarım kaldı':'Henüz oluşturulmadı')+'</p><p>'+account.profile[type]+'</p><a class="text-link" href="'+root+'profil/?tur='+type+'">'+(own?'Devam et':'Profil Oluştur')+'</a></div>';
+    return '<div class="profile-card">'+head+'<p class="state">'+(own?'Yarım kaldı':'Henüz oluşturulmadı')+'</p><p>'+account.profile[type]+'</p><a class="text-link" href="'+root+'profil/?tur='+rolePath(type)+'">'+(own?'Devam et':'Profil Oluştur')+'</a></div>';
   }).join('');
 
   $('#account-details').innerHTML=specs([
@@ -469,8 +469,8 @@ async function wizard(current){
     openStep(name,{shown:true});
   });
 
-  const wanted=new URLSearchParams(location.search).get('tur');
-  if(Object.hasOwn(roles,wanted||'') && !member.profiles[wanted]?.complete)await startType(wanted,{replace:true});
+  const wanted=roleFrom(new URLSearchParams(location.search).get('tur'));
+  if(wanted && !member.profiles[wanted]?.complete)await startType(wanted,{replace:true});
   else chooseType({replace:true});
 }
 

@@ -138,7 +138,7 @@ const tests={
     assert.deepEqual([q.deposit,q.firstPayment],[0,30180]);
     assert.ok(!approvals.some(item=>item.id==='depozito'));
     assert.equal((await documents.get(id)).deposit.total,0);
-    // Someone who asks for a deposit later sends it back to the Ev Sahibi with the text.
+    // Someone who asks for a deposit later sends it back to the Mülk Sahibi with the text.
     const other=await sent({deposit:{months:0},property:newProperty});
     await openedBy('elif',other,'kiraci');
     await invitation.correct(other,'kiraci',{field:'rent',value:28000});
@@ -187,7 +187,7 @@ const tests={
     assert.deepEqual([(await contract.get(id)).rent,(await contract.get(id)).file],[30000,'eski-sozlesme.pdf']);
     const {status:open,invites}=await transfer.send(id,['tasima-beyani-kiraci']);
     assert.deepEqual([open,invites.map(({channel})=>channel)],['sent',['sms','email']],'the invitation goes both ways');
-    // An Ev Sahibi gives the account and approves the own part before it is sent.
+    // A Mülk Sahibi gives the account and approves the own part before it is sent.
     await demo.enter('hikmet','evsahibi');
     const own=await transfer.start('evsahibi');
     await transfer.save(own.id,moving('evsahibi',{iban:null,property:newProperty}));
@@ -210,7 +210,7 @@ const tests={
     await demo.enter('elif');
     const {next,charge,quote:q}=await contract.get(id);
     assert.deepEqual([next,charge.isToday,q.deposit,q.commission],['confirm',false,0,0]);
-    assert.equal(contractTexts.next.confirm[0],'Ev sahibiniz sözleşmenizin GarantiKiram’a taşınmasını onayladı. Kart ve ödeme onaylarınızı tamamlayarak süreci başlatın.');
+    assert.equal(contractTexts.next.confirm[0],'Mülk sahibiniz sözleşmenizin GarantiKiram’a taşınmasını onayladı. Kart ve ödeme onaylarınızı tamamlayarak süreci başlatın.');
     // 1% of 30.000 and VAT is 360 a month, shared by both sides.
     assert.deepEqual([q.monthlyPayment,q.ownerMonthlyRent,charge.total],[30180,29820,Math.round(charge.count*3018000)/100]);
     const [{id:cardId}]=await card.list();
@@ -233,7 +233,7 @@ const tests={
     assert.deepEqual([paid.length,paid[0].total,paid[0].first],[1,30180,undefined],'the first rent comes on the day of payment');
     await refuses((async()=>{const again=await transfer.start('kiraci');await transfer.save(again.id,moving('kiraci'));})(),'transferActive');
   },
-  async 'an Ev Sahibi moves the contract'(){
+  async 'a Mülk Sahibi moves the contract'(){
     const id=await moved('evsahibi',{payer:'evsahibi',payday:paydayIn(0)});
     const seen=await openedBy('elif',id,'kiraci');
     assert.deepEqual([seen.next,seen.charge.isToday,seen.quote.monthlyPayment,seen.quote.ownerMonthlyRent],['answer',true,30000,29640]);
@@ -281,7 +281,7 @@ const tests={
     await refuses(contract.reactivate(quiet),'contractMoved');
     for(const key of ['moveRejected','moveStopped','ownerFirst'])assert.ok(contractTexts.transferStatuses[key] && contractTexts.closed[key] && contractTexts.notices[key],key);
   },
-  async 'the request of the Ev Sahibi comes first'(){
+  async 'the request of the Mülk Sahibi comes first'(){
     const first=await moved('kiraci');
     await refuses((async()=>{const again=await transfer.start('kiraci');await transfer.save(again.id,moving('kiraci'));})(),'transferRunning');
     const second=await moved('evsahibi');
@@ -334,7 +334,7 @@ const tests={
     await refuses(payment.pay(id,cardId),'contractMoved');
     await refuses(card.remove(cardId),'cardInUse');
     const paper=await documents.get(id);
-    assert.deepEqual(paper.parties.map(({name})=>name),['Hikmet Aydın','Elif Kaya']);
+    assert.deepEqual(paper.parties.map(({name})=>name),['Elif Kaya','Hikmet Aydın']);
     assert.deepEqual([paper.deposit.total,paper.rent],[90000,30000]);
     for(const name of ['quote','payer','payment'])assert.ok(!(name in paper),name+' is not part of the document');
     const {rows,next}=await payment.list('kiraci');

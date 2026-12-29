@@ -1,10 +1,11 @@
 // Texts of the landing and the role pages, in the order the roles are listed. The wording is the
 // client's, only the example cards next to the steps, "card" and the texts for search engines
 // (page) are drafts. Values in braces come from config.js and fees.js, "#" leaves out the currency.
+// address: the role as visitors see it in a link. The key stays in the code and in the browser only.
 (function (scope) {
   scope.roles = {
     kiraci: {
-      name:'Kiracı', tab:'Kiracıyım', icon:'anahtar',
+      name:'Kiracı', address:'kiraci', tab:'Kiracıyım', icon:'anahtar',
       // Landing
       title:['Kirayı kredi kartıyla ödemek mi?','Evet, oluyor.'],
       story:'Depozito, ilk kira, aylık kira… Hepsi kartınızdan, tek yerden.',
@@ -13,7 +14,7 @@
         points:[
           ['card','GarantiKiram’da hepsini <b>kredi kartınızla, tek seferde</b> ödersiniz.'],
           ['page','Kira sözleşmenizi de <b>kendi ekranınızdan</b> onaylarsınız.'],
-          ['takvim','Sonrası kolay: Kiranız her ay <b>sözleşmenizde yazan günde</b> kartınızdan çekilir, Ev Sahibinizin hesabına geçer.']
+          ['takvim','Sonrası kolay: Kiranız her ay <b>sözleşmenizde yazan günde</b> kartınızdan çekilir, Mülk Sahibinizin hesabına geçer.']
         ],
         // The example cards: the step before, in one line, and the step with the amounts.
         before:1, step:3
@@ -28,7 +29,7 @@
         intro:'Depozitoyu, ilk kirayı ve Emlakçı komisyonunu kredi kartınızla ödeyin. Sonraki kiralar, sözleşmenizdeki günde kartınızdan çekilsin.'
       },
       steps:[
-        ['Davetinizi açın.','Sözleşmeyi Ev Sahibiniz ya da Emlakçınız hazırlar, size bir bağlantı gelir.',
+        ['Davetinizi açın.','Sözleşmeyi Mülk Sahibiniz ya da Emlakçınız hazırlar, size bir bağlantı gelir.',
           'anahtar','Gelen davetiye',[['Konut','Kadıköy / İstanbul'],['Süre','12 ay'],['Aylık kira','{rent}']],'Davetiye alındı'],
         ['Koşullara göz atın.','Kira, depozito, ödeme günü… Hepsi önünüzde. İçinize sinmeyen bir şey varsa düzeltme isteyin.',
           'page','Sözleşme koşulları',[['Depozito','{deposit}'],['Ödeme günü','Her ayın 5’i'],['Hak Ediş','Kiracı öder']],'Koşullar onaylandı'],
@@ -43,7 +44,7 @@
         {title:'Sürpriz yok: Ne ödeyeceğinizi baştan görürsünüz.', art:'lines', size:7,
           text:['Kira, depozito, varsa Emlakçı komisyonu ve GarantiKiram’ın hizmet bedeli (Hak Ediş), ödemeden önce satır satır önünüze gelir. Siz “Ödemeyi Onayla” demeden kartınızdan çekim yapılmaz. O ana kadar hiçbir ücret ödemeden vazgeçebilirsiniz.']},
         {id:'sozlesme-tasima', title:'Zaten kirada mı oturuyorsunuz?', art:'handover', size:12,
-          text:['Ev değiştirmeniz gerekmez. Mevcut kira sözleşmenizi GarantiKiram’a taşıyabilirsiniz: Siz ya da Ev Sahibiniz başlatır, diğeriniz onaylar. İlk kiranız onay anında değil, sözleşmenizdeki kira ödeme gününde kartınızdan çekilir. Yeniden depozito ya da Emlakçı komisyonu ödemezsiniz.']}
+          text:['Ev değiştirmeniz gerekmez. Mevcut kira sözleşmenizi GarantiKiram’a taşıyabilirsiniz: Siz ya da Mülk Sahibiniz başlatır, diğeriniz onaylar. İlk kiranız onay anında değil, sözleşmenizdeki kira ödeme gününde kartınızdan çekilir. Yeniden depozito ya da Emlakçı komisyonu ödemezsiniz.']}
       ],
       example:{
         title:'Peki, ne kadar ödersiniz? Hesaplayalım.',
@@ -64,12 +65,12 @@
     },
 
     emlakci: {
-      name:'Emlakçı', tab:'Emlakçıyım', icon:'canta',
+      name:'Emlakçı', address:'emlakci', tab:'Emlakçıyım', icon:'canta',
       // Landing
       title:['Evi siz kiralayın,','komisyonun peşinden koşmayın.'],
-      story:'Ev Sahibi ile Kiracıyı aynı sözleşmede buluşturun, komisyonunuz kartla tahsil edilsin.',
+      story:'Mülk Sahibi ile Kiracıyı aynı sözleşmede buluşturun, komisyonunuz kartla tahsil edilsin.',
       about:{
-        lead:'Sözleşmeyi siz hazırlarsınız, Ev Sahibi ve Kiracı kendi ekranlarından onaylar.',
+        lead:'Sözleşmeyi siz hazırlarsınız, Mülk Sahibi ve Kiracı kendi ekranlarından onaylar.',
         points:[
           ['user','Kimde beklediğini <b>tek bakışta</b> görürsünüz.'],
           ['card','Komisyonunuz, Kiracının <b>ilk ödemesiyle birlikte</b> kartından alınır.'],
@@ -89,10 +90,10 @@
       steps:[
         ['Profilinizi oluşturun.','İşletme bilgilerinizi, yetki belgesi numaranızı ve komisyonunuzun yatacağı IBAN’ı girin.',
           'user','Emlakçı profili',[['Üyelik','Tamamlandı'],['Yetki belgesi no','Girildi'],['IBAN','Eklendi']],'Profil hazır'],
-        ['Portföyünüzü ekleyin.','Ev Sahibine yetki daveti gönderin. Onayladığı anda o ev için sözleşme başlatabilirsiniz.',
+        ['Portföyünüzü ekleyin.','Mülk Sahibine yetki daveti gönderin. Onayladığı anda o ev için sözleşme başlatabilirsiniz.',
           'ev','Portföy',[['Taşınmaz','Daire'],['Adres','Kadıköy / İstanbul'],['Kiralama yetkisi','Onaylandı']],'Taşınmaz eklendi'],
-        ['Sözleşmeyi hazırlayın.','Koşulları girin, Ev Sahibini ve Kiracıyı davet edin. Onayları tek ekrandan takip edin.',
-          'page','Kira sözleşmesi',[['Aylık kira','{rent}'],['Ev Sahibi','Onayladı'],['Kiracı','Onayladı']],'Taraflar onayladı'],
+        ['Sözleşmeyi hazırlayın.','Koşulları girin, Mülk Sahibini ve Kiracıyı davet edin. Onayları tek ekrandan takip edin.',
+          'page','Kira sözleşmesi',[['Aylık kira','{rent}'],['Mülk Sahibi','Onayladı'],['Kiracı','Onayladı']],'Taraflar onayladı'],
         ['Komisyonunuzu alın.','Komisyon, ilk ödemede Kiracının kartından tahsil edilir. Faturanızı yüklersiniz, hesabınıza aktarılır.',
           'card','Komisyon',[['Komisyon','{commission}'],['KDV','{commissionVat}'],['Hesabınıza geçen','{commissionTotal}']],'Fatura görüldü']
       ],
@@ -118,7 +119,7 @@
     },
 
     evsahibi: {
-      name:'Ev Sahibi', tab:'Ev Sahibiyim', icon:'ev',
+      name:'Mülk Sahibi', address:'mulksahibi', tab:'Mülk Sahibiyim', icon:'ev',
       // Landing
       title:['“Kira yattı mı?”','diye sormaya son.'],
       story:'Kira, Kiracınızın kartından çekilsin, hesabınıza geçsin. Siz ekrandan bakın, yeter.',
@@ -135,8 +136,8 @@
       card:'Kirasını her ay banka hesabına almak isteyenler için.',
       // Role page
       page:{
-        title:'Ev sahipleri için GarantiKiram | Kira tahsilatı ve kira sözleşmesi',
-        description:'Kira sözleşmesi nasıl hazırlanır, kira her ay hesaba nasıl geçer? Ev Sahibi için adımlar, sık sorulanlar ve hesaba geçecek tutarı hesaplama.',
+        title:'Mülk sahipleri için GarantiKiram | Kira tahsilatı ve kira sözleşmesi',
+        description:'Kira sözleşmesi nasıl hazırlanır, kira her ay hesaba nasıl geçer? Mülk Sahibi için adımlar, sık sorulanlar ve hesaba geçecek tutarı hesaplama.',
         heading:'Evinizi kiraya verin, ay başını dert etmeyin.',
         intro:'Sözleşmeyi hazırlayın, Kiracınızı davet edin. Kira onun kartından çekilsin, sizin IBAN’ınıza geçsin.'
       },
@@ -144,7 +145,7 @@
         ['Evinizi ekleyin.','Adresinizi seçin, kiranın yatacağı IBAN’ı yazın.',
           'ev','Mülk',[['Taşınmaz','Daire'],['Adres','Kadıköy / İstanbul'],['IBAN','Eklendi']],'Mülk eklendi'],
         ['Sözleşmeyi başlatın.','Kirayı, depozitoyu ve ödeme gününü siz belirleyin. Vaktiniz yoksa Emlakçınıza yetki verin, o hazırlasın.',
-          'page','Kira sözleşmesi',[['Aylık kira','{rent}'],['Depozito','{deposit}'],['Ödeme günü','Her ayın 5’i'],['Hak Ediş','Ev Sahibi öder']],'Sözleşme hazır'],
+          'page','Kira sözleşmesi',[['Aylık kira','{rent}'],['Depozito','{deposit}'],['Ödeme günü','Her ayın 5’i'],['Hak Ediş','Mülk Sahibi öder']],'Sözleşme hazır'],
         ['Kiracınızı davet edin.','Daveti açar, koşulları kendi ekranından inceler ve onaylar.',
           'user','Davetiye',[['Kiracı','SMS ile gönderildi'],['İnceleme','Tamamlandı'],['Yanıt','Onayladı']],'Kiracı onayladı'],
         ['Gerisini ekrandan izleyin.','Önce depozito ve ilk kira hesabınıza aktarılır. Sonraki ayları Kira Ödemelerim sayfasında görürsünüz.',
@@ -157,7 +158,7 @@
           text:['Önce biz deneriz: Çekim 3 gün boyunca, günde 2 kez tekrarlanır. Size de Kiracınıza da aynı anda haber veririz.',
             'Kira yine ödenmezse Kiracınıza hatırlatma göndeririz. Bundan sonrası için ihtarı noterden siz gönderirsiniz. Kira Güvence Sigortanız varsa ve ikinci kira da ödenmediyse ikinci ihtarın ardından tahliye davası açar, hasar ihbarını sigorta şirketine yaparsınız. Şirket onay verirse ödenmeyen kiraları poliçe şartlarına göre size öder.']},
         {title:'Tahliye davasının masrafını kim karşılar?', size:12, plain:true,
-          text:['İhtar ve dava süreci Ev Sahibine aittir; masrafları GarantiKiram hizmetine dahil değildir. GarantiKiram ihtar göndermez, davaya taraf olmaz. Hangi ayın ödendiğini, hangisinin geciktiğini ise Kira Ödemelerim sayfasında hazır bulursunuz.']},
+          text:['İhtar ve dava süreci Mülk Sahibine aittir; masrafları GarantiKiram hizmetine dahil değildir. GarantiKiram ihtar göndermez, davaya taraf olmaz. Hangi ayın ödendiğini, hangisinin geciktiğini ise Kira Ödemelerim sayfasında hazır bulursunuz.']},
         {title:'GarantiKiram Hak Edişini kim öder?', art:'shares', size:7,
           text:['Hak Ediş, GarantiKiram’ın hizmet bedelidir. Siz, Kiracınız ya da yarı yarıya ikiniz ödeyebilirsiniz; sözleşmeyi hazırlarken seçersiniz. Sizin payınız varsa kiradan düşülür, kalanı hesabınıza geçer. Kart eklemeniz gerekmez.']},
         {title:'Depozito kimde kalır?', size:5, dark:true, art:'deposit',
@@ -172,7 +173,7 @@
         rows:[
           ['Kiracı','{cut_kiraci#}','{net_kiraci#}','{first_kiraci#}'],
           ['Yarı yarıya','{cut_yari#}','{net_yari#}','{first_yari#}'],
-          ['Ev Sahibi','{cut_evsahibi#}','{net_evsahibi#}','{first_evsahibi#}']
+          ['Mülk Sahibi','{cut_evsahibi#}','{net_evsahibi#}','{first_evsahibi#}']
         ],
         after:['Hak Edişin tamamını siz öderseniz aylık kesinti: {monthlyNet#} Hak Ediş ({serviceRate}) + {monthlyVat#} KDV ({kdv}) = {cut_evsahibi}','Yeni sözleşmede ilk ödeme, depozito ile ilk kiranın toplamıdır. Mevcut sözleşmenizi taşıyorsanız depozito yeniden alınmaz; ilk ödemede hesabınıza yalnızca aylık net kira geçer.']
       }

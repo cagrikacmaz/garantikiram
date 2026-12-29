@@ -48,7 +48,7 @@ for(const [file,text] of html){
 // Links that the scripts write: panel texts, the cards of the welcome page, the next pages of the
 // account area and the section carried to the role pages.
 const home=path.join(dist,'index.html');
-for(const role of Object.keys(roles)){
+for(const {address:role} of Object.values(roles)){
   for(const text of [cookies.text,...Object.values(panels).map(panel=>panel[1])]){
     for(const [,link] of text.matchAll(/href="([^"]*)"/g))check(home,link.replaceAll('{root}','./').replaceAll('{role}',role));
   }
@@ -69,7 +69,7 @@ const script=fs.readFileSync(path.join(dist,'site.js'),'utf8');
 for(const text of html.values()){
   for(const [,section] of text.matchAll(/(?<!hesabim\/)\?bolum=([\w-]+)/g)){
     if(!script.includes(section+':'))errors.push('site.js does not know the section '+section);
-    for(const role of Object.keys(roles))check(home,'./'+role+'/#'+section);
+    for(const {address} of Object.values(roles))check(home,'./'+address+'/#'+section);
   }
 }
 // Each page has its own title and description.
@@ -84,13 +84,21 @@ for(const pattern of [/<title>(.*?)<\/title>/,/<meta name="description" content=
 }
 // Phones: the join bar is on the pages that inform and nowhere else, closed until the script opens it,
 // and the calculator links reach the calculator.
-const informing=/^\/(?:|nasil-calisir\/|sss\/|rehber\/.*|(?:kiraci|emlakci|evsahibi)\/)$/;
+const informing=/^\/(?:|nasil-calisir\/|sss\/|rehber\/.*|(?:kiraci|emlakci|mulksahibi)\/)$/;
 for(const [file,text] of html){
   const page=name(file), bar=text.match(/<div class="join-bar" id="join-bar" inert>[\s\S]*?<\/div>/)?.[0];
   if(Boolean(bar)!==informing.test(page))errors.push(page+(bar?': has a join bar':': no join bar'));
-  const role=roles[page.replace(/\//g,'')];
+  const role=Object.values(roles).find(({address})=>page==='/'+address+'/');
   if(bar && !bar.includes('>'+(role||page==='/' && roles.kiraci||{join:'Üye Ol'}).join+'</a>'))errors.push(page+': wrong label in the join bar');
   if(role && [...text.matchAll(/href="#hesapla"/g)].length!==2)errors.push(page+': two links should reach the calculator');
+}
+const pageOf=folder=>html.get(path.join(dist,folder,'index.html'));
+// A role that was renamed: the old page only sends visitors on, and nothing leads to it.
+const forwards=new Map(Object.entries(roles).filter(([id,{address}])=>id!==address).map(([id,{address}])=>['/'+id+'/','/'+address+'/']));
+for(const [from,to] of forwards){
+  const text=pageOf(from), target='..'+to;
+  if(!text.includes("location.replace('"+target+"'+location.search+location.hash)") || !text.includes('content="0;url='+target+'"'))errors.push(from+': does not lead to '+to);
+  for(const [file,other] of html)if(new RegExp('(?:href="[^"]*|[?&](?:tur|rol)=)'+from.slice(1,-1)).test(other))errors.push(name(file)+': still leads to '+from);
 }
 // What search engines and shared links see.
 const {siteUrl,searchEngines}=config;
@@ -99,7 +107,7 @@ if(!/^https:\/\/.+\/$/.test(siteUrl))errors.push('config.js: siteUrl has to star
 for(const address of listed)if(![...html.keys()].some(file=>siteUrl+name(file).slice(1)===address))errors.push('sitemap.xml: no page at '+address);
 if(!listed.length || new Set(listed).size!==listed.length)errors.push('sitemap.xml: empty or repeated addresses');
 for(const [file,text] of html){
-  const address=siteUrl+name(file).slice(1), inMap=listed.includes(address), fail=reason=>errors.push(name(file)+': '+reason);
+  const address=siteUrl+(forwards.get(name(file))||name(file)).slice(1), inMap=!forwards.has(name(file)) && listed.includes(address), fail=reason=>errors.push(name(file)+': '+reason);
   const robots=text.match(/<meta name="robots" content="(.*?)">/)?.[1];
   if(robots!==(searchEngines && inMap?'index,follow':'noindex,nofollow'))fail('robots is '+robots);
   if(!text.includes('<link rel="canonical" href="'+address+'">'))fail('wrong canonical address');

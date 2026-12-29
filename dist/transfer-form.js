@@ -44,7 +44,7 @@ const steps={
   party:{
     answered:typedParty,
     fill(){
-      $('#party-title').textContent=isOwner()?'Kiracınız kim?':'Ev Sahibiniz kim?';
+      $('#party-title').textContent=isOwner()?'Kiracınız kim?':'Mülk Sahibiniz kim?';
       showContact('party',typedParty());
     },
     read(){
@@ -141,7 +141,7 @@ const steps={
       result.hidden=!payer;
       if(!payer)return;
       const q=quoteOf(current,payer);
-      result.innerHTML=specs([['Kiracının kartından her ay çekilecek',q.monthlyPayment],['Ev Sahibinin hesabına her ay geçecek',q.ownerMonthlyRent]]);
+      result.innerHTML=specs([['Kiracının kartından her ay çekilecek',q.monthlyPayment],['Mülk Sahibinin hesabına her ay geçecek',q.ownerMonthlyRent]]);
     },
     read(){
       const payer=pickedValue('payer');
@@ -163,7 +163,7 @@ const steps={
         part('rent','Kira',[...rows.slice(0,2),...(isOwner()?[['Kiranın yatacağı hesap',show.iban(current.iban)]]:[]),...rows.slice(-1)])+
         part('term','Süre ve yenileme',rows.slice(2,-1))+part('file','Eski sözleşme',[['Dosya',escaped(current.file)]])+
         part('payer','GarantiKiram Hak Edişi',[['Ödeyen',contractTexts.payers[current.payer]]]);
-      $('#estimate').innerHTML=specs([['Kiracının ilk çekimi, '+(charge.isToday?'bugün':show.date(charge.first)),q.monthlyPayment],['Kiracının sonraki ayları',q.monthlyPayment],...(isOwner() && ownerShares?[['Kiradan her ay düşülen Hak Ediş payınız',-q.ownerMonthlyService]]:[]),['Ev Sahibine her ay geçen',q.ownerMonthlyRent]]);
+      $('#estimate').innerHTML=specs([['Kiracının ilk çekimi, '+(charge.isToday?'bugün':show.date(charge.first)),q.monthlyPayment],['Kiracının sonraki ayları',q.monthlyPayment],...(isOwner() && ownerShares?[['Kiradan her ay düşülen Hak Ediş payınız',-q.ownerMonthlyService]]:[]),['Mülk Sahibine her ay geçen',q.ownerMonthlyRent]]);
       $('#estimate-note').textContent=chargeText(current);
       $('#invite-text').textContent=fillText(transferTexts.invitation[to],{name:show.maskedName(current.parties[creator].name),link:contractTexts.invitation.link});
       $('#send-text').textContent=roleName(to)+(to==='kiraci'?'ya':'ne')+' davetiye gönder';

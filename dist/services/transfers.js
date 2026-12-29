@@ -1,4 +1,4 @@
-// Moves a rental contract that is already running to GarantiKiram. The Ev Sahibi or the Kiracı fills
+// Moves a rental contract that is already running to GarantiKiram. The Mülk Sahibi or the Kiracı fills
 // in the form, the other one answers, then the Kiracı chooses a card and approves the regular
 // payment. Requests are kept with the contracts of contracts.js and follow the same rules.
 (function (scope, {rules, contractRules, mock}) {
@@ -27,7 +27,7 @@
     moved.approvals = [...moved.approvals.filter(item => item.role !== role || !ids.includes(item.id)),...stamp(ids).map(item => ({...item,role}))];
   }
 
-  // The request of the Ev Sahibi comes first. The Kiracı answers it instead of opening another one.
+  // The request of the Mülk Sahibi comes first. The Kiracı answers it instead of opening another one.
   const byOwner = (data,member,property) => data.contracts.find(other => other.transfer && other.creator === 'evsahibi' && OPEN.includes(other.status)
     && roleIn(other,member) === 'kiraci' && (!property || samePlace(other.property,property)));
   // What the member already has for this place.
@@ -98,7 +98,7 @@
       tell(data,moved,[role],'moveInvited',creator);
       return view(moved,creator);
     }),
-    // The answers of the other side. An Ev Sahibi also gives the account for the rent, and approves
+    // The answers of the other side. A Mülk Sahibi also gives the account for the rent, and approves
     // the own part of the Hak Ediş when there is one.
     approve:call((data,id,role,approvals,iban) => {
       const {found,party} = answered(data,id,role), member = signedIn(data), other = roleIn(found,member);

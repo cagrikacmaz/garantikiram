@@ -99,7 +99,7 @@ function feeTable(q,{share,total}={}){
     rows.map(([name,net,tax,sum])=>'<tr><th scope="row">'+name+'</th>'+cell('Tutar',net===sum?'':net)+cell('Vergiler',tax)+cell('Toplam',sum)+'</tr>').join('')+
     '</tbody>'+(total?'<tfoot><tr><th scope="row" colspan="3">'+total+'</th><td class="amount">'+money(q.firstPayment)+'</td></tr></tfoot>':'')+'</table>';
 }
-// What reaches the Ev Sahibi.
+// What reaches the Mülk Sahibi.
 const ownerRows=q=>[
   ['Depozito',q.deposit],
   ['İlk kira',q.rent],
@@ -156,9 +156,9 @@ function regularRows(contract,card){
     ['İlk çekim',charge.isToday && status!=='done'?'Bugün, onayla birlikte':show.date(charge.first)],
     ['Aylık kira',rent],
     ...(q.tenantMonthlyService?[['Aylık Hak Ediş, Kiracı payı ('+rate+')',q.tenantMonthlyService]]:[]),
-    ...(q.ownerMonthlyService?[['Aylık Hak Ediş, Ev Sahibi payı ('+rate+'), kiradan düşülür',-q.ownerMonthlyService]]:[]),
+    ...(q.ownerMonthlyService?[['Aylık Hak Ediş, Mülk Sahibi payı ('+rate+'), kiradan düşülür',-q.ownerMonthlyService]]:[]),
     [me==='kiraci'?'Kartınızdan her ay çekilecek':'Kiracının kartından her ay çekilecek',q.monthlyPayment],
-    [me==='evsahibi'?'Hesabınıza her ay aktarılacak':'Ev Sahibine her ay aktarılacak',q.ownerMonthlyRent],
+    [me==='evsahibi'?'Hesabınıza her ay aktarılacak':'Mülk Sahibine her ay aktarılacak',q.ownerMonthlyRent],
     ['Dönem boyunca (bilgi)',charge.count+' çekim, toplam '+money(charge.total)],
     ...(card?[['Çekim kartı',card]]:[]),
     ['Çekim başarısız olursa',transferTexts.retry]
@@ -220,7 +220,7 @@ async function readIban(id){
 }
 const typesIban=id=>formatTyping($('#'+id),text=>text.replace(/\s/g,'').toUpperCase().slice(0,26),show.iban);
 
-// The approvals of an Ev Sahibi who pays all or half of the Hak Ediş. All three boxes are needed.
+// The approvals of a Mülk Sahibi who pays all or half of the Hak Ediş. All three boxes are needed.
 const shareBoxes=()=>$$('#share input');
 const shareApprovals=['hak-edis-payi','cayma-evsahibi','on-bilgilendirme','mesafeli-hizmet'];
 function showShare({payer}){

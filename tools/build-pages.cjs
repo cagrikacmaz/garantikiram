@@ -20,6 +20,7 @@ const template=name=>read('templates/'+name+'.html').replace(/\n$/,'');
 const attr=text=>text.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 const icon=id=>'<svg class="ic" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const roleIds=Object.keys(roles);
+const pathOf=id=>roles[id].address;
 // The presenter tools switch the timeout off, so a presentation is not interrupted.
 const timeout=config.flags.sessionTimeout && !config.flags.demoHelpers;
 
@@ -47,7 +48,7 @@ const values={
   ownerMonthlyService:money(-owner.ownerMonthlyService),
   ownerMonthlyRent:money(owner.ownerMonthlyRent)
 };
-// What reaches the Ev Sahibi, by who pays the Hak Ediş.
+// What reaches the Mülk Sahibi, by who pays the Hak Ediş.
 for(const payer of ['kiraci','yari','evsahibi']){
   const q=quote({...example,commission:0,payer});
   Object.assign(values,{['cut_'+payer]:money(q.ownerMonthlyService),['net_'+payer]:money(q.ownerMonthlyRent),['first_'+payer]:money(q.deposit+q.ownerFirstRent)});
@@ -97,8 +98,8 @@ const arts={
   lines:()=>'<div class="art-paper">'+['Kira','Depozito','Emlakçı komisyonu','GarantiKiram Hak Edişi'].map(name=>line(name)).join('')+'<em>Ödemeyi Onayla</em></div>',
   whole:()=>'<div class="art-sum"><span>Hesabınıza geçen<small>Örnek</small></span><strong>{commissionTotal}</strong><u><s></s></u><div class="spec"><span>GarantiKiram Hak Edişi</span><b>{none}</b></div></div>',
   places:()=>'<div class="art-paper">'+[['Taşınmaz','Kadıköy / İstanbul'],['Kiralama yetkisi','Onaylandı'],['Kira sözleşmesi','Taraflar onayladı'],['Komisyon','{commissionTotal}']].map(row=>line(...row)).join('')+'</div>',
-  retries:()=>'<div class="art-days">'+[1,2,3].map(day=>'<div><span>'+day+'. gün</span><i>'+icon('card')+'</i><i>'+icon('card')+'</i></div>').join('')+'<div class="both">'+icon('bell')+'<span>Ev Sahibi</span><span>Kiracı</span></div></div>',
-  shares:()=>'<div class="art-parts"><div><b>Ev Sahibi</b></div><div><b>Ev Sahibi</b><s>Kiracı</s></div><div><s>Kiracı</s></div></div>',
+  retries:()=>'<div class="art-days">'+[1,2,3].map(day=>'<div><span>'+day+'. gün</span><i>'+icon('card')+'</i><i>'+icon('card')+'</i></div>').join('')+'<div class="both">'+icon('bell')+'<span>Mülk Sahibi</span><span>Kiracı</span></div></div>',
+  shares:()=>'<div class="art-parts"><div><b>Mülk Sahibi</b></div><div><b>Mülk Sahibi</b><s>Kiracı</s></div><div><s>Kiracı</s></div></div>',
   deposit:()=>'<div class="art-sum"><span>Hesabınıza geçen<small>Örnek</small></span><strong>{deposit}</strong><div class="spec"><span>Açıklama</span><b>depozito</b></div></div>',
   umbrella:root=>'<img loading="lazy" src="'+root+'assets/kira-alacak-sigortasi-nedir.webp" width="1440" height="810" alt="">',
   handover:root=>'<img loading="lazy" src="'+root+config.roles.evsahibi.banner+'" width="1800" height="1200" alt="">',
@@ -121,7 +122,7 @@ function home(root){
     content:'pages/home',
     page:'home',
     title:'GarantiKiram | Güvenli Kira, Kolay Yaşam',
-    description:'Kiracı depozitoyu, komisyonu ve kirayı kredi kartıyla öder, kira her ay Ev Sahibinin hesabına geçer. Ev Sahibi, Kiracı ve Emlakçı aynı dijital kira sözleşmesinde buluşur.',
+    description:'Kiracı depozitoyu, komisyonu ve kirayı kredi kartıyla öder, kira her ay Mülk Sahibinin hesabına geçer. Kiracı, Emlakçı ve Mülk Sahibi aynı dijital kira sözleşmesinde buluşur.',
     preload:[...files.keys()],
     banners:[...files.values()].map(ids=>banner(root,ids[0],' data-banner="'+ids.join(' ')+'"'+(ids.includes(first)?' class="shown" fetchpriority="high"':''))).join(''),
     roleTabs:roleIds.map(id=>'        <button type="button" data-role="'+id+'" aria-pressed="'+(id===first)+'">'+icon(roles[id].icon)+roles[id].tab+'</button>\n').join(''),
@@ -147,7 +148,7 @@ function rolePage(id){
     const choice=(name,label,options)=>field('<label for="'+name+'">'+label+'</label>','<select id="'+name+'">'+options.map(([value,text])=>'<option value="'+value+'"'+(value===options.selected?' selected':'')+'>'+text+'</option>').join('')+'</select>');
     const deposits=[['0','Depozito yok'],['1','1 kira'],['2','2 kira'],['3','3 kira'],['other','Diğer']];
     deposits.selected=String(example.depositMonths);
-    const payers=[['kiraci','Kiracı'],['evsahibi','Ev Sahibi'],['yari','%50 - %50']];
+    const payers=[['kiraci','Kiracı'],['evsahibi','Mülk Sahibi'],['yari','%50 - %50']];
     let fields=amount('rent','Aylık kira','30.000');
     if(id!=='emlakci')fields+=choice('deposit','Depozito',deposits)+amount('deposit-amount','Depozito tutarı','').replace('class="field"','class="field" id="deposit-other" hidden')+choice('payer','GarantiKiram Hak Edişini kim ödeyecek?',payers);
     if(id==='kiraci')fields+='          <label class="checkline field"><span>Emlakçı var</span><input role="switch" type="checkbox" id="broker" checked></label>\n';
@@ -161,7 +162,7 @@ function rolePage(id){
       preload:[config.roles[id].banner],
       scripts:['fees.js','content/messages.js'],
       banner:banner(root,id,' class="shown" fetchpriority="high"'),
-      roleTabs:roleIds.map(other=>'        <a href="'+root+other+'/"'+(other===id?' aria-current="page"':'')+'>'+icon(roles[other].icon)+roles[other].name+'</a>\n').join(''),
+      roleTabs:roleIds.map(other=>'        <a href="'+root+pathOf(other)+'/"'+(other===id?' aria-current="page"':'')+'>'+icon(roles[other].icon)+roles[other].name+'</a>\n').join(''),
       heading:role.page.heading,
       intro:role.page.intro,
       join:role.join,
@@ -185,8 +186,8 @@ const how=root=>({
   content:'pages/how',
   page:'how',
   title:'Nasıl çalışır? | GarantiKiram',
-  description:'Kiracı, Emlakçı ya da Ev Sahibi: rolünüzü seçin, GarantiKiram’ın adımlarını ve ücretlerini kendi açınızdan görün.',
-  roleCards:roleIds.map(id=>'<a class="role-card" data-role-card href="'+root+id+'/"><picture>'+banner(root,id,'','')+'</picture><strong>'+roles[id].name+' için</strong><span>'+roles[id].card+'</span>'+icon('ileri')+'</a>').join('')
+  description:'Kiracı, Emlakçı ya da Mülk Sahibi: rolünüzü seçin, GarantiKiram’ın adımlarını ve ücretlerini kendi açınızdan görün.',
+  roleCards:roleIds.map(id=>'<a class="role-card" data-role-card href="'+root+pathOf(id)+'/"><picture>'+banner(root,id,'','')+'</picture><strong>'+roles[id].name+' için</strong><span>'+roles[id].card+'</span>'+icon('ileri')+'</a>').join('')
 });
 
 const guideIndex=root=>({
@@ -256,7 +257,7 @@ const legalPage=item=>()=>({
 const pages=[
   ['',home],
   ['nasil-calisir',how],
-  ...roleIds.map(id=>[id,rolePage(id)]),
+  ...roleIds.map(id=>[pathOf(id),rolePage(id)]),
   ['rehber',guideIndex],
   ...guide.map(item=>['rehber/'+item.slug,article(item)]),
   ['sss',questions],
@@ -309,12 +310,20 @@ function render(folder,build){
   return expand(template('layout'))+'\n';
 }
 
+// The page a role had before it was renamed. It sends the visitor on, with the query and the section.
+const renamed=roleIds.filter(id=>pathOf(id)!==id);
+const forward=id=>{
+  const {name,page:{title,description}}=roles[id];
+  const vars={name,title:attr(title),description:attr(description),siteUrl:config.siteUrl,address:addressOf(pathOf(id)),target:'../'+pathOf(id)+'/'};
+  return template('renamed').replace(/\{\{(\w+)\}\}/g,(_,key)=>vars[key])+'\n';
+};
+
 const sitemap=()=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   pages.filter(([,build])=>!build('').unlisted).map(([folder])=>'  <url><loc>'+addressOf(folder)+'</loc></url>\n').join('')+'</urlset>\n';
 
 const checking=process.argv.includes('--check');
 const stale=[];
-for(const [file,text] of [...pages.map(([folder,build])=>[path.join('dist',folder,'index.html'),render(folder,build)]),[path.join('dist','sitemap.xml'),sitemap()]]){
+for(const [file,text] of [...pages.map(([folder,build])=>[path.join('dist',folder,'index.html'),render(folder,build)]),...renamed.map(id=>[path.join('dist',id,'index.html'),forward(id)]),[path.join('dist','sitemap.xml'),sitemap()]]){
   const current=fs.existsSync(path.join(base,file))?read(file):null;
   if(current===text)continue;
   if(checking){stale.push(file);continue;}
@@ -325,4 +334,4 @@ if(stale.length){
   console.error('Out of date, run node tools/build-pages.cjs:\n  '+stale.join('\n  '));
   process.exit(1);
 }
-console.log(pages.length+(checking?' pages match their sources':' pages built'));
+console.log(pages.length+renamed.length+(checking?' pages match their sources':' pages built'));

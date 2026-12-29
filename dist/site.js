@@ -3,6 +3,9 @@ const $ = (sel, ctx=document) => ctx.querySelector(sel);
 const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
 const {config, money, percent, roles, panels, insurancePanel, cookies, messages, services} = window.GK;
 const root = document.body.dataset.root;
+// A role as an address names it. Links from before it was renamed carry the key instead.
+const rolePath = id => roles[id].address;
+const roleFrom = text => Object.keys(roles).find(id => text === id || text === rolePath(id));
 const icon = id => '<svg class="ic" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const digits = new Intl.NumberFormat('tr-TR', {maximumFractionDigits:0});
 const numberOf = input => Number(input.value.replace(/[^0-9]/g,''));
@@ -123,7 +126,7 @@ function setRole(id){
   $('h1').innerHTML=data.title[0]+'<br><span>'+data.title[1]+'</span>';
   $('#story p').textContent=data.story;
   reveal($('#story'));
-  $$('[data-role-link]').forEach(a=>a.setAttribute('href',root+id+'/'));
+  $$('[data-role-link]').forEach(a=>a.setAttribute('href',root+rolePath(id)+'/'));
   // The bar at the bottom is not there for a member with a finished profile.
   if(!signedUp)$$('#join,#join-bar-go').forEach(link=>link.textContent=data.join);
   $$('[data-about]').forEach(part=>part.hidden=part.dataset.about!==id);
@@ -263,7 +266,7 @@ dialog.addEventListener('click',e=>{if(e.target===dialog)closePanel()});
 dialog.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))closePanel()});
 $$('[data-panel]').forEach(b=>b.onclick=()=>{
   const [title,html]=panels[b.dataset.panel];
-  openPanel('GarantiKiram',title,html.replaceAll('{root}',root).replaceAll('{role}',role));
+  openPanel('GarantiKiram',title,html.replaceAll('{root}',root).replaceAll('{role}',rolePath(role)));
 });
 // Also for the buttons that the panel and the payment page write later.
 document.addEventListener('click',e=>{if(e.target.closest('[data-insurance]'))openInsurance()});

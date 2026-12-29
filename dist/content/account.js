@@ -55,7 +55,7 @@
     // Draft
     cardApplied:'Talebiniz Garanti BBVA’ya iletilmek üzere kaydedildi. Banka sizinle ayrıca iletişime geçer. Bu sırada GarantiKiram’ı kullanmaya devam edebilirsiniz.',
     // Draft
-    cardOnlyTenant:'Kart yalnızca Kiracının ödemesi için gerekir. Ev Sahibi ve Emlakçı kartla ödeme yapmaz, IBAN verir.',
+    cardOnlyTenant:'Kart yalnızca Kiracının ödemesi için gerekir. Mülk Sahibi ve Emlakçı kartla ödeme yapmaz, IBAN verir.',
 
     // Draft. The pitch of each role is its banner text in roles.js.
     welcome: {
@@ -73,9 +73,9 @@
       skip:'Şimdilik atla',
       // For a role whose profile is finished: what comes next, the button and its page.
       next:{
-        kiraci:['Kiracı profiliniz hazır. Ev Sahibi ya da Emlakçı sizi davet ettiğinde davetiyeniz hesabınızda görünür. Zaten kiradaysanız mevcut sözleşmenizi siz de taşıyabilirsiniz.','Davetiyelerinizi görün','hesabim/?bolum=bildirimler'],
+        kiraci:['Kiracı profiliniz hazır. Mülk Sahibi ya da Emlakçı sizi davet ettiğinde davetiyeniz hesabınızda görünür. Zaten kiradaysanız mevcut sözleşmenizi siz de taşıyabilirsiniz.','Davetiyelerinizi görün','hesabim/?bolum=bildirimler'],
         emlakci:['Emlakçı profiliniz hazır. Artık kira sözleşmesi başlatabilirsiniz.','Kira Sözleşmesi Oluştur','kira-sozlesmesi/'],
-        evsahibi:['Ev Sahibi profiliniz hazır. Artık kira sözleşmesi başlatabilirsiniz.','Kira Sözleşmesi Oluştur','kira-sozlesmesi/']
+        evsahibi:['Mülk Sahibi profiliniz hazır. Artık kira sözleşmesi başlatabilirsiniz.','Kira Sözleşmesi Oluştur','kira-sozlesmesi/']
       },
       toAccount:'Hesabıma git',
       // For a role without a profile, when another profile is finished.
@@ -95,7 +95,7 @@
       emlakci:'Kira sözleşmesi başlatın, portföyünüzü ve komisyonunuzu izleyin.',
       evsahibi:'Mülkünüzü ekleyin, kira sözleşmesi oluşturup Kiracınızı davet edin.',
       done:{
-        kiraci:'Ev Sahibi ya da Emlakçı sizi kira sözleşmesine davet ettiğinde davetiyeniz hesabınızda görünür. Zaten kiradaysanız mevcut sözleşmenizi siz de taşıyabilirsiniz.',
+        kiraci:'Mülk Sahibi ya da Emlakçı sizi kira sözleşmesine davet ettiğinde davetiyeniz hesabınızda görünür. Zaten kiradaysanız mevcut sözleşmenizi siz de taşıyabilirsiniz.',
         emlakci:'Artık kira sözleşmesi başlatabilirsiniz.',
         evsahibi:'Artık kira sözleşmesi başlatabilirsiniz.',
         invited:['Sırada davetiyeniz var.','Davetiyeye dön']

@@ -249,7 +249,7 @@
       return view(sent,sent.creator);
     }),
     // Accepted: everyone approves again. Refused: what was sent stays. approvals: the deposit text,
-    // when the contract had no deposit before and the Ev Sahibi has not approved it yet.
+    // when the contract had no deposit before and the Mülk Sahibi has not approved it yet.
     answerCorrection:call((data,id,accept,approvals = []) => {
       const {contract:open,role} = mine(data,id), request = open.correction;
       if (open.status !== 'correction' || request.to !== role) fail('contractMoved');
@@ -274,7 +274,7 @@
       tell(data,open,accept ? rolesOf(open) : [by],accept ? 'corrected' : 'notCorrected',role,{field});
       return view(open,role);
     }),
-    // The Ev Sahibi who created the contract approves the own part of the Hak Ediş at the end.
+    // The Mülk Sahibi who created the contract approves the own part of the Hak Ediş at the end.
     approveShare:call((data,id,approvals) => {
       const {contract:open,role} = mine(data,id);
       if (nextStep(open,role) !== 'share') fail('contractMoved');
@@ -497,7 +497,7 @@
     download:async () => { print(); }
   };
 
-  // Mülklerim and Portföyüm. An Emlakçı needs the authority of the Ev Sahibi for each property.
+  // Mülklerim and Portföyüm. An Emlakçı needs the authority of the Mülk Sahibi for each property.
   const codeOf = path => addressOf(path).code;
   const property = {
     add:call((data,role,details) => {
@@ -507,7 +507,7 @@
       list.push({...details,at:iso(),...(role === 'emlakci' ? {state:'asked'} : {})});
       return publicView(data,member);
     }),
-    // Authority an Emlakçı asks for, seen by the Ev Sahibi.
+    // Authority an Emlakçı asks for, seen by the Mülk Sahibi.
     requests:look(data => {
       const member = signedIn(data);
       if (!member.profiles.evsahibi?.complete) return [];
@@ -522,7 +522,7 @@
       data.notices.push({member:agent.id,role:'emlakci',key:yes ? 'authorised' : 'notAuthorised',place:addressOf(address).text,at:iso()});
       return publicView(data,member);
     }),
-    // The Ev Sahibi gives the authority without being asked, or takes it back.
+    // The Mülk Sahibi gives the authority without being asked, or takes it back.
     agents:look((data,address) => {
       const member = signedIn(data);
       return data.members.flatMap(agent => (agent.profiles.emlakci?.portfolio || []).filter(item => item.state === 'authorised' && samePlace(item.address,address) && holds(item.owner,member))

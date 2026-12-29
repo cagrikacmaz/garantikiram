@@ -6,7 +6,7 @@
 // GarantiKiram service is over, the rental contract between the parties stays valid.
 //
 // transfer: true marks a contract that was already running and is moved to GarantiKiram by the
-// Ev Sahibi or the Kiracı. It has no deposit, no Emlakçı and no "ready", done means active, and
+// Mülk Sahibi or the Kiracı. It has no deposit, no Emlakçı and no "ready", done means active, and
 // its first rent is charged on the next day of payment.
 (function (scope, {quote,depositAllowed}) {
   const DAY = 24 * 60 * 60 * 1000;
@@ -67,8 +67,9 @@
     return {first,dates,isToday:first === day,from:start > from ? start : from,end:iso(new Date(utc(next) - DAY))};
   }
 
-  const rolesOf = contract => ['evsahibi','kiraci','emlakci'].filter(role => contract.parties[role]);
-  // The Ev Sahibi pays all or half of the GarantiKiram Hak Edişi.
+  // In the order the roles are named on every page.
+  const rolesOf = contract => ['kiraci','emlakci','evsahibi'].filter(role => contract.parties[role]);
+  // The Mülk Sahibi pays all or half of the GarantiKiram Hak Edişi.
   const ownerShares = contract => Boolean(contract.payer) && contract.payer !== 'kiraci';
   const quoteOf = (contract,payer = contract.payer) => quote({
     rent:contract.rent,

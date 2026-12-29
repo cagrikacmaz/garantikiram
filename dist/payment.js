@@ -26,7 +26,7 @@ function info(options){
     return offerFill('info');
   }
   $('#info-table').innerHTML=feeTable(q,{share:'kiraci',total:'Genel Toplam'});
-  $('#info-monthly').innerHTML='Sonraki aylarda her ayın '+onDay(payday)+' kartınızdan <strong>'+money(q.monthlyPayment)+'</strong> çekilir. '+(payer==='evsahibi'?'GarantiKiram Hak Edişini Ev Sahibi öder.':'Bu tutar kira ile GarantiKiram Hak Edişi payınızdan oluşur.');
+  $('#info-monthly').innerHTML='Sonraki aylarda her ayın '+onDay(payday)+' kartınızdan <strong>'+money(q.monthlyPayment)+'</strong> çekilir. '+(payer==='evsahibi'?'GarantiKiram Hak Edişini Mülk Sahibi öder.':'Bu tutar kira ile GarantiKiram Hak Edişi payınızdan oluşur.');
   showScreen('info',options);
   offerFill('info');
 }

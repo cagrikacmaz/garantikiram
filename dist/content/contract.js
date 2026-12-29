@@ -12,8 +12,8 @@
     // For a contract that was already running and is moved to GarantiKiram. While an invitation is
     // open the label says who is expected.
     transferStatuses:{
-      draft:['Taslak','waiting'], evsahibi:['Ev Sahibi onayı bekleniyor','waiting'], kiraci:['Kiracı onayı bekleniyor','waiting'], correction:['Düzeltme istendi','waiting'], payment:['İlk ödeme bekleniyor','waiting'],
-      done:['Aktif','done'], moveRejected:['Reddedildi','stopped'], moveStopped:['İptal','stopped'], ownerFirst:['Ev Sahibinin talebiyle kapandı','stopped'], replaced:['İptal','stopped'],
+      draft:['Taslak','waiting'], evsahibi:['Mülk Sahibi onayı bekleniyor','waiting'], kiraci:['Kiracı onayı bekleniyor','waiting'], correction:['Düzeltme istendi','waiting'], payment:['İlk ödeme bekleniyor','waiting'],
+      done:['Aktif','done'], moveRejected:['Reddedildi','stopped'], moveStopped:['İptal','stopped'], ownerFirst:['Mülk Sahibinin talebiyle kapandı','stopped'], replaced:['İptal','stopped'],
       expired:['Yanıtsız','stopped'], ended:['Hizmet iptal edildi','closed']
     },
     // From the requirements
@@ -39,26 +39,26 @@
       moveDraft:['Taşıma formu yarım kaldı.','Kaldığınız yerden devam edin','sozlesme-tasima/?no={id}'],
       waitAnswer:['Davetiye gönderildi. {other} onayı bekleniyor.','Durumu görün','sozlesme-durumu/?no={id}'],
       moveCorrect:['{other} düzeltme istedi. Bilgileri düzeltip davetiyeyi yeniden gönderin.','Formu açın','sozlesme-tasima/?no={id}'],
-      confirm:['Ev sahibiniz sözleşmenizin GarantiKiram’a taşınmasını onayladı. Kart ve ödeme onaylarınızı tamamlayarak süreci başlatın.','Ödeme onayına geçin','odeme/?no={id}'],
+      confirm:['Mülk sahibiniz sözleşmenizin GarantiKiram’a taşınmasını onayladı. Kart ve ödeme onaylarınızı tamamlayarak süreci başlatın.','Ödeme onayına geçin','odeme/?no={id}'],
       confirmOwn:['Taşıma talebini onayladınız. Kart ve ödeme onaylarınızı tamamlayarak süreci başlatın.','Ödeme onayına geçin','odeme/?no={id}'],
       waitConfirm:['Taşıma onaylandı. Kiracının kart ve ödeme onayı bekleniyor.','Durumu görün','sozlesme-durumu/?no={id}'],
       active:['','Ayrıntıları görün','sozlesme-durumu/?no={id}']
     },
-    payers:{evsahibi:'Ev Sahibi tarafından ödenecek', kiraci:'Kiracı tarafından ödenecek', yari:'%50-%50 ödenecek'},
+    payers:{evsahibi:'Mülk Sahibi tarafından ödenecek', kiraci:'Kiracı tarafından ödenecek', yari:'%50-%50 ödenecek'},
     purposes:{konut:'Konut', isyeri:'İşyeri'},
     channels:{sms:'SMS', whatsapp:'WhatsApp', telegram:'Telegram', email:'E-posta'},
     // Why a contract was closed.
     closed:{
       rejected:'{name} davetiyeyi reddetti.', notMine:'{name} “Bu davet bana ait değil” yanıtını verdi.', stopped:'{role} kararı ile iptal',
-      replaced:'Ev Sahibi aynı taşınmaz için başka bir sözleşmeyle devam ediyor.', expired:'Davetiyeye süresi içinde yanıt verilmedi.',
-      moveRejected:'{name} taşıma talebini reddetti. Gerekçe: “{text}” Kira sözleşmeniz geçerliliğini korur, kira doğrudan Ev Sahibine ödenir.',
-      moveStopped:'{role} talebi geri çekti. Kira sözleşmeniz geçerliliğini korur, kira doğrudan Ev Sahibine ödenir.',
-      moveExpired:'Davetiyeye süresi içinde yanıt verilmedi. Kira sözleşmeniz geçerliliğini korur, kira doğrudan Ev Sahibine ödenir.',
-      ownerFirst:'Ev Sahibi bu sözleşme için kendi taşıma talebini açtı. Onun davetiyesiyle devam edersiniz.',
-      ended:'GarantiKiram hizmeti iptal edildi. Kira sözleşmeniz geçerliliğini korur, kira doğrudan Ev Sahibine ödenir.'
+      replaced:'Mülk Sahibi aynı taşınmaz için başka bir sözleşmeyle devam ediyor.', expired:'Davetiyeye süresi içinde yanıt verilmedi.',
+      moveRejected:'{name} taşıma talebini reddetti. Gerekçe: “{text}” Kira sözleşmeniz geçerliliğini korur, kira doğrudan Mülk Sahibine ödenir.',
+      moveStopped:'{role} talebi geri çekti. Kira sözleşmeniz geçerliliğini korur, kira doğrudan Mülk Sahibine ödenir.',
+      moveExpired:'Davetiyeye süresi içinde yanıt verilmedi. Kira sözleşmeniz geçerliliğini korur, kira doğrudan Mülk Sahibine ödenir.',
+      ownerFirst:'Mülk Sahibi bu sözleşme için kendi taşıma talebini açtı. Onun davetiyesiyle devam edersiniz.',
+      ended:'GarantiKiram hizmeti iptal edildi. Kira sözleşmeniz geçerliliğini korur, kira doğrudan Mülk Sahibine ödenir.'
     },
     history:{
-      moveStarted:'Taşıma talebi başlatıldı', moveSent:'Davetiye gönderildi', moveRejected:'Reddedildi', moveStopped:'Talep geri çekildi', moveActive:'Düzenli ödeme onaylandı, sözleşme aktif', ownerFirst:'Ev Sahibinin talebiyle kapandı',
+      moveStarted:'Taşıma talebi başlatıldı', moveSent:'Davetiye gönderildi', moveRejected:'Reddedildi', moveStopped:'Talep geri çekildi', moveActive:'Düzenli ödeme onaylandı, sözleşme aktif', ownerFirst:'Mülk Sahibinin talebiyle kapandı',
       created:'Sözleşme başlatıldı', completed:'Sözleşme bilgileri tamamlandı', sent:'Davetiyeler gönderildi', opened:'Davetiye açıldı', approved:'Onaylandı',
       allApproved:'Tüm taraflar onayladı', shareApproved:'Hak Ediş payı onaylandı', correctionAsked:'Düzeltme istendi', corrected:'Düzeltme kabul edildi', notCorrected:'Düzeltme kabul edilmedi',
       extensionAsked:'Ek süre istendi', extended:'Ek süre verildi', notExtended:'Ek süre verilmedi', rejected:'Davetiye reddedildi', notMine:'Davetiye bana ait değil denildi',
@@ -69,7 +69,7 @@
       property:'Taşınmaz adresi', payday:'Kira ödeme günü', start:'Başlangıç tarihi', months:'Sözleşme dönemi', renewal:'Kira yenileme şekli', renewalDate:'İlk kira yenileme tarihi', file:'Eski sözleşme PDF’i'
     },
 
-    // The first question of an Ev Sahibi and a Kiracı. From the requirements
+    // The first question of a Mülk Sahibi and a Kiracı. From the requirements
     startChoices:{
       new:['Yeni kira sözleşmesi','Bilgileri siz girersiniz, diğer taraflar davetiyeyle katılır.'],
       move:['Mevcut kira sözleşmesini GarantiKiram’a taşı','Süren sözleşmenizde yalnızca ödeme GarantiKiram’a geçer.']
@@ -78,7 +78,7 @@
     // requirements.
     transfer:{
       info:{
-        kiraci:'Mevcut sözleşmenizi taşıdığınızda depozito ve emlakçı komisyonu ödemezsiniz. Ev sahibinizin onayından sonra aylık kiranızı GarantiKiram üzerinden kartla ödemeye başlarsınız.',
+        kiraci:'Mevcut sözleşmenizi taşıdığınızda depozito ve emlakçı komisyonu ödemezsiniz. Mülk sahibinizin onayından sonra aylık kiranızı GarantiKiram üzerinden kartla ödemeye başlarsınız.',
         evsahibi:'Mevcut sözleşmenizi taşıdığınızda depozito ve emlakçı komisyonu alınmaz. Kiracınızın onayından sonra aylık kira Kiracınızın kartından çekilir ve hesabınıza aktarılır.'
       },
       steps:['Taşınmaz','Karşı taraf','Kira','Süre ve yenileme','Eski sözleşme','Hak Ediş','Önizleme'],
@@ -86,12 +86,12 @@
       renewals:{tufe:'TÜFE', oran:'Sabit oran', tutar:'Sabit tutar', diger:'Diğer'},
       invitation:{
         evsahibi:'Kiracınız {name} mevcut kira sözleşmenizi GarantiKiram’a taşımak istiyor. İncelemek ve onaylamak için: {link}',
-        kiraci:'Ev Sahibiniz {name} mevcut kira sözleşmenizi GarantiKiram’a taşımak istiyor. İncelemek ve onaylamak için: {link}'
+        kiraci:'Mülk Sahibiniz {name} mevcut kira sözleşmenizi GarantiKiram’a taşımak istiyor. İncelemek ve onaylamak için: {link}'
       },
       notice:'Bu taşıma talebi, {name} tarafından kişisel bilgileriniz sisteme girilerek oluşturulmuştur. Daveti açtığınızda taşınacak kira sözleşmesinin bilgilerini ve eski sözleşmeyi görüntüleyebilirsiniz. Davete yanıt vermek için 7 gününüz bulunmaktadır. Bilgileriniz, {kvkk} kapsamında yalnızca bu davetin yürütülmesi amacıyla işlenmekte ve saklanmaktadır.',
       answered:{
         correction:['Düzeltme talebiniz iletildi','Bilgiler düzeltilip gönderildiğinde talep yeniden onayınıza gelir.'],
-        rejected:['Taşıma talebini reddettiniz','Gerekçeniz karşı tarafa iletildi. Kira sözleşmeniz geçerliliğini korur, kira doğrudan Ev Sahibine ödenir.'],
+        rejected:['Taşıma talebini reddettiniz','Gerekçeniz karşı tarafa iletildi. Kira sözleşmeniz geçerliliğini korur, kira doğrudan Mülk Sahibine ödenir.'],
         cancelled:['Bu taşıma talebi kapandı','Kira sözleşmeniz geçerliliğini korur. Sorunuz varsa daveti gönderenle görüşün.']
       },
       // The day of the first charge, on both payment forms. From the requirements
@@ -124,16 +124,16 @@
     roleReminder:'Kira sözleşmesine {role} profili ile giriş yapıyorsunuz.',
     openProcess:{
       evsahibi:'Bu taşınmaz için devam eden bir sözleşme süreciniz var; devam etmeniz halinde önceki sözleşme süreciniz iptal edilecektir. Önceki sözleşme sürecinin iptal edilmesini onaylıyor musunuz?',
-      emlakci:'Bu UAVT Adres Kodu için devam eden bir sözleşme süreci var. Devam etmeniz halinde Ev Sahibine bildirim gönderilecektir. Onaylıyor musunuz?'
+      emlakci:'Bu UAVT Adres Kodu için devam eden bir sözleşme süreci var. Devam etmeniz halinde Mülk Sahibine bildirim gönderilecektir. Onaylıyor musunuz?'
     },
     checkNote:'Kiracıdan tahsil edilecek ödemelerde ve GarantiKiram tarafından sunulacak diğer tekliflerde, kira sözleşmenizde yukarıda belirttiğiniz bilgiler esas alınacaktır. Onaylamadan önce lütfen bilgilerin doğruluğunu kontrol ediniz.',
     // Ready terms of step 5. The texts wait for the legal team.
-    terms:{kullanim:'Kullanım şekli', artis:'Kira artış hükümleri', kiraci:'Kiracının yükümlülükleri', evsahibi:'Ev Sahibinin yükümlülükleri'},
+    terms:{kullanim:'Kullanım şekli', artis:'Kira artış hükümleri', kiraci:'Kiracının yükümlülükleri', evsahibi:'Mülk Sahibinin yükümlülükleri'},
     termPending:'Bu şartın metni Hukuk ekibi tarafından hazırlanacaktır.',
     // From the requirements. The link is written by the real service.
     invitation:{
       kiraci:{
-        evsahibi:'Ev Sahibiniz {name} sizi {place} adresindeki {purpose} için kira sözleşmesi imzalamaya davet etmektedir. Devam etmek istiyorsanız lütfen linke tıklayınız: {link}',
+        evsahibi:'Mülk Sahibiniz {name} sizi {place} adresindeki {purpose} için kira sözleşmesi imzalamaya davet etmektedir. Devam etmek istiyorsanız lütfen linke tıklayınız: {link}',
         emlakci:'{name}, {place} adresindeki {purpose} için sizi kira sözleşmesi imzalamaya davet etmektedir. Devam etmek istiyorsanız lütfen linke tıklayınız: {link}'
       },
       other:'{name}, {place} adresindeki {purpose} için sizi {role} olarak kira sözleşmesine davet etmektedir. Kiracı: {tenant}. Aylık kira: {rent}.{commission} Sözleşme no: {id}. Devam etmek istiyorsanız lütfen linke tıklayınız: {link}',
@@ -143,7 +143,7 @@
 
     // The invitation page. From the requirements
     notice:'Bu kira sözleşmesi daveti, {name} tarafından kişisel bilgileriniz sisteme girilerek oluşturulmuştur. Daveti açtığınızda sözleşmenin taraflarını, kiraya verilen taşınmazın bilgilerini ve mali koşulları görüntüleyebilirsiniz. Davete yanıt vermek için 7 gününüz bulunmaktadır. Bu süreyi ek süre talebinde bulunarak en fazla 21 güne kadar uzatabilirsiniz. 21 gün içinde yanıt verilmemesi hâlinde bilgileriniz sistemden otomatik olarak silinecektir. Bilgileriniz, {kvkk} kapsamında yalnızca bu davetin yürütülmesi amacıyla işlenmekte ve saklanmaktadır.',
-    // The part of the Ev Sahibi, as the approval of it says it.
+    // The part of the Mülk Sahibi, as the approval of it says it.
     shares:{evsahibi:'tamamını', yari:'%50’sini'},
     refuse:{
       rejected:['Davetiyeyi reddetmek istiyor musunuz?','Sözleşme süreci kapanır ve daveti gönderen bilgilendirilir. Bu işlem geri alınamaz.','Reddet'],
@@ -159,7 +159,7 @@
     },
 
     insuranceBanner:'Size özel GarantiKiram Sigorta teklifleri',
-    ownerPays:'Ev Sahibi kartla ödeme yapmaz. Tutarlar IBAN’ınıza aktarılır.',
+    ownerPays:'Mülk Sahibi kartla ödeme yapmaz. Tutarlar IBAN’ınıza aktarılır.',
 
     // Hesabım
     menu:{
@@ -195,7 +195,7 @@
     transfers:{open:'Taşıma talepleri', contracts:'Kira sözleşmeleri'},
     empty:{
       contracts:{
-        kiraci:['Henüz kira sözleşmeniz yok','Ev Sahibi ya da Emlakçı sizi davet ettiğinde davetiyeniz burada görünür. Mevcut sözleşmenizi siz de taşıyabilirsiniz.'],
+        kiraci:['Henüz kira sözleşmeniz yok','Mülk Sahibi ya da Emlakçı sizi davet ettiğinde davetiyeniz burada görünür. Mevcut sözleşmenizi siz de taşıyabilirsiniz.'],
         evsahibi:['Henüz kira sözleşmeniz yok','İlk sözleşmenizi birkaç adımda oluşturabilirsiniz.'],
         emlakci:['Henüz kira sözleşmeniz yok','Yetkili olduğunuz bir taşınmaz için sözleşme başlatabilirsiniz.'],
         none:['Henüz kira sözleşmeniz yok','Profilinizi tamamladığınızda sözleşmeleriniz burada görünür.']
@@ -203,7 +203,7 @@
       payments:['Henüz ödeme yok','İlk ödeme yapıldığında kayıtlar burada görünür.'],
       cards:['Kayıtlı kartınız yok','Kartınızı şimdi ya da ilk ödeme sırasında ekleyebilirsiniz.'],
       properties:['Kayıtlı mülkünüz yok','Kira sözleşmesi oluşturmak için önce mülkünüzü ekleyin.'],
-      portfolio:['Portföyünüz boş','Taşınmazı ekleyin, Ev Sahibinden yetki isteyelim.'],
+      portfolio:['Portföyünüz boş','Taşınmazı ekleyin, Mülk Sahibinden yetki isteyelim.'],
       commissions:['Henüz komisyon kaydı yok','Taraf olduğunuz sözleşmenin ilk ödemesi yapıldığında komisyonunuz burada görünür.'],
       invitations:['Bekleyen davetiyeniz yok','Biri sizi bir kira sözleşmesine davet ettiğinde davetiyeniz burada görünür.'],
       notices:['Bildiriminiz yok','Sözleşmelerinizle ilgili gelişmeler burada görünür.'],
@@ -214,14 +214,14 @@
     insurance:{
       included:{
         evsahibi:[
-          ['Kira Güvence Sigortası','GarantiKiram’da yapılan her kira sözleşmesinde Ev Sahibi için düzenlenir.'],
-          ['Hukuki Koruma Sigortası','GarantiKiram’da yapılan her kira sözleşmesinde Ev Sahibi için düzenlenir.']
+          ['Kira Güvence Sigortası','GarantiKiram’da yapılan her kira sözleşmesinde Mülk Sahibi için düzenlenir.'],
+          ['Hukuki Koruma Sigortası','GarantiKiram’da yapılan her kira sözleşmesinde Mülk Sahibi için düzenlenir.']
         ],
         kiraci:[['Kira Ödeyen Ferdi Kaza Sigortası','Bireysel Kiracı için düzenlenir ve kişiye özeldir.']]
       },
-      optional:[['DASK','Zorunlu deprem sigortası'],['Konut Sigortası','Ev Sahibi için konut, Kiracı için eşya']],
+      optional:[['DASK','Zorunlu deprem sigortası'],['Konut Sigortası','Mülk Sahibi için konut, Kiracı için eşya']],
       // The optional step before the payment is approved. What is included has no price there.
-      step:['Kira Güvence Sigortası ve Hukuki Koruma Sigortası (Ev Sahibi)','Kira Ödeyen Ferdi Kaza Sigortası (bireysel Kiracı)'],
+      step:['Kira Güvence Sigortası ve Hukuki Koruma Sigortası (Mülk Sahibi)','Kira Ödeyen Ferdi Kaza Sigortası (bireysel Kiracı)'],
       includedTitle:'Pakete dahil', optionalTitle:'İsteğe bağlı',
       paid:'Primlerini GarantiKiram öder, sizden ödeme alınmaz.',
       own:'Bedelini sigorta şirketinin kendi sayfasında ödersiniz. GarantiKiram ödemelerinize eklenmez.',
@@ -239,14 +239,14 @@
       invited:['invitation','{name} sizi kira sözleşmesine davet etti.'],
       moveInvited:['invitation','{name} mevcut kira sözleşmenizi GarantiKiram’a taşımak istiyor.'],
       // From the requirements
-      moveOwnerApproved:['message','Ev sahibiniz sözleşmenizin GarantiKiram’a taşınmasını onayladı. Kart ve ödeme onaylarınızı tamamlayarak süreci başlatın.'],
+      moveOwnerApproved:['message','Mülk sahibiniz sözleşmenizin GarantiKiram’a taşınmasını onayladı. Kart ve ödeme onaylarınızı tamamlayarak süreci başlatın.'],
       moveTenantApproved:['message','Kiracınız taşıma talebini onayladı. Kart ve ödeme onayları bekleniyor.'],
       moveCorrection:['alert','{name} taşıma talebinde düzeltme istedi.'],
       moveRejected:['alert','{name} taşıma talebini reddetti. Gerekçe: {text}'],
       moveStopped:['alert','{name} taşıma talebini geri çekti. Kira sözleşmeniz geçerliliğini korur.'],
       moveExpired:['alert','Taşıma talebiniz yanıtsız kaldı. Kira sözleşmeniz geçerliliğini korur.'],
       moveActive:['message','Düzenli ödeme onaylandı. Taşınan kira sözleşmesi aktif.'],
-      ownerFirst:['alert','Taşıma talebiniz Ev Sahibinin talebiyle kapandı.'],
+      ownerFirst:['alert','Taşıma talebiniz Mülk Sahibinin talebiyle kapandı.'],
       approved:['message','{name} sözleşmeyi onayladı.'],
       allApproved:['message','Tüm taraflar sözleşmeyi onayladı. Sıra ilk ödemede.'],
       paid:['message','İlk ödeme yapıldı. Kira sözleşmeniz hazır.'],
@@ -260,8 +260,8 @@
       notExtended:['alert','Ek süre talebiniz kabul edilmedi.'],
       expired:['alert','Davetiyenin süresi doldu.'],
       stopped:['alert','{name} sözleşme sürecini iptal etti.'],
-      replaced:['alert','Ev Sahibi aynı taşınmaz için başka bir sözleşmeyle devam ediyor. Süreç kapandı.'],
-      authorised:['message','Ev Sahibi kiralama yetkisi verdi.'],
+      replaced:['alert','Mülk Sahibi aynı taşınmaz için başka bir sözleşmeyle devam ediyor. Süreç kapandı.'],
+      authorised:['message','Mülk Sahibi kiralama yetkisi verdi.'],
       notAuthorised:['alert','Kiralama yetkiniz kapatıldı.']
     },
     noticeGroups:{invitation:'Davetiyeler', alert:'Uyarılar', message:'Mesajlar'},

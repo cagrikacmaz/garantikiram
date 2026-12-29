@@ -20,7 +20,7 @@ module.exports=({page,step,input,number,picked,select,selectField,textArea,appro
   };
   const depositChoices=(id,label)=>picked(id,label,[['0','Depozito yok'],['1','1 kira'],['2','2 kira'],['3','3 kira'],['other','Diğer']]);
   const payerChoices=(id,label)=>picked(id,label,Object.entries(contractTexts.payers));
-  // The approvals of an Ev Sahibi who pays all or half of the Hak Ediş.
+  // The approvals of a Mülk Sahibi who pays all or half of the Hak Ediş.
   const share='          <div class="share" id="share">\n            <h2>Sözleşme ve Hak Ediş Onay Formu</h2>\n            <div class="approvals">\n'+
     approval('share-withdrawal','hak-edis-payi')+approval('share-right','cayma-evsahibi')+readBoth('share-texts')+'            </div>\n          </div>\n';
   const ibanInput=(label,text='')=>input('iban',label,{attributes:'autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="TR00 0000 0000 0000 0000 0000 00"',text});
@@ -64,7 +64,7 @@ module.exports=({page,step,input,number,picked,select,selectField,textArea,appro
     step('approvals','Onaylarınız','','          <div class="approvals">\n'+approval('approve-deposit','depozito')+approval('approve-withdrawal','cekilme',{hidden:true})+'          </div>\n',{button:'Sözleşmeyi oluştur'})+
     step('invite','Davetiyeleri gönderin','Davetiyenin nereye gideceğini seçin.','          <div class="fields" id="invite-list"></div>\n          <div class="field" role="group" id="invite" aria-label="Gönderim yolları" aria-describedby="invite-error">'+errorLine('invite')+'</div>\n          <p class="notice">Bu bir önizlemedir, mesaj gönderilmez.</p>\n',{button:'Davetiyeleri gönder',back:'<a class="text-link" data-later-link>Sonra gönder</a>'});
 
-  // Mevcut kira sözleşmesini taşıma. An Ev Sahibi picks one of the own properties, a Kiracı the address.
+  // Mevcut kira sözleşmesini taşıma. A Mülk Sahibi picks one of the own properties, a Kiracı the address.
   const transfer=
     step('property','Hangi evin sözleşmesini taşıyorsunuz?','<span id="property-lead"></span>','          <p class="notice" id="transfer-info"></p>\n'+
       '          <div id="property-own" hidden><div class="field" role="radiogroup" id="property" aria-label="Taşınmaz" aria-describedby="property-error"><div class="options" id="property-list"></div>'+errorLine('property')+'</div>\n          <p><a class="text-link" id="add-property"></a></p></div>\n'+
@@ -96,7 +96,7 @@ module.exports=({page,step,input,number,picked,select,selectField,textArea,appro
       '          <div class="field" role="radiogroup" id="correct-field" aria-labelledby="correct-field-label" aria-describedby="correct-field-error"><p class="label" id="correct-field-label">Neyi değiştirmek istersiniz?</p><div class="options"></div>'+errorLine('correct-field')+'</div>\n'+
       moneyInput('correct-amount','Önerdiğiniz tutar')+'          <div id="correct-deposit-choice" hidden>\n'+depositChoices('correct-deposit','Önerdiğiniz depozito')+'          </div>\n          <div id="correct-payer-choice" hidden>\n'+payerChoices('correct-payer','Hak Edişi kim ödesin?')+'          </div>\n'+
       textArea('correct-note','Notunuz (isteğe bağlı)',{length:300}),{button:'Talebi gönder'})+
-    step('owner','Ev Sahibi onayları','<span id="owner-lead"></span>','          <div id="iban-field" hidden>\n'+ibanInput('Kiranın yatacağı IBAN','Hesap kendi adınıza olmalıdır.')+'          </div>\n          <div class="approvals">\n'+approval('owner-property','mulk-beyani')+approval('approve-deposit','depozito')+'          </div>\n'+share,{button:'Onaylıyorum'})+
+    step('owner','Mülk Sahibi onayları','<span id="owner-lead"></span>','          <div id="iban-field" hidden>\n'+ibanInput('Kiranın yatacağı IBAN','Hesap kendi adınıza olmalıdır.')+'          </div>\n          <div class="approvals">\n'+approval('owner-property','mulk-beyani')+approval('approve-deposit','depozito')+'          </div>\n'+share,{button:'Onaylıyorum'})+
     block('account',head('<span id="account-title"></span>','<span id="account-text"></span>')+'      <div class="actions"><a class="btn" id="account-go"></a><a class="btn outline" id="account-other"></a></div>\n      <p class="fine"><button type="button" class="text-link" data-back>Davetiyeye dön</button></p>\n');
 
   const payment=
@@ -122,8 +122,8 @@ module.exports=({page,step,input,number,picked,select,selectField,textArea,appro
     step('form','<span id="property-title"></span>','Adresi sırayla seçin.',address('property-address')+
       '          <div class="fields" id="owner-only" hidden>\n'+picked('authority','Yukarıda bilgilerini girdiğim mülkün',[['tapu','Tapu/hisse sahibiyim.'],['vekalet','Kiralanması için vekaletnamem var.']])+
       '          <div class="field" id="document-field" hidden><label for="document">Vekaletname (PDF ya da fotoğraf)</label><input class="input file" type="file" id="document" accept=".pdf,image/*" aria-describedby="document-note document-error"><small id="document-note">Önizlemede dosya yüklenmez, yalnızca adı saklanır.</small>'+errorLine('document')+'</div>\n          </div>\n'+
-      '          <div class="fields" id="agent-only" hidden>\n            <h2 class="sub">Ev Sahibi</h2>\n            <p>Kiralama yetkisi için Ev Sahibine davetiye göndereceğiz.</p>\n'+input('owner-name','Ad soyad')+phoneInput('owner-phone','Telefon ya da e-postadan biri yeterlidir.','off')+emailInput('owner-email','','off')+'          </div>\n',{button:'Taşınmazı ekle',back:'<a class="text-link" data-return>Geri</a>'})+
-    block('done','      <span class="done-mark">'+icon('tick')+'</span>\n'+head('Yetki talebiniz iletildi','Ev Sahibi onay verdiğinde bu taşınmaz için kira sözleşmesi başlatabilirsiniz.')+'      <div class="actions"><a class="btn" data-return>Portföyüme dön</a></div>\n');
+      '          <div class="fields" id="agent-only" hidden>\n            <h2 class="sub">Mülk Sahibi</h2>\n            <p>Kiralama yetkisi için Mülk Sahibine davetiye göndereceğiz.</p>\n'+input('owner-name','Ad soyad')+phoneInput('owner-phone','Telefon ya da e-postadan biri yeterlidir.','off')+emailInput('owner-email','','off')+'          </div>\n',{button:'Taşınmazı ekle',back:'<a class="text-link" data-return>Geri</a>'})+
+    block('done','      <span class="done-mark">'+icon('tick')+'</span>\n'+head('Yetki talebiniz iletildi','Mülk Sahibi onay verdiğinde bu taşınmaz için kira sözleşmesi başlatabilirsiniz.')+'      <div class="actions"><a class="btn" data-return>Portföyüme dön</a></div>\n');
 
   const vars=(steps,extra={})=>()=>({steps,presenter:others,...extra});
   return [

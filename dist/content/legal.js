@@ -34,7 +34,7 @@
 
   // Under every list of approvals and every form where a member types in facts. From the
   // requirements (GK-SRM), to be confirmed by the legal team. Information, not an approval.
-  scope.disclaimer = 'GarantiKiram’da kullanıcıların girdiği tüm bilgi, beyan ve belgelerin (mülk, taraf, kira ve ödeme bilgileri, yüklenen belgeler) doğru, eksiksiz ve güncel olmasından ve bunlarla ilgili yasal yükümlülüklerden bilgiyi giren kullanıcı sorumludur. Bu bilgi, beyan ve belgelerin yanlışlığından, eksikliğinden veya mevzuata aykırılığından GarantiKiram sorumlu değildir. Sorularınız için ilgili tarafla (Ev Sahibi, Kiracı ya da Emlakçı) iletişime geçebilirsiniz.';
+  scope.disclaimer = 'GarantiKiram’da kullanıcıların girdiği tüm bilgi, beyan ve belgelerin (mülk, taraf, kira ve ödeme bilgileri, yüklenen belgeler) doğru, eksiksiz ve güncel olmasından ve bunlarla ilgili yasal yükümlülüklerden bilgiyi giren kullanıcı sorumludur. Bu bilgi, beyan ve belgelerin yanlışlığından, eksikliğinden veya mevzuata aykırılığından GarantiKiram sorumlu değildir. Sorularınız için ilgili tarafla (Kiracı, Emlakçı ya da Mülk Sahibi) iletişime geçebilirsiniz.';
 
   // Texts that are approved on the forms. Every one is read to its end in a pop-up before its box
   // is ticked. "label" is what the approval says after the name of the text, "version" is stored
@@ -95,7 +95,7 @@
       label:'’nı okudum, onaylıyorum.',
       version:'örnek',
       ref:'ONY-06.06', step:'Kira sözleşmesi',
-      sections:[['','GarantiKiram hak ediş bedelinin “Ev Sahibi öder” veya “%50 - %50” seçeneğiyle ödenmesi taraflarca onaylanıp ödemeler başladıktan sonra, Kiracının onayı olmadan süreçten çekilemeyeceğimi okudum, anladım ve kabul ediyorum.']]
+      sections:[['','GarantiKiram hak ediş bedelinin “Mülk Sahibi öder” veya “%50 - %50” seçeneğiyle ödenmesi taraflarca onaylanıp ödemeler başladıktan sonra, Kiracının onayı olmadan süreçten çekilemeyeceğimi okudum, anladım ve kabul ediyorum.']]
     },
     // To be confirmed by the legal team.
     depozito: {
@@ -109,7 +109,7 @@
     'on-bilgilendirme': {title:'Ön Bilgilendirme Formu', version:'örnek', ref:'ONY-08.01', step:'Ödeme onayı', note:sampleNote, sections:sample(['Hizmet sağlayıcı','Hizmetin temel nitelikleri','Toplam tutar ve ödeme','Cayma hakkı','Şikâyet ve başvuru'])},
     'mesafeli-hizmet': {title:'Mesafeli Hizmet Sözleşmesi', version:'örnek', ref:'ONY-08.11', step:'Ödeme onayı', note:sampleNote, sections:sample(agreement)},
     garantipay: {title:'GarantiPay Kullanım Koşulları', label:'’nı okudum, kabul ediyorum.', version:'örnek', ref:'ONY-09.01', step:'Kart ekleme', note:'Bu metin örnektir. Canlı sistemde bankanın güncel metni gösterilir.', sections:sample(['Kapsam','Kartın saklanması','Güvenlik','Kullanımın sona ermesi'])},
-    // The approvals of an Ev Sahibi who pays all or half of the Hak Ediş.
+    // The approvals of a Mülk Sahibi who pays all or half of the Hak Ediş.
     'hak-edis-payi': {
       title:'Çekilme Kısıtı Bilgilendirmesi',
       label:'’ni okudum, onaylıyorum.',

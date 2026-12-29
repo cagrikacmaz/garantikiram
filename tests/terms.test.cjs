@@ -7,13 +7,15 @@ const lower=text=>text.toLocaleLowerCase('tr');
 
 // Compared in lower case, with Turkish rules.
 const phrases=[
-  'kontrat','mülk sahibi','mülk sahipleri',
+  'kontrat',
   'kira alacak sigortası','alacak garanti sigortası','ferdi kaza / hayat','hayat sigortası',
   'blokeli','bloke hesap','%4,2','olarak başla','15 usd',
   // Dropped with the requirements of 23.12.2026.
   '%1,2','pos işlem','pos komisyon','banka komisyon','banka işlem komisyon','kart komisyon',
   'e-devlet ile','e-devlet üzerinden','e-devlet’te onayla','e-devlet’te kayıtlı'
 ];
+// The role is called Mülk Sahibi, in every form. Compared in lower case too.
+const oldRole=/(?<!\p{L})ev(?:\s|&nbsp;)+sah[iı][bp]/u;
 const patterns=[
   ['TL as a currency',/(?<![\p{L}_])TL(?![\p{L}\p{N}_])/u],
   ['lira sign',/₺/],
@@ -33,7 +35,7 @@ const patterns=[
 ];
 function findings(text){
   const small=lower(text);
-  return [...phrases.filter(phrase=>small.includes(phrase)),...patterns.filter(([,pattern])=>pattern.test(text)).map(([label])=>label)];
+  return [...phrases.filter(phrase=>small.includes(phrase)),...(oldRole.test(small)?['old name of the Mülk Sahibi']:[]),...patterns.filter(([,pattern])=>pattern.test(text)).map(([label])=>label)];
 }
 
 // The check itself: it has to catch what it is for and leave other words alone.
@@ -43,7 +45,9 @@ const samples=[
   ['GarantiKiram Hakedişini',true],['HAKEDİŞ',true],['GarantiKiram Hak Edişini',false],['hak ediş payınız',false],['Banka işlem komisyonu (%3)',true],
   ['Durum: Sona erdi',true],['sözleşme sona erdiğinde',false],['Sözleşmeyi e-Devlet’te mi onaylıyoruz?',false],
   ['Kira Güvence Sigortası, isteğe bağlı',true],['Kira Güvence pakete dahildir. DASK isteğe bağlıdır.',false],['Depozito yok',false],
-  ['Kiranı kartınla öde',true],['Onayları takip edersin.',true],['Kiranızı kartınızla ödeyin',false],['kiranız çekilsin',false],['hata versin',false],['Adımları gör</a>',true],['Profilini oluştur',true],['Ev Sahibi profilini oluşturur',false]
+  ['Kiranı kartınla öde',true],['Onayları takip edersin.',true],['Kiranızı kartınızla ödeyin',false],['kiranız çekilsin',false],['hata versin',false],['Adımları gör</a>',true],['Profilini oluştur',true],['Mülk Sahibi profilini oluşturur',false],
+  ['Ev Sahibi onayladı',true],['Ev Sahibiyim',true],['EV SAHİBİNİN',true],['ev sahibinize',true],['Ev sahipleri için',true],['Ev Sahiplerinin',true],
+  ['Mülk Sahibi onayladı',false],['MÜLK SAHİBİNİN',false],['mülk sahibinize',false],['Mülk sahipleri için',false],['Evinizi ekleyin',false],['Kiracınız zaten evde mi?',false],['data-role="evsahibi"',false]
 ];
 for(const [text,expected] of samples){
   if(findings(text).length>0!==expected){console.error('The check is wrong for: '+text);process.exit(1);}

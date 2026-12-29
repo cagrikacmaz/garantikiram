@@ -8,7 +8,7 @@
     // Shown while the message goes nowhere.
     preview:'Bu bir önizlemedir. Mesajınız kimseye gönderilmez, yalnızca bu tarayıcıda saklanır.',
     reach:'Cep telefonu ya da e-postadan en az birini yazın.',
-    roles:[['kiraci','Kiracı'],['evsahibi','Ev Sahibi'],['emlakci','Emlakçı'],['diger','Diğer']],
+    roles:[['kiraci','Kiracı'],['emlakci','Emlakçı'],['evsahibi','Mülk Sahibi'],['diger','Diğer']],
     topics:[
       ['uyelik','Üyelik ve giriş'],
       ['sozlesme','Kira sözleşmesi'],

@@ -13,7 +13,7 @@ const setAmount=(id,value)=>{$('#'+id).value=value?digits.format(value):''};
 
 // The screens in their order, and the step of the progress line each one belongs to.
 const stepNumbers={property:1,tenant:2,agent:2,term:3,rent:3,deposit:3,condition:4,terms:5,payer:6,check:7,approvals:7,invite:8};
-// The texts an Ev Sahibi approves here: one about the deposit, one about paying the Hak Ediş.
+// The texts a Mülk Sahibi approves here: one about the deposit, one about paying the Hak Ediş.
 const needsApprovals=()=>isOwner() && (hasDeposit(current) || current.ownerShares);
 const order=()=>Object.keys(stepNumbers).filter(name=>name==='agent'?isOwner():name!=='approvals' || Boolean(current.deposit && needsApprovals()));
 
@@ -236,7 +236,7 @@ const steps={
       result.hidden=!payer;
       if(payer)result.innerHTML=specs([
         ['Kiracının ilk ödemesi',q.firstPayment],['Kiracının aylık ödemesi',q.monthlyPayment],
-        ['Ev Sahibinin hesabına ilk ödemede geçecek',Math.round((q.deposit+q.ownerFirstRent)*100)/100],['Ev Sahibinin hesabına her ay geçecek',q.ownerMonthlyRent]
+        ['Mülk Sahibinin hesabına ilk ödemede geçecek',Math.round((q.deposit+q.ownerFirstRent)*100)/100],['Mülk Sahibinin hesabına her ay geçecek',q.ownerMonthlyRent]
       ]);
     },
     read(){
@@ -352,7 +352,7 @@ async function saveStep(name,{parties,...fields}){
   await openStep(edit?open:list.indexOf(open)<list.indexOf(name)?open:list[list.indexOf(name)+1]);
 }
 
-// The first question of an Ev Sahibi and a Kiracı. An Emlakçı only makes new contracts.
+// The first question of a Mülk Sahibi and a Kiracı. An Emlakçı only makes new contracts.
 async function startChoice(options={replace:true,scroll:false}){
   const tenant=member.active==='kiraci', {new:fresh,move}=contractTexts.startChoices, line=$('#open-transfer');
   const open=(await services.contract.list(member.active)).find(({status,transfer})=>transfer && status==='draft');

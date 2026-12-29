@@ -67,7 +67,7 @@ module.exports=({roles,roleIds,icon,attr})=>{
   const photo=root=>'    <div class="building entry-photo"><img src="'+root+config.roles[roleIds[0]].banner+'" alt=""></div>\n';
 
   // Presenter tools: not part of the product, gone when demoHelpers is off.
-  const people=demoData.members.map(({id,firstName,lastName,role})=>({id,name:firstName+' '+lastName,role:roles[role].name}));
+  const people=roleIds.map(type=>demoData.members.find(({role})=>role===type)).map(({id,firstName,lastName,role})=>({id,name:firstName+' '+lastName,role:roles[role].name}));
   const presenter=(extra='')=>demoHelpers?'<details class="presenter">\n  <summary><span>Sunum araçları<small>Canlı sitede görünmez</small></span></summary>\n  <div class="presenter-body">\n'+
     '    <div><p>Hesap değiştir</p>'+people.map(({id,name,role})=>'<button type="button" data-demo-enter="'+id+'">'+name+'<small>'+role+'</small></button>').join('')+'</div>\n'+extra+
     '    <div><button type="button" data-demo-fill hidden>Bu ekranı örnek bilgiyle doldur</button><label><input type="checkbox" role="switch" data-demo-failing>Doğrulamalar hata versin</label><button type="button" data-demo-reset>Demo verisini sıfırla</button></div>\n  </div>\n</details>\n':'';
@@ -172,7 +172,7 @@ module.exports=({roles,roleIds,icon,attr})=>{
       roleButtons:roleIds.map(id=>'          <button type="button" data-welcome-role="'+id+'">'+icon(roles[id].icon)+roles[id].tab+'</button>\n').join(''),
       campaignTitle:account.welcome.campaign[0], campaignText:account.welcome.campaign[1]
     })),
-    page('profil','profile','Hesabımı Tamamla','Kiracı, Ev Sahibi ya da Emlakçı profilinizi adım adım oluşturun.',['profile.js'],()=>({steps})),
+    page('profil','profile','Hesabımı Tamamla','Kiracı, Emlakçı ya da Mülk Sahibi profilinizi adım adım oluşturun.',['profile.js'],()=>({steps})),
     page('hesabim','account','Hesabım','GarantiKiram hesabınız: kira sözleşmeleriniz, ödemeleriniz ve hesap bilgileriniz.',['contract-parts.js','profile.js','panel.js']),
     ...contractPages({page,step,input,number,picked,select,selectField,textArea,approval,address,phoneInput,emailInput,code,errorLine,describedBy,note,duty,icon,presenter})
   ];

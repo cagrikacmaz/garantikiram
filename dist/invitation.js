@@ -2,7 +2,7 @@
 // The page behind the link of an invitation. It opens for everyone: first a notice about personal
 // data, then a code, then the contract with four possible answers. An approval needs a member with
 // the finished profile of the invited role, so the page can be left and comes back after that.
-const wanted=new URLSearchParams(location.search).get('rol'), invited={id:contractId,role:wanted};
+const invited={id:contractId,role:roleFrom(new URLSearchParams(location.search).get('rol'))};
 let contract, signedIn;
 
 function say([title,text],{button='Ana sayfaya dön',page='',done=false}={}){
@@ -64,7 +64,7 @@ async function details(options){
 function moveDetails(options){
   const {payer,deadline,me}=contract, days=daysLeft(deadline);
   $('#details-title').textContent='Mevcut kira sözleşmenizi taşıma talebi';
-  $('#details-lead').textContent=(me==='evsahibi'?'Kiracınız ':'Ev Sahibiniz ')+contract.invitedBy+' mevcut kira sözleşmenizi GarantiKiram’a taşımak istiyor.';
+  $('#details-lead').textContent=(me==='evsahibi'?'Kiracınız ':'Mülk Sahibiniz ')+contract.invitedBy+' mevcut kira sözleşmenizi GarantiKiram’a taşımak istiyor.';
   $('#details').innerHTML=part('Taraflar',partyRows(contract))+part('Taşınmaz',propertyRows(contract))+part('Sözleşme bilgileri',transferRows(contract))+
     part('Eski sözleşme',[[escaped(contract.file),fileButton]])+part('GarantiKiram Hak Edişi',[['Ödeyen',contractTexts.payers[payer]]]);
   $('#details-fees').innerHTML='<div class="specs">'+specs(regularRows(contract))+'</div><p class="fine">'+chargeText(contract)+'</p>';
@@ -140,7 +140,7 @@ function needAccount(){
   $('#account-title').textContent=signedIn?role+' profiliniz gerekli':'Onay için üye olun';
   $('#account-text').textContent=signedIn?'Sözleşmeyi onaylamak için '+role+' profilinizi tamamlayın. Sonra bu davetiyeye dönersiniz.':'Üyeliğinizi ve '+role+' profilinizi tamamladığınızda bu davetiyeye dönersiniz.';
   $('#account-go').textContent=signedIn?account.welcome.complete:'Üye Ol';
-  $('#account-go').href=root+(signedIn?'profil/?tur='+contract.me:'uye-ol/');
+  $('#account-go').href=root+(signedIn?'profil/?tur='+rolePath(contract.me):'uye-ol/');
   $('#account-other').hidden=Boolean(signedIn);
   $('#account-other').textContent='Giriş Yap';
   $('#account-other').href=root+'giris/';
@@ -148,7 +148,7 @@ function needAccount(){
 }
 $('[data-back]',screenOf('account')).onclick=()=>history.back();
 
-// The Ev Sahibi confirms the property, the deposit text when there is a deposit, and the own part
+// The Mülk Sahibi confirms the property, the deposit text when there is a deposit, and the own part
 // of the Hak Ediş. For a contract that is moved here the account is on the form, and the property is
 // only confirmed when it is not one of Mülklerim yet.
 const ownsProperty=()=>(signedIn.profiles.evsahibi.properties||[]).some(({address})=>address.join()===contract.property.path.join());

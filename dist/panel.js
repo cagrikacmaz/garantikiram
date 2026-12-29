@@ -31,7 +31,7 @@ const progressCard=member=>{
   const started=Object.keys(roles).find(type=>member.profiles[type] && !member.profiles[type].complete);
   return '<div class="progress-card"><label for="account-progress">Hesabınız <span id="progress-text"></span> tamamlandı</label><progress id="account-progress" max="100" value="0"></progress><p>'+
     (member.progress===100?'Üyeliğiniz, profiliniz ve ilk ödemeniz tamam.':hasProfile(member)?'Profiliniz hazır. İlk ödemeyle birlikte %100 olur.':'Kira sözleşmesi sürecine katılmak için profilinizi tamamlayın.')+'</p>'+
-    (hasProfile(member)?'':linkButton('profil/'+(started?'?tur='+started:''),started?'Kaldığınız yerden devam edin':account.welcome.complete))+'</div>';
+    (hasProfile(member)?'':linkButton('profil/'+(started?'?tur='+rolePath(started):''),started?'Kaldığınız yerden devam edin':account.welcome.complete))+'</div>';
 };
 
 const sections={
@@ -126,7 +126,7 @@ const sections={
     const {portfolio=[]}=member.profiles.emlakci;
     panelBody.innerHTML=(portfolio.length?listHeading('Portföyünüzdeki taşınmazlar')+'<div class="contract-list">'+portfolio.map(({address,owner,state})=>{
       const {text,code}=services.addressOf(address);
-      return '<article class="contract-item"><div class="contract-top">'+tag(contractTexts.authority[state])+'</div><h3>'+escaped(text)+'</h3><p class="rent">UAVT Adres Kodu '+code+'</p><ul class="party-list"><li><span>Ev Sahibi</span><b>'+escaped(state==='authorised'?owner.name:show.maskedName(owner.name))+'</b></li></ul></article>';
+      return '<article class="contract-item"><div class="contract-top">'+tag(contractTexts.authority[state])+'</div><h3>'+escaped(text)+'</h3><p class="rent">UAVT Adres Kodu '+code+'</p><ul class="party-list"><li><span>Mülk Sahibi</span><b>'+escaped(state==='authorised'?owner.name:show.maskedName(owner.name))+'</b></li></ul></article>';
     }).join('')+'</div>':emptyState(contractTexts.empty.portfolio))+linkButton('mulk-ekle/','Taşınmaz ekle');
   },
   async komisyonlar(){

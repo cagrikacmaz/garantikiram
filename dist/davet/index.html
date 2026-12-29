@@ -104,7 +104,7 @@
 <details class="presenter">
   <summary><span>Sunum araçları<small>Canlı sitede görünmez</small></span></summary>
   <div class="presenter-body">
-    <div><p>Hesap değiştir</p><button type="button" data-demo-enter="elif">Elif Kaya<small>Kiracı</small></button><button type="button" data-demo-enter="hikmet">Hikmet Aydın<small>Ev Sahibi</small></button><button type="button" data-demo-enter="derya">Derya Şahin<small>Emlakçı</small></button></div>
+    <div><p>Hesap değiştir</p><button type="button" data-demo-enter="elif">Elif Kaya<small>Kiracı</small></button><button type="button" data-demo-enter="derya">Derya Şahin<small>Emlakçı</small></button><button type="button" data-demo-enter="hikmet">Hikmet Aydın<small>Mülk Sahibi</small></button></div>
     <div data-demo-others hidden></div>
     <div><button type="button" data-demo-fill hidden>Bu ekranı örnek bilgiyle doldur</button><label><input type="checkbox" role="switch" data-demo-failing>Doğrulamalar hata versin</label><button type="button" data-demo-reset>Demo verisini sıfırla</button></div>
   </div>
@@ -163,14 +163,14 @@
           <div class="field" role="radiogroup" id="correct-deposit" aria-labelledby="correct-deposit-label" aria-describedby="correct-deposit-error"><p class="label" id="correct-deposit-label">Önerdiğiniz depozito</p><div class="options"><label class="choice"><input type="radio" name="correct-deposit" value="0"><span>Depozito yok</span></label><label class="choice"><input type="radio" name="correct-deposit" value="1"><span>1 kira</span></label><label class="choice"><input type="radio" name="correct-deposit" value="2"><span>2 kira</span></label><label class="choice"><input type="radio" name="correct-deposit" value="3"><span>3 kira</span></label><label class="choice"><input type="radio" name="correct-deposit" value="other"><span>Diğer</span></label></div><p class="field-error" id="correct-deposit-error" hidden></p></div>
           </div>
           <div id="correct-payer-choice" hidden>
-          <div class="field" role="radiogroup" id="correct-payer" aria-labelledby="correct-payer-label" aria-describedby="correct-payer-error"><p class="label" id="correct-payer-label">Hak Edişi kim ödesin?</p><div class="options"><label class="choice"><input type="radio" name="correct-payer" value="evsahibi"><span>Ev Sahibi tarafından ödenecek</span></label><label class="choice"><input type="radio" name="correct-payer" value="kiraci"><span>Kiracı tarafından ödenecek</span></label><label class="choice"><input type="radio" name="correct-payer" value="yari"><span>%50-%50 ödenecek</span></label></div><p class="field-error" id="correct-payer-error" hidden></p></div>
+          <div class="field" role="radiogroup" id="correct-payer" aria-labelledby="correct-payer-label" aria-describedby="correct-payer-error"><p class="label" id="correct-payer-label">Hak Edişi kim ödesin?</p><div class="options"><label class="choice"><input type="radio" name="correct-payer" value="evsahibi"><span>Mülk Sahibi tarafından ödenecek</span></label><label class="choice"><input type="radio" name="correct-payer" value="kiraci"><span>Kiracı tarafından ödenecek</span></label><label class="choice"><input type="radio" name="correct-payer" value="yari"><span>%50-%50 ödenecek</span></label></div><p class="field-error" id="correct-payer-error" hidden></p></div>
           </div>
           <div class="field"><label for="correct-note">Notunuz (isteğe bağlı)</label><textarea class="input" id="correct-note" rows="5" maxlength="300" aria-describedby="correct-note-error"></textarea><p class="field-error" id="correct-note-error" hidden></p></div>
           <p class="form-error" role="alert" hidden></p>
           <div class="step-actions"><button class="btn">Talebi gönder</button><button type="button" class="text-link" data-back>Geri</button></div>
     </form>
     <form data-step="owner" novalidate hidden>
-          <div class="step-head"><h1 tabindex="-1">Ev Sahibi onayları</h1><p class="entry-lead"><span id="owner-lead"></span></p></div>
+          <div class="step-head"><h1 tabindex="-1">Mülk Sahibi onayları</h1><p class="entry-lead"><span id="owner-lead"></span></p></div>
           <div id="iban-field" hidden>
           <div class="field"><label for="iban">Kiranın yatacağı IBAN</label><input class="input" type="text" id="iban" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="TR00 0000 0000 0000 0000 0000 00" aria-describedby="iban-note iban-error"><small id="iban-note">Hesap kendi adınıza olmalıdır.</small><p class="field-error" id="iban-error" hidden></p></div>
           </div>
@@ -194,7 +194,7 @@
       <div class="actions"><a class="btn" id="account-go"></a><a class="btn outline" id="account-other"></a></div>
       <p class="fine"><button type="button" class="text-link" data-back>Davetiyeye dön</button></p>
     </div>
-    <p class="duty">GarantiKiram’da kullanıcıların girdiği tüm bilgi, beyan ve belgelerin (mülk, taraf, kira ve ödeme bilgileri, yüklenen belgeler) doğru, eksiksiz ve güncel olmasından ve bunlarla ilgili yasal yükümlülüklerden bilgiyi giren kullanıcı sorumludur. Bu bilgi, beyan ve belgelerin yanlışlığından, eksikliğinden veya mevzuata aykırılığından GarantiKiram sorumlu değildir. Sorularınız için ilgili tarafla (Ev Sahibi, Kiracı ya da Emlakçı) iletişime geçebilirsiniz.</p>
+    <p class="duty">GarantiKiram’da kullanıcıların girdiği tüm bilgi, beyan ve belgelerin (mülk, taraf, kira ve ödeme bilgileri, yüklenen belgeler) doğru, eksiksiz ve güncel olmasından ve bunlarla ilgili yasal yükümlülüklerden bilgiyi giren kullanıcı sorumludur. Bu bilgi, beyan ve belgelerin yanlışlığından, eksikliğinden veya mevzuata aykırılığından GarantiKiram sorumlu değildir. Sorularınız için ilgili tarafla (Kiracı, Emlakçı ya da Mülk Sahibi) iletişime geçebilirsiniz.</p>
   </section>
   <noscript><section class="wrap block"><noscript><p class="notice">Bu sayfa JavaScript ile çalışır. Tarayıcınızda JavaScript’i açıp sayfayı yenileyin.</p></noscript></section></noscript>
 </main>

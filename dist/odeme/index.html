@@ -104,7 +104,7 @@
 <details class="presenter">
   <summary><span>Sunum araçları<small>Canlı sitede görünmez</small></span></summary>
   <div class="presenter-body">
-    <div><p>Hesap değiştir</p><button type="button" data-demo-enter="elif">Elif Kaya<small>Kiracı</small></button><button type="button" data-demo-enter="hikmet">Hikmet Aydın<small>Ev Sahibi</small></button><button type="button" data-demo-enter="derya">Derya Şahin<small>Emlakçı</small></button></div>
+    <div><p>Hesap değiştir</p><button type="button" data-demo-enter="elif">Elif Kaya<small>Kiracı</small></button><button type="button" data-demo-enter="derya">Derya Şahin<small>Emlakçı</small></button><button type="button" data-demo-enter="hikmet">Hikmet Aydın<small>Mülk Sahibi</small></button></div>
     <div data-demo-others hidden></div>
     <div><button type="button" data-demo-fill hidden>Bu ekranı örnek bilgiyle doldur</button><label><input type="checkbox" role="switch" data-demo-failing>Doğrulamalar hata versin</label><button type="button" data-demo-reset>Demo verisini sıfırla</button></div>
   </div>
@@ -119,8 +119,8 @@
     </form>
     <form data-step="insurance" novalidate hidden>
           <div class="step-head"><h1 tabindex="-1">Sigorta seçenekleri</h1><p class="entry-lead">Bu adım isteğe bağlıdır. Seçim yapmadan devam edebilirsiniz.</p></div>
-          <div><h2 class="sub">Pakete dahil</h2><ul class="record-list"><li><strong>Kira Güvence Sigortası ve Hukuki Koruma Sigortası (Ev Sahibi)</strong></li><li><strong>Kira Ödeyen Ferdi Kaza Sigortası (bireysel Kiracı)</strong></li></ul><p class="fine">Primlerini GarantiKiram öder, sizden ödeme alınmaz.</p><p class="fine" id="insurance-company" hidden>Kira Ödeyen Ferdi Kaza Sigortası kişiye özeldir; şirketler bu sigortadan yararlanamaz.</p></div>
-          <div><h2 class="sub">İsteğe bağlı</h2><ul class="record-list"><li><strong>DASK</strong><span>Zorunlu deprem sigortası</span></li><li><strong>Konut Sigortası</strong><span>Ev Sahibi için konut, Kiracı için eşya</span></li></ul><p class="fine">Bedelini sigorta şirketinin kendi sayfasında ödersiniz. GarantiKiram ödemelerinize eklenmez.</p></div>
+          <div><h2 class="sub">Pakete dahil</h2><ul class="record-list"><li><strong>Kira Güvence Sigortası ve Hukuki Koruma Sigortası (Mülk Sahibi)</strong></li><li><strong>Kira Ödeyen Ferdi Kaza Sigortası (bireysel Kiracı)</strong></li></ul><p class="fine">Primlerini GarantiKiram öder, sizden ödeme alınmaz.</p><p class="fine" id="insurance-company" hidden>Kira Ödeyen Ferdi Kaza Sigortası kişiye özeldir; şirketler bu sigortadan yararlanamaz.</p></div>
+          <div><h2 class="sub">İsteğe bağlı</h2><ul class="record-list"><li><strong>DASK</strong><span>Zorunlu deprem sigortası</span></li><li><strong>Konut Sigortası</strong><span>Mülk Sahibi için konut, Kiracı için eşya</span></li></ul><p class="fine">Bedelini sigorta şirketinin kendi sayfasında ödersiniz. GarantiKiram ödemelerinize eklenmez.</p></div>
           <div class="approvals">
             <div><div class="approval"><input type="checkbox" id="insurance-share" data-approve="sigorta-paylasim" aria-label="Sigorta Veri Paylaşım Onayı’nı okudum, onaylıyorum." aria-describedby="insurance-share-error"><p><button type="button" class="text-link" data-read="insurance-share">Sigorta Veri Paylaşım Onayı’nı</button><label for="insurance-share"> okudum, onaylıyorum.</label></p></div><p class="field-error" id="insurance-share-error" hidden></p></div>
           </div>
@@ -139,7 +139,7 @@
           </div>
           <p class="form-error" role="alert" hidden></p>
           <div class="step-actions"><button class="btn"><span id="approve-button">Ödemeyi Onayla</span></button><button type="button" class="text-link" data-back>Geri</button></div>
-    <p class="duty">GarantiKiram’da kullanıcıların girdiği tüm bilgi, beyan ve belgelerin (mülk, taraf, kira ve ödeme bilgileri, yüklenen belgeler) doğru, eksiksiz ve güncel olmasından ve bunlarla ilgili yasal yükümlülüklerden bilgiyi giren kullanıcı sorumludur. Bu bilgi, beyan ve belgelerin yanlışlığından, eksikliğinden veya mevzuata aykırılığından GarantiKiram sorumlu değildir. Sorularınız için ilgili tarafla (Ev Sahibi, Kiracı ya da Emlakçı) iletişime geçebilirsiniz.</p>
+    <p class="duty">GarantiKiram’da kullanıcıların girdiği tüm bilgi, beyan ve belgelerin (mülk, taraf, kira ve ödeme bilgileri, yüklenen belgeler) doğru, eksiksiz ve güncel olmasından ve bunlarla ilgili yasal yükümlülüklerden bilgiyi giren kullanıcı sorumludur. Bu bilgi, beyan ve belgelerin yanlışlığından, eksikliğinden veya mevzuata aykırılığından GarantiKiram sorumlu değildir. Sorularınız için ilgili tarafla (Kiracı, Emlakçı ya da Mülk Sahibi) iletişime geçebilirsiniz.</p>
     </form>
     <form data-step="card" novalidate hidden>
           <div class="step-head"><h1 tabindex="-1">Hangi kartla ödeyeceksiniz?</h1><p class="entry-lead"><span id="card-lead"></span></p></div>

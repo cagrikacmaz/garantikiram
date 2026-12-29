@@ -9,7 +9,7 @@ function headingOf(contract){
     draft:'Taşıma formu tamamlanmadı', sent:roleName(otherSide(contract))+' onayı bekleniyor', correction:'Düzeltme istendi', payment:'Taşıma onaylandı', done:'Kira sözleşmeniz GarantiKiram’da',
     cancelled:'Taşıma talebi kapandı', expired:'Davetiyeye yanıt verilmedi', ended:'GarantiKiram hizmeti iptal edildi'
   }[status];
-  const approved=['evsahibi','kiraci','emlakci'].filter(id=>parties[id]?.state==='approved').map(roleName);
+  const approved=contractRules.rolesOf(contract).filter(id=>parties[id].state==='approved').map(roleName);
   return {
     draft:'Sözleşme bilgileri tamamlanmadı', ready:'Davetiyeler henüz gönderilmedi',
     sent:approved.length>1?listText(approved)+' onayladı':'Davetiyeler gönderildi',

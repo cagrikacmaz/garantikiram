@@ -95,7 +95,7 @@
       label:'’nı okudum, onaylıyorum.',
       version:'örnek',
       ref:'ONY-06.06', step:'Kira sözleşmesi',
-      sections:[['','GarantiKiram hak ediş bedelinin “Mülk Sahibi öder” veya “%50 - %50” seçeneğiyle ödenmesi taraflarca onaylanıp ödemeler başladıktan sonra, Kiracının onayı olmadan süreçten çekilemeyeceğimi okudum, anladım ve kabul ediyorum.']]
+      sections:[['','GarantiKiram Hak Ediş bedelinin “Mülk Sahibi öder” veya “%50 - %50” seçeneğiyle ödenmesi taraflarca onaylanıp ödemeler başladıktan sonra, Kiracının onayı olmadan süreçten çekilemeyeceğimi okudum, anladım ve kabul ediyorum.']]
     },
     // To be confirmed by the legal team.
     depozito: {
@@ -116,8 +116,8 @@
       version:'örnek',
       ref:'ONY-08.08', step:'Hak Ediş onayı',
       sections:[
-        ['','Bu kira sürecinde GarantiKiram Hak Ediş Bedelinin {share} sizin ödemeniz şeklinde giriş yapılıp taraflarca onaylandığı için Kiracının onayı olmadan süreçten çekilemezsiniz. GarantiKiram hak edişi ödemesinden çekilmek istemeniz durumunda talebiniz Kiracıya iletilir ve Kiracı onaylarsa süreç sona erer. Kiracının ödemesi tamamlandıktan sonra süreçten çekilemezsiniz. Bu aşamadan sonraki hak ve yükümlülükleriniz kira sözleşmesine ve 6098 sayılı Türk Borçlar Kanunu hükümlerine tabidir.'],
-        ['','Sözleşmeyi ve hak ediş paylaşımını onayladıktan sonra Kiracının onayı olmadan süreçten çekilemeyeceğimi okudum, anladım ve kabul ediyorum.']
+        ['','Bu kira sürecinde GarantiKiram Hak Ediş Bedelinin {share} sizin ödemeniz şeklinde giriş yapılıp taraflarca onaylandığı için Kiracının onayı olmadan süreçten çekilemezsiniz. GarantiKiram Hak Edişi ödemesinden çekilmek istemeniz durumunda talebiniz Kiracıya iletilir ve Kiracı onaylarsa süreç sona erer. Kiracının ödemesi tamamlandıktan sonra süreçten çekilemezsiniz. Bu aşamadan sonraki hak ve yükümlülükleriniz kira sözleşmesine ve 6098 sayılı Türk Borçlar Kanunu hükümlerine tabidir.'],
+        ['','Sözleşmeyi ve Hak Ediş paylaşımını onayladıktan sonra Kiracının onayı olmadan süreçten çekilemeyeceğimi okudum, anladım ve kabul ediyorum.']
       ]
     },
     'cayma-evsahibi': {
@@ -133,7 +133,7 @@
       label:'’nı okudum, onaylıyorum.',
       version:'örnek',
       ref:'ONY-08.05', step:'Ödeme onayı',
-      sections:[['','Düzenli Ödeme Talimatı: {start} - {end} tarihleri arasında aylık kira bedeli ödemelerimin ve GarantiKiram hak ediş bedelinin her ayın {day} kayıtlı kartlarımdan çekilmesine onay veriyorum.']]
+      sections:[['','Düzenli Ödeme Talimatı: {start} - {end} tarihleri arasında aylık kira bedeli ödemelerimin ve GarantiKiram Hak Ediş bedelinin her ayın {day} kayıtlı kartlarımdan çekilmesine onay veriyorum.']]
     },
     // The requirements name the fee differently here. The site uses one name for it everywhere.
     cayma: {
@@ -142,7 +142,7 @@
       version:'örnek',
       ref:'ONY-08.06', step:'Ödeme onayı',
       sections:[
-        ['','Ödemeyi onaylayana kadar, herhangi bir gerekçe göstermeden ve hiçbir bedel ödemeden kira sözleşmesi sürecinden çekilebilirsiniz. “Ödemeyi Onaylayın” butonuna bastığınızda GarantiKiram’ın aracılık hizmeti, onayınızla birlikte cayma süresi dolmadan ifa edilmiş olur. Bu nedenle depozito, ilk kira, varsa emlakçı komisyonu ve GarantiKiram Hak Edişi ödemeleriniz tamamlandıktan sonra aracılık hizmetine ilişkin cayma hakkınızı kullanamazsınız. GarantiKiram kira sözleşmesinin tarafı değildir. Kira sözleşmesinin sona ermesi ve depozitonun iadesi, kira sözleşmesi ve 6098 sayılı Türk Borçlar Kanunu hükümlerine tabidir. Ödeme sonrasında taşınmazın teslim edilmemesi hâlinde iade koşulları İptal ve İade Koşulları sayfasında yer almaktadır. Süreçte satın aldığınız sigorta ürünleri, sigorta şirketinin poliçe koşullarına ve ilgili mevzuattaki cayma hükümlerine tabidir.'],
+        ['','Ödemeyi onaylayana kadar, herhangi bir gerekçe göstermeden ve hiçbir bedel ödemeden kira sözleşmesi sürecinden çekilebilirsiniz. “Ödemeyi Onaylayın” butonuna bastığınızda GarantiKiram’ın aracılık hizmeti, onayınızla birlikte cayma süresi dolmadan ifa edilmiş olur. Bu nedenle depozito, ilk kira, varsa Emlakçı komisyonu ve GarantiKiram Hak Edişi ödemeleriniz tamamlandıktan sonra aracılık hizmetine ilişkin cayma hakkınızı kullanamazsınız. GarantiKiram kira sözleşmesinin tarafı değildir. Kira sözleşmesinin sona ermesi ve depozitonun iadesi, kira sözleşmesi ve 6098 sayılı Türk Borçlar Kanunu hükümlerine tabidir. Ödeme sonrasında taşınmazın teslim edilmemesi hâlinde iade koşulları İptal ve İade Koşulları sayfasında yer almaktadır. Süreçte satın aldığınız sigorta ürünleri, sigorta şirketinin poliçe koşullarına ve ilgili mevzuattaki cayma hükümlerine tabidir.'],
         ['','GarantiKiram aracılık hizmetinin onayımla cayma süresi dolmadan ifa edileceğini ve ödemelerin tamamlanmasıyla bu hizmete ilişkin cayma hakkımı kaybedeceğimi okudum, anladım ve kabul ediyorum.']
       ]
     },
@@ -168,7 +168,7 @@
       version:'örnek',
       ref:'ONY-08.06', step:'Ödeme onayı',
       sections:[
-        ['','Ödemeyi onaylayana kadar, herhangi bir gerekçe göstermeden ve hiçbir bedel ödemeden kira sözleşmesi sürecinden çekilebilirsiniz. “Düzenli Ödemeyi Onayla” butonuna bastığınızda GarantiKiram’ın aracılık hizmeti, onayınızla birlikte cayma süresi dolmadan ifa edilmiş olur. Bu nedenle depozito, ilk kira, varsa emlakçı komisyonu ve GarantiKiram Hak Edişi ödemeleriniz tamamlandıktan sonra aracılık hizmetine ilişkin cayma hakkınızı kullanamazsınız. GarantiKiram kira sözleşmesinin tarafı değildir. Kira sözleşmesinin sona ermesi ve depozitonun iadesi, kira sözleşmesi ve 6098 sayılı Türk Borçlar Kanunu hükümlerine tabidir. Ödeme sonrasında taşınmazın teslim edilmemesi hâlinde iade koşulları İptal ve İade Koşulları sayfasında yer almaktadır. Süreçte satın aldığınız sigorta ürünleri, sigorta şirketinin poliçe koşullarına ve ilgili mevzuattaki cayma hükümlerine tabidir.'],
+        ['','Ödemeyi onaylayana kadar, herhangi bir gerekçe göstermeden ve hiçbir bedel ödemeden kira sözleşmesi sürecinden çekilebilirsiniz. “Düzenli Ödemeyi Onayla” butonuna bastığınızda GarantiKiram’ın aracılık hizmeti, onayınızla birlikte cayma süresi dolmadan ifa edilmiş olur. Bu nedenle depozito, ilk kira, varsa Emlakçı komisyonu ve GarantiKiram Hak Edişi ödemeleriniz tamamlandıktan sonra aracılık hizmetine ilişkin cayma hakkınızı kullanamazsınız. GarantiKiram kira sözleşmesinin tarafı değildir. Kira sözleşmesinin sona ermesi ve depozitonun iadesi, kira sözleşmesi ve 6098 sayılı Türk Borçlar Kanunu hükümlerine tabidir. Ödeme sonrasında taşınmazın teslim edilmemesi hâlinde iade koşulları İptal ve İade Koşulları sayfasında yer almaktadır. Süreçte satın aldığınız sigorta ürünleri, sigorta şirketinin poliçe koşullarına ve ilgili mevzuattaki cayma hükümlerine tabidir.'],
         ['','GarantiKiram aracılık hizmetinin onayımla cayma süresi dolmadan ifa edileceğini ve ilk çekimle bu hizmete ilişkin cayma hakkımı kaybedeceğimi okudum, anladım ve kabul ediyorum.']
       ]
     },

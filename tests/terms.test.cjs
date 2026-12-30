@@ -12,13 +12,21 @@ const phrases=[
   'blokeli','bloke hesap','%4,2','olarak başla','15 usd',
   // Dropped with the requirements of 23.12.2026.
   '%1,2','pos işlem','pos komisyon','banka komisyon','banka işlem komisyon','kart komisyon',
-  'e-devlet ile','e-devlet üzerinden','e-devlet’te onayla','e-devlet’te kayıtlı'
+  'e-devlet ile','e-devlet üzerinden','e-devlet’te onayla','e-devlet’te kayıtlı',
+  // The insurance site is at garantikiramsigorta.com.
+  'sigorta.com.tr'
 ];
 // The role is called Mülk Sahibi, in every form. Compared in lower case too.
 const oldRole=/(?<!\p{L})ev(?:\s|&nbsp;)+sah[iı][bp]/u;
 const patterns=[
-  ['TL as a currency',/(?<![\p{L}_])TL(?![\p{L}\p{N}_])/u],
+  // 30.000 TL: the currency is TL, and kuruş are written only when there are any.
+  ['TRY as a currency',/(?<![\p{L}_])TRY(?![\p{L}\p{N}_])/u],
+  ['kuruş of a whole amount',/\d,00(?!\d)/],
   ['lira sign',/₺/],
+  ['Emlakçı in lower case',/(?<!\p{L})emlakçı/u],
+  ['Hak Ediş in lower case',/(?<!\p{L})hak ediş/u],
+  // Buttons and links say it politely: Üye Olun, Gönderin.
+  ['old label of a button',/[>'“](?:Hemen [Bb]aşla|Üye [Oo]l|Giriş [Yy]ap|Gönder|Doğrula|Ödemeyi [Oo]nayla)[<'”]/u],
   // "Kaza Sigortası" is a product; "<Name> Sigorta" is a company. GarantiKiram Sigorta is our own.
   ['name of an insurer',/(?<!\p{L})(?!GarantiKiram )\p{Lu}\p{L}+ Sigorta(?!\p{L})/u],
   // Not the file names, which keep the words of the first version.
@@ -33,16 +41,20 @@ const patterns=[
   ['sen: possessive',/(?<!\p{L})(?:[Pp]rofilini(?! oluşturur)|[Rr]olünü|[Kk]iranı|[Kk]iran|[Dd]epozitonu|[Ss]özleşmeni|[Pp]ortföyünü|[Kk]iracını|[Ee]mlakçını|[Kk]iracın|[Kk]artınla|[Dd]ilersen|[Ii̇İ]stersen)(?!\p{L})/u],
   ['sen: request',/(?<![\p{L}-])(?:gör|öde|seç|incele|izle)(?=[<.,;'’ ]|$)/u]
 ];
-function findings(text){
+// The worked example of the Kiracı page waits for the client and keeps the old way of writing amounts.
+const waiting=['aylık kira 30.000,00 TRY, depozito 2 kira','30.000,00 kira + 300,00 Hak Ediş + 60,00 KDV = 30.360,00 TRY'];
+function findings(line){
+  const text=waiting.reduce((rest,words)=>rest.replaceAll(words,''),line);
   const small=lower(text);
   return [...phrases.filter(phrase=>small.includes(phrase)),...(oldRole.test(small)?['old name of the Mülk Sahibi']:[]),...patterns.filter(([,pattern])=>pattern.test(text)).map(([label])=>label)];
 }
 
 // The check itself: it has to catch what it is for and leave other words alone.
 const samples=[
-  ['Kira KONTRATI',true],['30.000 TL',true],['30.000TL',true],['30.000 ₺',true],['HTML, TLS, ATL',false],
-  ['Örnek Sigorta ile',true],['Kira Güvence Sigortası',false],['Kiracı olarak başla',true],['E-DEVLET ÜZERİNDEN ONAY',true],['30.000,00 TRY',false],
-  ['GarantiKiram Hakedişini',true],['HAKEDİŞ',true],['GarantiKiram Hak Edişini',false],['hak ediş payınız',false],['Banka işlem komisyonu (%3)',true],
+  ['Kira KONTRATI',true],['30.000 TL',false],['60,50 TL',false],['30.000 TRY',true],['30.000,00 TL',true],['30.000 ₺',true],['HTML, ENTRY, RETRY_1',false],
+  ['Emlakçınız hazırlar',false],['varsa emlakçı komisyonu',true],['data-role="emlakci"',false],['>Üye ol</a>',true],['>Üye Olun</a>',false],['<title>Üye Ol | GarantiKiram',false],['“Ödemeyi Onayla” butonu',true],['>Doğrulama kodu<',false],['GarantiKiramsigorta.com.tr',true],['garantikiramsigorta.com’da',false],
+  ['Örnek Sigorta ile',true],['Kira Güvence Sigortası',false],['Kiracı olarak başla',true],['E-DEVLET ÜZERİNDEN ONAY',true],
+  ['GarantiKiram Hakedişini',true],['HAKEDİŞ',true],['GarantiKiram Hak Edişini',false],['Hak Ediş payınız',false],['hak ediş payınız',true],['Banka işlem komisyonu (%3)',true],
   ['Durum: Sona erdi',true],['sözleşme sona erdiğinde',false],['Sözleşmeyi e-Devlet’te mi onaylıyoruz?',false],
   ['Kira Güvence Sigortası, isteğe bağlı',true],['Kira Güvence pakete dahildir. DASK isteğe bağlıdır.',false],['Depozito yok',false],
   ['Kiranı kartınla öde',true],['Onayları takip edersin.',true],['Kiranızı kartınızla ödeyin',false],['kiranız çekilsin',false],['hata versin',false],['Adımları gör</a>',true],['Profilini oluştur',true],['Mülk Sahibi profilini oluşturur',false],

@@ -56,7 +56,7 @@ for(const payer of ['kiraci','yari','evsahibi']){
 // {name} is the value as it is, {name#} leaves out the currency.
 const fill=text=>text.replace(/\{(\w+)(#?)\}/g,(_,key,bare)=>{
   if(!(key in values))throw new Error('Unknown value in text: '+key);
-  return bare?values[key].replace(/\s*TRY$/,''):values[key];
+  return bare?values[key].replace(/\s*TL$/,''):values[key];
 });
 
 // For search engines: the same texts without markup, as JSON-LD.
@@ -149,7 +149,7 @@ function rolePage(id){
   const role=roles[id];
   return root=>{
     const field=(label,control,extra='')=>'          <div class="field"'+extra+'>'+label+control+'</div>\n';
-    const amount=(name,label,value)=>field('<label for="'+name+'">'+label+'</label>','<div class="money"><input type="text" inputmode="numeric" id="'+name+'" value="'+value+'" maxlength="11" autocomplete="off" aria-describedby="'+name+'-error"><span>TRY</span></div><p class="field-error" id="'+name+'-error" hidden></p>');
+    const amount=(name,label,value)=>field('<label for="'+name+'">'+label+'</label>','<div class="money"><input type="text" inputmode="numeric" id="'+name+'" value="'+value+'" maxlength="11" autocomplete="off" aria-describedby="'+name+'-error"><span>TL</span></div><p class="field-error" id="'+name+'-error" hidden></p>');
     const choice=(name,label,options)=>field('<label for="'+name+'">'+label+'</label>','<select id="'+name+'">'+options.map(([value,text])=>'<option value="'+value+'"'+(value===options.selected?' selected':'')+'>'+text+'</option>').join('')+'</select>');
     const deposits=[['0','Depozito yok'],['1','1 kira'],['2','2 kira'],['3','3 kira'],['other','Diğer']];
     deposits.selected=String(example.depositMonths);
@@ -199,7 +199,7 @@ const guideIndex=root=>({
   content:'pages/guide',
   page:'guide',
   title:'Kira rehberi | GarantiKiram',
-  description:'Kirayı kredi kartıyla ödeme, dijital kira sözleşmesi, depozito, Kira Güvence Sigortası ve emlakçı komisyonu hakkında kısa yazılar.',
+  description:'Kirayı kredi kartıyla ödeme, dijital kira sözleşmesi, depozito, Kira Güvence Sigortası ve Emlakçı komisyonu hakkında kısa yazılar.',
   feature:articleCard(root,guide[0],true),
   articles:guide.slice(1).map(item=>articleCard(root,item)).join('')
 });
@@ -242,7 +242,7 @@ const questions=()=>({
   }),
   page:'faq',
   title:'Sıkça sorulan sorular | GarantiKiram',
-  description:'Kira sözleşmesi, kredi kartıyla kira ödemesi, GarantiKiram Hak Edişi, depozito, sigorta ve emlakçı komisyonu hakkında sorular ve yanıtlar.',
+  description:'Kira sözleşmesi, kredi kartıyla kira ödemesi, GarantiKiram Hak Edişi, depozito, sigorta ve Emlakçı komisyonu hakkında sorular ve yanıtlar.',
   pageScripts:['faq.js'],
   topics:faq.map(([title],i)=>'<button type="button" data-topic="'+(i+1)+'" aria-pressed="false">'+title+'</button>').join(''),
   groups:faq.map(([title,items],i)=>'<section class="faq" data-group="'+(i+1)+'"><h2>'+title+'</h2><div class="accordions">'+accordions(items,true)+'</div></section>').join('')

@@ -11,7 +11,7 @@ module.exports=({page,step,input,number,picked,select,selectField,textArea,appro
   const {guide,steps:names,features,terms,termPending,checkNote,insuranceBanner,insurance,transfer:transferTexts}=contractTexts;
   const block=(name,content)=>'    <div data-step="'+name+'" hidden>\n'+content+'    </div>\n';
   const head=(title,text='')=>'      <div class="step-head"><h1 tabindex="-1">'+title+'</h1>'+(text?'<p class="entry-lead">'+text+'</p>':'')+'</div>\n';
-  const moneyInput=(id,label,text='')=>'          <div class="field" id="'+id+'-field"><label for="'+id+'">'+label+'</label><div class="money"><input type="text" inputmode="numeric" id="'+id+'" maxlength="11" autocomplete="off"'+describedBy(id,text)+'><span>TRY</span></div>'+note(id,text)+errorLine(id)+'</div>\n';
+  const moneyInput=(id,label,text='')=>'          <div class="field" id="'+id+'-field"><label for="'+id+'">'+label+'</label><div class="money"><input type="text" inputmode="numeric" id="'+id+'" maxlength="11" autocomplete="off"'+describedBy(id,text)+'><span>TL</span></div>'+note(id,text)+errorLine(id)+'</div>\n';
   // One box for two texts, both read in the panel.
   const readBoth=id=>{
     const [first,second]=['on-bilgilendirme','mesafeli-hizmet'];
@@ -37,8 +37,8 @@ module.exports=({page,step,input,number,picked,select,selectField,textArea,appro
     step('tenant','Kiracınız kim?','Davetiyeyi bu bilgilere göndereceğiz.',
       picked('party-kind','Kiracı türü',[['bireysel','Bireysel'],['kurumsal','Şirket']])+
       input('party-name','Ad soyad')+phoneInput('party-phone','Telefon ya da e-postadan biri yeterlidir.','off')+emailInput('party-email','','off'))+
-    step('agent','Sözleşmede emlakçı var mı?','',
-      picked('agent-has','Emlakçı',[['no','Hayır, emlakçı yok'],['yes','Evet, emlakçı var']])+
+    step('agent','Sözleşmede Emlakçı var mı?','',
+      picked('agent-has','Emlakçı',[['no','Hayır, Emlakçı yok'],['yes','Evet, Emlakçı var']])+
       '          <div class="fields" id="agent-fields" hidden>\n            <div class="notice" id="agent-chosen" hidden></div>\n            <div id="agent-picker"></div>\n            <div class="fields" id="agent-new" hidden>\n'+
       input('agent-name','Emlakçının adı ya da unvanı')+phoneInput('agent-phone','Telefon ya da e-postadan biri yeterlidir.','off')+emailInput('agent-email','','off')+'            </div>\n            <button type="button" class="text-link" id="agent-other"></button>\n          </div>\n')+
     step('term','Kira ne zaman başlıyor?','',
@@ -127,7 +127,7 @@ module.exports=({page,step,input,number,picked,select,selectField,textArea,appro
 
   const vars=(steps,extra={})=>()=>({steps,presenter:others,...extra});
   return [
-    page('kira-sozlesmesi','contract-form','Kira Sözleşmesi Oluştur','Kira sözleşmenizi adım adım hazırlayın, Kiracınızı ve varsa emlakçınızı davet edin.',['contract-parts.js','contract-form.js'],vars(form,{duty})),
+    page('kira-sozlesmesi','contract-form','Kira Sözleşmesi Oluştur','Kira sözleşmenizi adım adım hazırlayın, Kiracınızı ve varsa Emlakçınızı davet edin.',['contract-parts.js','contract-form.js'],vars(form,{duty})),
     page('sozlesme-tasima','transfer-form','Mevcut kira sözleşmesini taşıma','Mevcut kira sözleşmenizi GarantiKiram’a taşıyın, kira kartla ödensin.',['contract-parts.js','transfer-form.js'],vars(transfer,{duty,last:transferTexts.steps.length})),
     page('sozlesme-durumu','contract-status','Sözleşme durumu','Kira sözleşmenizin davetiyeleri, onayları ve ödeme bilgileri.',['contract-parts.js','contract-status.js'],vars('',{share,duty,deposit:approval('approve-deposit','depozito')})),
     page('davet','invitation','Kira sözleşmesi daveti','GarantiKiram kira sözleşmesi davetinizi açın ve yanıtlayın.',['contract-parts.js','invitation.js'],vars(invitation,{duty})),

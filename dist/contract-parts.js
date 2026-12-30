@@ -39,7 +39,7 @@ const agentSearch={
       if(turn!==last)return;
       this.found=found;
       results.innerHTML=found.map(({name,person,licence},i)=>'<label class="choice"><input type="radio" name="agent" value="'+i+'"><span>'+escaped(name)+'<small>'+escaped(person)+' · Yetki belgesi no '+licence+'</small></span></label>').join('');
-      state.textContent=text.length<3?'':found.length?found.length+' emlakçı bulundu.':none?messages.agentNotListed:'Listemizde bulunamadı.';
+      state.textContent=text.length<3?'':found.length?found.length+' Emlakçı bulundu.':none?messages.agentNotListed:'Listemizde bulunamadı.';
       if(text.length>2 && !found.length)none?.(text);
     };
     results.onchange=()=>picked?.(this.value());
@@ -144,7 +144,7 @@ const termText=months=>transferTexts.terms[months]||months+' ay';
 const transferRows=({rent,payday,start,months,renewal,renewalDate})=>[
   ...(rent?[['Aylık kira',rent],['Ödeme günü','Her ayın '+payday+'. günü']]:[]),
   ...(start?[['Başlangıç tarihi',show.date(start)],['Sözleşme dönemi',termText(months)],['Kira yenileme şekli',transferTexts.renewals[renewal]],['İlk kira yenileme tarihi',show.date(renewalDate)]]:[]),
-  ['Depozito ve emlakçı komisyonu','Alınmaz']
+  ['Depozito ve Emlakçı komisyonu','Alınmaz']
 ];
 const chargeText=({charge})=>charge.isToday?transferTexts.charge.today:fillText(transferTexts.charge.later,{date:show.date(charge.first)});
 function regularRows(contract,card){

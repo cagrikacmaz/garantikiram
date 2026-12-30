@@ -99,7 +99,7 @@ const steps={
       if(name==='chosen')$('#agent-chosen').innerHTML='<strong>'+escaped(agent.name)+'</strong><br>Yetki belgesi no '+agent.licence;
       $('#agent-picker').hidden=name==='chosen';
       $('#agent-new').hidden=name!=='new';
-      $('#agent-other').textContent={search:'Emlakçı listede yok',chosen:'Başka emlakçı',new:'Listeye dön'}[name];
+      $('#agent-other').textContent={search:'Emlakçı listede yok',chosen:'Başka Emlakçı',new:'Listeye dön'}[name];
     },
     read(){
       const has=pickedValue('agent-has');

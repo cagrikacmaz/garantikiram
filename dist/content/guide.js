@@ -7,9 +7,9 @@
       description:'İlk ödemede depozito, ilk kira, komisyon ve ücretler nasıl toplanır? {rent} kira için örnek hesap.',
       link:['Kendi tutarınızla hesaplayın','kiraci/#ucretler'],
       sections:[
-        ['İlk ödeme','İlk ödemede depozito, ilk kira ve varsa emlakçı komisyonu birlikte ödenir. GarantiKiram Hak Edişinin size düşen payı da bu tutara eklenir.'],
-        ['{rent} kira için örnek','Depozito 2 kira, komisyon bir aylık kira olsun ve hak edişi Kiracı ödesin. Depozito ve ilk kira {depositAndRent}, komisyon KDV ile {commissionTotal}, hak ediş KDV ile {service} olur. İlk ödeme toplam {firstPayment} tutar.'],
-        ['İkinci aydan itibaren','Aynı örnekte her ay kartınızdan {monthlyPayment} çekilir. Bu tutar kira ile aylık hak edişten oluşur.']
+        ['İlk ödeme','İlk ödemede depozito, ilk kira ve varsa Emlakçı komisyonu birlikte ödenir. GarantiKiram Hak Edişinin size düşen payı da bu tutara eklenir.'],
+        ['{rent} kira için örnek','Depozito 2 kira, komisyon bir aylık kira olsun ve Hak Edişi Kiracı ödesin. Depozito ve ilk kira {depositAndRent}, komisyon KDV ile {commissionTotal}, Hak Ediş KDV ile {service} olur. İlk ödeme toplam {firstPayment} tutar.'],
+        ['İkinci aydan itibaren','Aynı örnekte her ay kartınızdan {monthlyPayment} çekilir. Bu tutar kira ile aylık Hak Edişten oluşur.']
       ] },
     { slug:'dijital-kira-sozlesmesi', image:'e-kira-sozlesmesi-nedir', example:['evsahibi',1], type:'Sözleşme', roles:['kiraci','evsahibi','emlakci'],
       title:'Dijital kira sözleşmesi nasıl yapılır?',

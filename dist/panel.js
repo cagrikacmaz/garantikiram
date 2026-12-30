@@ -66,7 +66,7 @@ const sections={
     panelBody.innerHTML=(next.length?'<div class="next-payments">'+next.map(row=>'<div class="progress-card"><p>'+(tenant?'Sıradaki ödemeniz':'Hesabınıza geçecek sıradaki kira')+'</p><strong>'+money(row.total)+'</strong><p>'+show.date(row.date)+' · '+escaped(row.place)+'</p></div>').join('')+'</div>':'')+
       (rows.length
         ? '<table class="data-table"><thead><tr>'+['Tarih','Taşınmaz','Kira tutarı',...(share?[shareName]:[]),tenant?'Karttan çekilen':'Hesaba geçen','Durum'].map(text=>'<th scope="col">'+text+'</th>').join('')+'</tr></thead><tbody>'+
-          rows.map(row=>'<tr><td data-label="Tarih">'+show.date(row.date)+(row.first?'<small>İlk ödeme</small>':'')+'</td><td data-label="Taşınmaz">'+escaped(row.place)+'</td><td data-label="Kira tutarı">'+money(row.rent)+'</td>'+(share?'<td data-label="'+shareName+'">'+(row.share?money(row.share):'Yok')+'</td>':'')+'<td data-label="'+(tenant?'Karttan çekilen':'Hesaba geçen')+'">'+money(row.total)+'</td><td data-label="Durum">'+tag(['Ödendi','done'])+'</td></tr>').join('')+'</tbody></table>'+(rows.some(({first})=>first)?'<p class="fine">İlk ödemede kiranın yanında varsa depozito ve emlakçı komisyonu da yer alır.</p>':'')
+          rows.map(row=>'<tr><td data-label="Tarih">'+show.date(row.date)+(row.first?'<small>İlk ödeme</small>':'')+'</td><td data-label="Taşınmaz">'+escaped(row.place)+'</td><td data-label="Kira tutarı">'+money(row.rent)+'</td>'+(share?'<td data-label="'+shareName+'">'+(row.share?money(row.share):'Yok')+'</td>':'')+'<td data-label="'+(tenant?'Karttan çekilen':'Hesaba geçen')+'">'+money(row.total)+'</td><td data-label="Durum">'+tag(['Ödendi','done'])+'</td></tr>').join('')+'</tbody></table>'+(rows.some(({first})=>first)?'<p class="fine">İlk ödemede kiranın yanında varsa depozito ve Emlakçı komisyonu da yer alır.</p>':'')
         : emptyState(contractTexts.empty.payments));
   },
   async kartlar(member){
@@ -99,7 +99,7 @@ const sections={
         ? listHeading('Mülkleriniz')+'<div class="contract-list">'+properties.map(({address,authority},i)=>{
             const {text,code}=services.addressOf(address), rented=contracts.find(contract=>contract.status==='done' && contract.property && same(contract.property.path,address));
             return '<article class="contract-item"><div class="contract-top">'+(rented?tag(['Kirada','done']):tag(['Boş','closed']))+'</div><h3>'+escaped(text)+'</h3><p class="rent">UAVT Adres Kodu '+code+'<br>'+authorities[authority]+'</p>'+
-              (agents[i].length?'<ul class="party-list">'+agents[i].map(agent=>'<li><span>Yetkili emlakçı</span><b>'+escaped(agent.name)+'</b><button class="text-link" data-revoke="'+i+' '+agent.id+'">Yetkiyi geri al</button></li>').join('')+'</ul>':'')+
+              (agents[i].length?'<ul class="party-list">'+agents[i].map(agent=>'<li><span>Yetkili Emlakçı</span><b>'+escaped(agent.name)+'</b><button class="text-link" data-revoke="'+i+' '+agent.id+'">Yetkiyi geri al</button></li>').join('')+'</ul>':'')+
               '<div class="contract-actions"><button class="btn outline" data-agent="'+i+'">Emlakçıya Yetki Ver</button></div></article>';
           }).join('')+'</div>'
         : emptyState(contractTexts.empty.properties))+linkButton('mulk-ekle/','Yeni mülk ekle');

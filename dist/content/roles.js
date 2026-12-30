@@ -24,7 +24,7 @@
       // Role page
       page:{
         title:'Kiracılar için GarantiKiram | Kirayı kredi kartıyla ödeme',
-        description:'Depozito, ilk kira, emlakçı komisyonu ve aylık kira kredi kartıyla nasıl ödenir? Kiracı için adımlar, sık sorulanlar ve ücret hesaplama.',
+        description:'Depozito, ilk kira, Emlakçı komisyonu ve aylık kira kredi kartıyla nasıl ödenir? Kiracı için adımlar, sık sorulanlar ve ücret hesaplama.',
         heading:'Yeni evinize taşınmanın en zor günü, ödeme günü olmasın',
         intro:'Depozitoyu, ilk kirayı ve Emlakçı komisyonunu kredi kartınızla ödeyebilirsiniz. Sonraki kiralarınız, sözleşmenizde belirlenen günde kartınızdan otomatik olarak çekilir.'
       },
@@ -46,10 +46,12 @@
         {id:'sozlesme-tasima', title:'Zaten kirada mı oturuyorsunuz?', art:'handover', size:12,
           text:['Ev değiştirmeniz gerekmez. Mevcut kira sözleşmenizi GarantiKiram’a taşıyabilirsiniz: Siz ya da Mülk Sahibiniz başlatır, diğeriniz onaylar. İlk kiranız onay anında değil, sözleşmenizdeki kira ödeme gününde kartınızdan çekilir. Yeniden depozito ya da Emlakçı komisyonu ödemezsiniz.']}
       ],
+      // title, text and after wait for the client. Until then they keep the old way of writing
+      // amounts, so these are written out. The table follows the rest of the site.
       example:{
         title:'Peki, ne kadar ödersiniz? Hesaplayalım.',
-        text:'Örnek: Yeni sözleşme, aylık kira {rent}, depozito 2 kira, Emlakçı komisyonu 1 kira. GarantiKiram Hak Edişini Kiracı ödüyor.',
-        head:['İlk ödeme','Tutar (TRY)'],
+        text:'Örnek: Yeni sözleşme, aylık kira 30.000,00 TRY, depozito 2 kira, Emlakçı komisyonu 1 kira. GarantiKiram Hak Edişini Kiracı ödüyor.',
+        head:['İlk ödeme','Tutar (TL)'],
         rows:[
           ['Depozito','{deposit#}'],
           ['İlk kira','{rent#}'],
@@ -60,7 +62,7 @@
           ['Toplam','{firstPayment#}']
         ],
         sum:true,
-        after:['Sonraki aylarda: {rent#} kira + {monthlyNet#} Hak Ediş + {monthlyVat#} KDV = {monthlyPayment}','Tutarlar örnektir. Size özel tutarı, ödemeyi onaylamadan önce Ödeme Ön Bilgilendirme Formu’nda görürsünüz.']
+        after:['Sonraki aylarda: 30.000,00 kira + 300,00 Hak Ediş + 60,00 KDV = 30.360,00 TRY','Tutarlar örnektir. Size özel tutarı, ödemeyi onaylamadan önce Ödeme Ön Bilgilendirme Formu’nda görürsünüz.']
       }
     },
 
@@ -106,7 +108,7 @@
       example:{
         title:'Hesabınıza ne kadar komisyon aktarılır?',
         text:'Örnek: Komisyon 1 aylık kira, {commission}.',
-        head:['Kalem','Tutar (TRY)'],
+        head:['Kalem','Tutar (TL)'],
         rows:[
           ['Emlakçı komisyonu','{commission#}'],
           ['KDV ({kdv})','{commissionVat#}'],
@@ -169,7 +171,7 @@
       example:{
         title:'Hesabınıza ne kadar kira aktarılır?',
         text:'Örnek: Aylık kira {rent}, depozito 2 kira.',
-        head:['Hak Edişi ödeyen','Aylık kesinti (TRY)','Aylık net kira (TRY)','Yeni sözleşmede ilk ödeme (TRY)'],
+        head:['Hak Edişi ödeyen','Aylık kesinti (TL)','Aylık net kira (TL)','Yeni sözleşmede ilk ödeme (TL)'],
         rows:[
           ['Kiracı','{cut_kiraci#}','{net_kiraci#}','{first_kiraci#}'],
           ['Yarı yarıya','{cut_yari#}','{net_yari#}','{first_yari#}'],

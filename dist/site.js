@@ -184,12 +184,12 @@ if(fees){
         ['İlk kira',q.rent],
         ...(broker.checked?[['Emlakçı komisyonu + '+percent(vat)+' KDV',q.commissionTotal]]:[]),
         ['GarantiKiram Hak Edişi payınız ('+percent(service)+' + KDV)',q.tenantService],
-        ['Aylık ödeme (kira + hak ediş payı)',q.monthlyPayment]
+        ['Aylık ödeme (kira + Hak Ediş payı)',q.monthlyPayment]
       ]];
     },
     evsahibi(q){
       return ['Sonraki aylarda hesabınıza geçecek',q.ownerMonthlyRent,[
-        ['Aylık hak ediş payınız',q.ownerMonthlyService],
+        ['Aylık Hak Ediş payınız',q.ownerMonthlyService],
         ['Depozito (hesabınıza)',q.deposit],
         ['Hak Ediş payınız (ilk kiradan düşülür)',q.ownerService],
         ['İlk kiradan hesabınıza geçecek',q.ownerFirstRent]

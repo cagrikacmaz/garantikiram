@@ -78,8 +78,8 @@
     // requirements.
     transfer:{
       info:{
-        kiraci:'Mevcut sözleşmenizi taşıdığınızda depozito ve emlakçı komisyonu ödemezsiniz. Mülk sahibinizin onayından sonra aylık kiranızı GarantiKiram üzerinden kartla ödemeye başlarsınız.',
-        evsahibi:'Mevcut sözleşmenizi taşıdığınızda depozito ve emlakçı komisyonu alınmaz. Kiracınızın onayından sonra aylık kira Kiracınızın kartından çekilir ve hesabınıza aktarılır.'
+        kiraci:'Mevcut sözleşmenizi taşıdığınızda depozito ve Emlakçı komisyonu ödemezsiniz. Mülk sahibinizin onayından sonra aylık kiranızı GarantiKiram üzerinden kartla ödemeye başlarsınız.',
+        evsahibi:'Mevcut sözleşmenizi taşıdığınızda depozito ve Emlakçı komisyonu alınmaz. Kiracınızın onayından sonra aylık kira Kiracınızın kartından çekilir ve hesabınıza aktarılır.'
       },
       steps:['Taşınmaz','Karşı taraf','Kira','Süre ve yenileme','Eski sözleşme','Hak Ediş','Önizleme'],
       terms:{6:'6 ay', 12:'1 yıl', 24:'2 yıl'},
@@ -111,7 +111,7 @@
     // The eight steps of the progress line and what the guide says about them.
     steps:[
       ['Taşınmaz','Kiraya verilecek taşınmazı seçersiniz.'],
-      ['Taraflar','Kiracının ve varsa emlakçının bilgilerini yazarsınız.'],
+      ['Taraflar','Kiracının ve varsa Emlakçının bilgilerini yazarsınız.'],
       ['Sözleşme bilgileri','Başlangıç, süre, kira, ödeme günü ve depozito.'],
       ['Taşınmaz durumu','Eşyalı mı, içinde neler var?'],
       ['Şartlar','Hazır şartlar gelir, isterseniz ekleme yaparsınız.'],

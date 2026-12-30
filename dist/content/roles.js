@@ -67,7 +67,7 @@
     emlakci: {
       name:'Emlakçı', address:'emlakci', tab:'Emlakçıyım', icon:'canta',
       // Landing
-      title:['Evi siz kiralayın,','komisyonun peşinden koşmayın.'],
+      title:['Komisyon tahsilatınızı','GarantiKiram ile takip edin'],
       story:'Mülk Sahibi ile Kiracıyı aynı sözleşmede buluşturun, komisyonunuz kartla tahsil edilsin.',
       about:{
         lead:'Sözleşmeyi siz hazırlarsınız, Mülk Sahibi ve Kiracı kendi ekranlarından onaylar.',
@@ -84,8 +84,8 @@
       page:{
         title:'Emlakçılar için GarantiKiram | Dijital kira sözleşmesi ve komisyon takibi',
         description:'Emlakçı kira sözleşmesini nasıl başlatır, tarafları nasıl davet eder, komisyonunu nasıl alır? Emlakçı için adımlar, sık sorulanlar ve komisyon hesaplama.',
-        heading:'Siz evi kiralayın. Sözleşme de komisyon da burada yürüsün.',
-        intro:'Portföyünüzü ekleyin, sözleşmeyi hazırlayın, tarafları davet edin. Kim onayladı, kimde bekliyor, hepsi önünüzde.'
+        heading:'Sözleşme ve komisyon süreçlerinizi tek yerden yönetin',
+        intro:'Portföyünüzü ekleyin, sözleşmeyi hazırlayın, tarafları davet edin. Onay durumlarını tek ekrandan takip edebilirsiniz.'
       },
       steps:[
         ['Profilinizi oluşturun.','İşletme bilgilerinizi, yetki belgesi numaranızı ve komisyonunuzun yatacağı IBAN’ı girin.',
@@ -98,13 +98,13 @@
           'card','Komisyon',[['Komisyon','{commission}'],['KDV','{commissionVat}'],['Hesabınıza geçen','{commissionTotal}']],'Fatura görüldü']
       ],
       topics:[
-        {title:'Komisyonunuz size kalır.', art:'whole', size:5, dark:true,
-          text:['GarantiKiram, Emlakçı komisyonundan Hak Ediş almaz. Komisyonu Kiracı öder ve tutarını ödeme öncesinde ayrı satırda görür.']},
-        {title:'Hangi ev, hangi sözleşme, hangi komisyon?', art:'places', size:7,
-          text:['Aramakla uğraşmazsınız. Portföyünüz, yetkileriniz, sözleşmeleriniz ve komisyonlarınız aynı yerde durur.']}
+        {title:'Komisyonunuz size kesintisiz aktarılır', art:'whole', size:5, dark:true,
+          text:['GarantiKiram Hak Edişi, Emlakçı komisyonu üzerinden hesaplanmaz. Komisyonu ödeyen Kiracı, tutarı ödeme öncesinde ayrı bir kalem olarak görebilir.']},
+        {title:'Tüm kayıtlarınız tek yerde', art:'places', size:7,
+          text:['Portföyünüzü, yetkilerinizi, sözleşmelerinizi ve komisyonlarınızı birlikte takip edebilirsiniz.']}
       ],
       example:{
-        title:'Peki, elinize ne geçer?',
+        title:'Hesabınıza ne kadar komisyon aktarılır?',
         text:'Örnek: Komisyon 1 aylık kira, {commission}.',
         head:['Kalem','Tutar (TRY)'],
         rows:[

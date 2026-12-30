@@ -7,14 +7,14 @@
     kiraci: {
       name:'Kiracı', address:'kiraci', tab:'Kiracıyım', icon:'anahtar',
       // Landing
-      title:['Kirayı kredi kartıyla ödemek mi?','Evet, oluyor.'],
-      story:'Depozito, ilk kira, aylık kira… Hepsi kartınızdan, tek yerden.',
+      title:['Kiranızı kredi kartınızla','ödeyebilirsiniz'],
+      story:'Depozito, ilk kira ve aylık kira ödemelerinizi kredi kartınızla tek yerden yapabilirsiniz.',
       about:{
-        lead:'Ev tutarken depozito, ilk kira ve Emlakçı komisyonu hep aynı güne denk gelir.',
+        lead:'Ev kiralarken depozito, ilk kira ve Emlakçı komisyonu genellikle aynı gün ödenir.',
         points:[
-          ['card','GarantiKiram’da hepsini <b>kredi kartınızla, tek seferde</b> ödersiniz.'],
+          ['card','GarantiKiram ile tümünü <b>kredi kartınızla tek seferde</b> ödeyebilirsiniz.'],
           ['page','Kira sözleşmenizi de <b>kendi ekranınızdan</b> onaylarsınız.'],
-          ['takvim','Sonrası kolay: Kiranız her ay <b>sözleşmenizde yazan günde</b> kartınızdan çekilir, Mülk Sahibinizin hesabına geçer.']
+          ['takvim','Sonraki aylarda kiranız, <b>sözleşmenizde belirlenen günde</b> kartınızdan çekilir ve Mülk Sahibinizin hesabına aktarılır.']
         ],
         // The example cards: the step before, in one line, and the step with the amounts.
         before:1, step:3
@@ -72,9 +72,9 @@
       about:{
         lead:'Sözleşmeyi siz hazırlarsınız, Mülk Sahibi ve Kiracı kendi ekranlarından onaylar.',
         points:[
-          ['user','Kimde beklediğini <b>tek bakışta</b> görürsünüz.'],
+          ['user','Onayın <b>hangi tarafta beklediğini</b> takip edebilirsiniz.'],
           ['card','Komisyonunuz, Kiracının <b>ilk ödemesiyle birlikte</b> kartından alınır.'],
-          ['page','Faturanızı yüklersiniz, komisyonunuz hesabınıza geçer. <b>GarantiKiram komisyonunuzdan pay almaz.</b>']
+          ['page','Faturanız onaylandığında komisyonunuz hesabınıza kesintisiz aktarılır. <b>GarantiKiram tarafından komisyonunuzdan pay alınmaz.</b>']
         ],
         before:2, step:3
       },
@@ -127,7 +127,7 @@
         lead:'GarantiKiram’da kira sözleşmenizi hazırlar, Kiracınızı davet edersiniz; o da kendi ekranından onaylar.',
         points:[
           ['card','Kira her ay Kiracınızın kartından çekilir, <b>Garanti BBVA altyapısıyla IBAN’ınıza</b> aktarılır.'],
-          ['bell','Çekim yapılamazsa <b>ikinize de aynı anda</b> haber veririz.'],
+          ['bell','Tahsilat yapılamazsa <b>size ve Kiracınıza</b> bilgi verilir. (BEKLEMEDE - Garanti BBVA teyidi gerekiyor)'],
           ['shield','<b>Kira Güvence ve Hukuki Koruma</b> sigortalarınız pakete dahildir.']
         ],
         before:2, step:3

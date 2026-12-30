@@ -49,7 +49,7 @@ module.exports=({roles,roleIds,icon,attr})=>{
   const code='        <p class="entry-lead" id="code-sent"></p>\n'+
     (demoHelpers?'        <p class="demo-note">Önizlemede mesaj gönderilmez, 6 haneli her kod geçer. <button type="button" class="text-link" data-demo-code>Kodu doldur</button></p>\n':'')+
     '        <form id="code-form" novalidate>\n          <div class="field"><label for="code">6 haneli kod</label><input class="input code" type="text" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-describedby="code-time code-error"><small id="code-time"></small>'+errorLine('code')+'</div>\n'+
-    '          <p class="form-error" role="alert" hidden></p>\n          <button class="btn">Doğrula</button>\n          <p class="fine"><button type="button" class="text-link" id="resend" disabled>Yeni kod gönder</button></p>\n          <p class="fine"><button type="button" class="text-link" data-back>Geri</button></p>\n        </form>\n';
+    '          <p class="form-error" role="alert" hidden></p>\n          <button class="btn">Doğrulayın</button>\n          <p class="fine"><button type="button" class="text-link" id="resend" disabled>Yeni kod gönder</button></p>\n          <p class="fine"><button type="button" class="text-link" data-back>Geri</button></p>\n        </form>\n';
 
   // Google and Apple marks, in the form their sign-in rules ask for.
   const marks={

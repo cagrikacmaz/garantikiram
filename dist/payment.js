@@ -55,7 +55,7 @@ function approve(options){
   if(transfer)$('#approve-note').textContent=chargeText(contract);
   $('#approve-order').values={start:show.date(transfer?charge.first:start),end:show.date(end),day:onDay(payday)};
   right.dataset.approve=transfer?'cayma-tasima':'cayma';
-  $('#approve-button').textContent=transfer?'Düzenli Ödemeyi Onayla':'Ödemeyi Onayla';
+  $('#approve-button').textContent=transfer?'Düzenli Ödemeyi Onayla':'Ödemeyi Onaylayın';
   showScreen('approve',options);
   offerFill('approve',()=>['approve-order','approve-right','approve-texts'].forEach(id=>$('#'+id).checked=true));
 }

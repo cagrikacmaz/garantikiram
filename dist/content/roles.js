@@ -19,7 +19,7 @@
         // The example cards: the step before, in one line, and the step with the amounts.
         before:1, step:3
       },
-      join:'Hemen Başla',
+      join:'Hemen Başlayın',
       card:'Depozitoyu, komisyonu ve kirayı kredi kartıyla ödemek isteyenler için.',
       // Role page
       page:{
@@ -42,7 +42,7 @@
         {title:'Kiramı hangi kartlarla ödeyebilirim?', art:'cards', size:5, dark:true,
           text:['Kiranızı, adınıza düzenlenmiş, Garanti BBVA veya diğer banka kredi kartlarıyla ödeyebilirsiniz. Ödemeler esnasında adınıza düzenlenmiş ek kartınızı da kullanabilirsiniz. Kiracı bir şirketse kartın şirket adına düzenlenmiş olması gerekir.']},
         {title:'Sürpriz yok: Ne ödeyeceğinizi baştan görürsünüz.', art:'lines', size:7,
-          text:['Kira, depozito, varsa Emlakçı komisyonu ve GarantiKiram’ın hizmet bedeli (Hak Ediş), ödemeden önce satır satır önünüze gelir. Siz “Ödemeyi Onayla” demeden kartınızdan çekim yapılmaz. O ana kadar hiçbir ücret ödemeden vazgeçebilirsiniz.']},
+          text:['Kira, depozito, varsa Emlakçı komisyonu ve GarantiKiram’ın hizmet bedeli (Hak Ediş), ödemeden önce satır satır önünüze gelir. Siz “Ödemeyi Onaylayın” demeden kartınızdan çekim yapılmaz. O ana kadar hiçbir ücret ödemeden vazgeçebilirsiniz.']},
         {id:'sozlesme-tasima', title:'Zaten kirada mı oturuyorsunuz?', art:'handover', size:12,
           text:['Ev değiştirmeniz gerekmez. Mevcut kira sözleşmenizi GarantiKiram’a taşıyabilirsiniz: Siz ya da Mülk Sahibiniz başlatır, diğeriniz onaylar. İlk kiranız onay anında değil, sözleşmenizdeki kira ödeme gününde kartınızdan çekilir. Yeniden depozito ya da Emlakçı komisyonu ödemezsiniz.']}
       ],

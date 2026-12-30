@@ -90,7 +90,7 @@ for(const [file,text] of html){
   const page=name(file), bar=text.match(/<div class="join-bar" id="join-bar" inert>[\s\S]*?<\/div>/)?.[0];
   if(Boolean(bar)!==informing.test(page))errors.push(page+(bar?': has a join bar':': no join bar'));
   const role=Object.values(roles).find(({address})=>page==='/'+address+'/');
-  if(bar && !bar.includes('>'+(role||page==='/' && roles.kiraci||{join:'Üye Ol'}).join+'</a>'))errors.push(page+': wrong label in the join bar');
+  if(bar && !bar.includes('>'+(role||page==='/' && roles.kiraci||{join:'Üye Olun'}).join+'</a>'))errors.push(page+': wrong label in the join bar');
   if(role && [...text.matchAll(/href="#hesapla"/g)].length!==2)errors.push(page+': two links should reach the calculator');
 }
 // The questions of a role are the same on the landing, on the page of the role and in the full list.

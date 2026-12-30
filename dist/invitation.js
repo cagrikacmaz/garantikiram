@@ -139,10 +139,10 @@ function needAccount(){
   draft.write(inviteKey,invited);
   $('#account-title').textContent=signedIn?role+' profiliniz gerekli':'Onay için üye olun';
   $('#account-text').textContent=signedIn?'Sözleşmeyi onaylamak için '+role+' profilinizi tamamlayın. Sonra bu davetiyeye dönersiniz.':'Üyeliğinizi ve '+role+' profilinizi tamamladığınızda bu davetiyeye dönersiniz.';
-  $('#account-go').textContent=signedIn?account.welcome.complete:'Üye Ol';
+  $('#account-go').textContent=signedIn?account.welcome.complete:'Üye Olun';
   $('#account-go').href=root+(signedIn?'profil/?tur='+rolePath(contract.me):'uye-ol/');
   $('#account-other').hidden=Boolean(signedIn);
-  $('#account-other').textContent='Giriş Yap';
+  $('#account-other').textContent='Giriş Yapın';
   $('#account-other').href=root+'giris/';
   showScreen('account');
 }

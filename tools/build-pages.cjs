@@ -97,7 +97,7 @@ const step=(entry,i)=>'<li class="step"><div class="step-text"><i>'+(i+1)+'</i><
 const line=(name,value='')=>'<div class="spec"><span>'+name+'</span><b>'+(value?fill(value):icon('tick'))+'</b></div>';
 const arts={
   cards:()=>'<div class="pay-card back"></div><div class="pay-card"><i></i><span>•••• 4242</span></div>',
-  lines:()=>'<div class="art-paper">'+['Kira','Depozito','Emlakçı komisyonu','GarantiKiram Hak Edişi'].map(name=>line(name)).join('')+'<em>Ödemeyi Onayla</em></div>',
+  lines:()=>'<div class="art-paper">'+['Kira','Depozito','Emlakçı komisyonu','GarantiKiram Hak Edişi'].map(name=>line(name)).join('')+'<em>Ödemeyi Onaylayın</em></div>',
   whole:()=>'<div class="art-sum"><span>Hesabınıza geçen<small>Örnek</small></span><strong>{commissionTotal}</strong><u><s></s></u><div class="spec"><span>GarantiKiram Hak Edişi</span><b>{none}</b></div></div>',
   places:()=>'<div class="art-paper">'+[['Taşınmaz','Kadıköy / İstanbul'],['Kiralama yetkisi','Onaylandı'],['Kira sözleşmesi','Taraflar onayladı'],['Komisyon','{commissionTotal}']].map(row=>line(...row)).join('')+'</div>',
   retries:()=>'<div class="art-days">'+[1,2,3].map(day=>'<div><span>'+day+'. gün</span><i>'+icon('card')+'</i><i>'+icon('card')+'</i></div>').join('')+'<div class="both">'+icon('bell')+'<span>Mülk Sahibi</span><span>Kiracı</span></div></div>',
@@ -282,7 +282,7 @@ function render(folder,build){
     root,
     presenter:'',
     // Phones: the way to membership stays at hand on the pages that inform.
-    joinBar:barPages.includes(page.page)?template('partials/join-bar').replace('{{barText}}',page.join||'Üye Ol').replace('{{barFees}}',onRole?'\n  <a class="btn outline" id="join-bar-fees" href="#hesapla"><svg class="ic" aria-hidden="true"><use href="#hesap"/></svg><span>Hesapla</span></a>':'').replaceAll('{{root}}',root)+'\n':'',
+    joinBar:barPages.includes(page.page)?template('partials/join-bar').replace('{{barText}}',page.join||'Üye Olun').replace('{{barFees}}',onRole?'\n  <a class="btn outline" id="join-bar-fees" href="#hesapla"><svg class="ic" aria-hidden="true"><use href="#hesap"/></svg><span>Hesapla</span></a>':'').replaceAll('{{root}}',root)+'\n':'',
     shareType:'website',
     ...page,
     description:attr(page.description),

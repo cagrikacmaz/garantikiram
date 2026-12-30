@@ -121,7 +121,7 @@
     evsahibi: {
       name:'Mülk Sahibi', address:'mulksahibi', tab:'Mülk Sahibiyim', icon:'ev',
       // Landing
-      title:['“Kira yattı mı?”','diye sormaya son.'],
+      title:['Kiranızın hesabınıza geçip geçmediğini','tek ekrandan takip edin'],
       story:'Kira, Kiracınızın kartından çekilsin, hesabınıza geçsin. Siz ekrandan bakın, yeter.',
       about:{
         lead:'GarantiKiram’da kira sözleşmenizi hazırlar, Kiracınızı davet edersiniz; o da kendi ekranından onaylar.',
@@ -138,36 +138,36 @@
       page:{
         title:'Mülk sahipleri için GarantiKiram | Kira tahsilatı ve kira sözleşmesi',
         description:'Kira sözleşmesi nasıl hazırlanır, kira her ay hesaba nasıl geçer? Mülk Sahibi için adımlar, sık sorulanlar ve hesaba geçecek tutarı hesaplama.',
-        heading:'Evinizi kiraya verin, ay başını dert etmeyin.',
-        intro:'Sözleşmeyi hazırlayın, Kiracınızı davet edin. Kira onun kartından çekilsin, sizin IBAN’ınıza geçsin.'
+        heading:'Kira tahsilatınızı GarantiKiram ile takip edin',
+        intro:'Sözleşmeyi hazırlayın, Kiracınızı davet edin. Kiranız, Kiracınızın kartından çekilir ve IBAN\'ınıza aktarılır.'
       },
       steps:[
         ['Evinizi ekleyin.','Adresinizi seçin, kiranın yatacağı IBAN’ı yazın.',
           'ev','Mülk',[['Taşınmaz','Daire'],['Adres','Kadıköy / İstanbul'],['IBAN','Eklendi']],'Mülk eklendi'],
-        ['Sözleşmeyi başlatın.','Kirayı, depozitoyu ve ödeme gününü siz belirleyin. Vaktiniz yoksa Emlakçınıza yetki verin, o hazırlasın.',
+        ['Sözleşmeyi başlatın.','Kirayı, depozitoyu ve ödeme gününü siz belirleyin. Dilerseniz sözleşmenin hazırlanması için Emlakçınıza yetki verebilirsiniz.',
           'page','Kira sözleşmesi',[['Aylık kira','{rent}'],['Depozito','{deposit}'],['Ödeme günü','Her ayın 5’i'],['Hak Ediş','Mülk Sahibi öder']],'Sözleşme hazır'],
         ['Kiracınızı davet edin.','Daveti açar, koşulları kendi ekranından inceler ve onaylar.',
           'user','Davetiye',[['Kiracı','SMS ile gönderildi'],['İnceleme','Tamamlandı'],['Yanıt','Onayladı']],'Kiracı onayladı'],
-        ['Gerisini ekrandan izleyin.','Önce depozito ve ilk kira hesabınıza aktarılır. Sonraki ayları Kira Ödemelerim sayfasında görürsünüz.',
+        ['Ödemelerinizi takip edin','Önce depozito ve ilk kira hesabınıza aktarılır. Sonraki ayları Kira Ödemelerim sayfasında görürsünüz.',
           'card','Aylık kira',[['Kira','{rent}'],['Hak Ediş payınız','{ownerMonthlyService}'],['Hesabınıza geçen','{ownerMonthlyRent}']],'Kira aktarıldı']
       ],
       topics:[
-        {id:'kira-guvence', title:'İçiniz daha da rahat olsun: Kira Güvence Sigortası', art:'umbrella', size:5,
-          text:['Kiracınız kirayı ödemezse devreye giren bir sigorta. Pakete dahildir, primini GarantiKiram öder. Poliçeyi sigorta şirketi düzenler.']},
+        {id:'kira-guvence', title:'Kira Güvence Sigortası', art:'umbrella', size:5,
+          text:['Ödenmeyen kira alacağınız, poliçe koşulları çerçevesinde güvence altına alınır. Poliçe, sigorta şirketi tarafından düzenlenir.']},
         {title:'Kira ödenmezse ne olur?', art:'retries', size:7,
-          text:['Önce biz deneriz: Çekim 3 gün boyunca, günde 2 kez tekrarlanır. Size de Kiracınıza da aynı anda haber veririz.',
+          text:['Tahsilat, 3 gün boyunca günde 2 kez yeniden denenir. Bu süreçte size ve Kiracınıza bilgi verilir. (BEKLEMEDE - Garanti BBVA teyidi gerekiyor)',
             'Kira yine ödenmezse Kiracınıza hatırlatma göndeririz. Bundan sonrası için ihtarı noterden siz gönderirsiniz. Kira Güvence Sigortanız varsa ve ikinci kira da ödenmediyse ikinci ihtarın ardından tahliye davası açar, hasar ihbarını sigorta şirketine yaparsınız. Şirket onay verirse ödenmeyen kiraları poliçe şartlarına göre size öder.']},
         {title:'Tahliye davasının masrafını kim karşılar?', size:12, plain:true,
           text:['İhtar ve dava süreci Mülk Sahibine aittir; masrafları GarantiKiram hizmetine dahil değildir. GarantiKiram ihtar göndermez, davaya taraf olmaz. Hangi ayın ödendiğini, hangisinin geciktiğini ise Kira Ödemelerim sayfasında hazır bulursunuz.']},
         {title:'GarantiKiram Hak Edişini kim öder?', art:'shares', size:7,
           text:['Hak Ediş, GarantiKiram’ın hizmet bedelidir. Siz, Kiracınız ya da yarı yarıya ikiniz ödeyebilirsiniz; sözleşmeyi hazırlarken seçersiniz. Sizin payınız varsa kiradan düşülür, kalanı hesabınıza geçer. Kart eklemeniz gerekmez.']},
-        {title:'Depozito kimde kalır?', size:5, dark:true, art:'deposit',
-          text:['Sizde. Depozito, “depozito” açıklamasıyla hesabınıza aktarılır. Kanuna uygun şekilde saklamak ve kira bittiğinde iade etmek sizin sorumluluğunuzdadır.']},
+        {title:'Depozito hangi hesaba aktarılır?', size:5, dark:true, art:'deposit',
+          text:['Depozito, "depozito" açıklamasıyla hesabınıza aktarılır. Kanuna uygun saklanması ve kira bittiğinde iadesi sizin sorumluluğunuzdadır.']},
         {id:'sozlesme-tasima', title:'Kiracınız zaten evde mi?', art:'door', size:12,
           text:['Yeni sözleşme yapmanız gerekmez. Mevcut kira sözleşmenizi GarantiKiram’a siz de Kiracınız da taşıyabilir: Biri başlatır, diğeri bilgileri kontrol eder; onaylar, düzeltme ister ya da reddeder. İlk kira onay anında değil, sözleşmedeki kira ödeme gününde Kiracınızın kartından çekilir. Yeniden depozito ya da Emlakçı komisyonu alınmaz.']}
       ],
       example:{
-        title:'Peki, hesabınıza ne kadar geçer?',
+        title:'Hesabınıza ne kadar kira aktarılır?',
         text:'Örnek: Aylık kira {rent}, depozito 2 kira.',
         head:['Hak Edişi ödeyen','Aylık kesinti (TRY)','Aylık net kira (TRY)','Yeni sözleşmede ilk ödeme (TRY)'],
         rows:[

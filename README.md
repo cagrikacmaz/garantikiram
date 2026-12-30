@@ -23,6 +23,7 @@ Kısaca değişenler:
 - Son tasarım turunda her rol kendi fotoğrafını aldı; rol sayfaları, rehber, iç sayfalar ve panelin görünümü yenilendi.
 - Telefonda üyelik butonu bilgi sayfalarında hep elin altında, rol sayfaları daha kısa.
 - Üçüncü rolün adı Mülk Sahibi. Roller her yerde Kiracı, Emlakçı, Mülk Sahibi sırasıyla geçiyor, her rolün kendi soruları ana sayfada da var.
+- Site metinleri 30.12.2026 listesine göre yenilendi. Düğmeler siz diliyle konuşuyor, tutarlar "30.000 TL" biçiminde yazılıyor, kuruş yalnızca varsa görünüyor.
 
 Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 
@@ -37,6 +38,7 @@ Madde madde liste: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 | 24.12.2026 son tasarım turu | Başlık ölçüleri, rol fotoğrafları, adım kartları, konu blokları, rehber, iç sayfalar, panel | Tamamlandı | `v2-final` |
 | 25.12.2026 telefon düzeni | Sabit üyelik çubuğu, yana kayan adımlar, kısalan rol sayfaları | Tamamlandı | `d52e895` |
 | 29.12.2026 Mülk Sahibi ve rol soruları | Rolün yeni adı, sırası ve adresi, üç rol için 28 soru | Tamamlandı | `v2-mulksahibi` |
+| 30.12.2026 site metinleri | 45 maddelik listenin 38 maddesi. 7 madde yanıt bekliyor | Tamamlandı | `3605c75` |
 
 ## Yerelde açma
 
@@ -156,7 +158,7 @@ node tests/links.test.cjs
 node tests/terms.test.cjs
 ```
 
-Sırasıyla ücret hesabını, üyelik ve profil kurallarını, sözleşme, taşıma ve ödeme kurallarını, sayfaların kaynaklarıyla aynı olduğunu, site içi bağlantıları ve kullanılmaması gereken terimleri denetler. Bağlantı testi rol sorularının üç yerde aynı olduğuna ve eski adresin yenisine gittiğine, terim testi rolün eski adının kalmadığına da bakar.
+Sırasıyla ücret hesabını, üyelik ve profil kurallarını, sözleşme, taşıma ve ödeme kurallarını, sayfaların kaynaklarıyla aynı olduğunu, site içi bağlantıları ve kullanılmaması gereken terimleri denetler. Bağlantı testi rol sorularının üç yerde aynı olduğuna ve eski adresin yenisine gittiğine, terim testi rolün eski adının, eski düğme adlarının ve eski tutar biçiminin kalmadığına da bakar. Yanıt bekleyen bir maddenin iki eski tutarı testte istisna olarak yazılıdır.
 
 ## Tarayıcıda saklananlar
 
@@ -191,7 +193,8 @@ gh workflow run deploy.yml --ref main
 - Hukuki metinler ve taslak metinler onaylı sürümleriyle değiştirilmeli.
 - `dist/content/faq.js` içinde `pending:true` yazan altı yanıt onaylı sözleriyle değiştirilmeli, işaret silinmeli.
 - `cardApplication` değerine kredi kartı başvurusunun adresi yazılmalı. Boşken Kiracının onuncu yanıtındaki "bu linkten" düz yazı olarak durur.
-- Sigorta sitesi açıldığında `insuranceSiteLive` değeri `true` yapılmalı.
+- Sigorta sitesinin adresi `insuranceSite` değerinde, `garantikiramsigorta.com`. SSS'deki bağlantı bu adrese gider ama site henüz açılmıyor. Açıldığında `insuranceSiteLive` değeri `true` yapılmalı.
+- Ana sayfadaki ve Mülk Sahibi sayfasındaki "BEKLEMEDE" notları, banka teyidi gelince kaldırılmalı.
 - Logo, iletilen düşük çözünürlüklü referans üzerinden tipografik olarak dizildi. Nihai vektör logo ile değiştirilebilir.
 
 Tipografi Inter Variable, SIL OFL 1.1. Lisans dosyası `dist/assets/OFL.txt` içinde. Üç rolün fotoğrafı `dist/assets` içinde `kapi.webp`, `anahtarlik.webp` ve `anahtar-teslim.webp` adıyla durur. Rehber kapakları son tasarım turunda yenilendi, dosya adları aynı kaldı.

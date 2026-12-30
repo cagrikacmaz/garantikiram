@@ -286,3 +286,23 @@ Yalnızca sözler değişti. Akışlar, kurallar, tutarlar ve görünüm aynı. 
 - Yeni yanıtların anlattığı ama ekranlarda henüz olmayan kurallar (ikincil kart, kısmi ödeme, fatura süresi gibi) için akışlara dokunulmadı. (G-09)
 - Telefonda klavyeyle gezerken seçili satır, alttaki sabit düğmenin altında kalmıyor. (teknik)
 - Bağlantı testi rol sorularının üç yerde aynı olduğunu ve eski adresin yenisine gittiğini de denetliyor. (teknik)
+
+## 30.12.2026: Site metinleri
+
+Durum: tamamlandı.
+
+Liste 45 maddeydi. 38 madde iletildiği gibi işlendi, 7 madde yanıt beklediği için olduğu gibi duruyor. Akışlar, kurallar ve hesaplar aynı. Bu bölümdeki M kodları listenin madde numaralarıdır.
+
+- Ana sayfada üç rolün başlığı ve tanıtım maddeleri yenilendi. Aynı başlıklar rol sayfalarının sonundaki çağrıda da kullanılıyor. (M-09 - M-15, M-24, M-34)
+- Kiracı sayfasının başlığı, adımları ve kart bloğu yenilendi. (M-02, M-03, M-05, M-16 - M-18)
+- Emlakçı sayfasının başlığı, konu blokları ve hesaplama başlığı yenilendi. (M-19 - M-23)
+- Mülk Sahibi sayfasının başlığı, adımları, konu blokları ve hesaplama başlığı yenilendi. (M-25 - M-31, M-33)
+- Ana sayfadaki ve Mülk Sahibi sayfasındaki tahsilat metinlerinde, banka teyidi beklendiğini söyleyen not istendiği gibi görünür duruyor. (M-15, M-30)
+- Soru bölümünün adı ana sayfada, üç rol sayfasında ve karşılama ekranındaki kartta "Merak Ettikleriniz" oldu. (M-08)
+- SSS'de altı soru ya da yanıt ile sayfanın sonundaki iletişim çağrısı yenilendi. (M-36 - M-39, M-41 - M-43)
+- Sigorta sitesinin adresi her yerde `garantikiramsigorta.com`. SSS'de yeni sekmede açılan bir bağlantı. (M-37)
+- Düğmeler siz diliyle konuşuyor: Hemen Başlayın, Üye Olun, Giriş Yapın, Gönderin, Doğrulayın, Ödemeyi Onaylayın. Düğmenin adını anan cümleler de yeni adı söylüyor. (M-44)
+- Tutarlar "30.000 TL" biçiminde, kuruş yalnızca sıfırdan farklıysa yazılıyor. Hak Ediş ve Emlakçı her yerde büyük harfle başlıyor. 23.12.2026 bölümündeki tutar biçiminin yerini bu aldı. (M-45)
+- Yanıt bekleyen maddeler: M-01, M-04, M-06, M-07, M-32, M-35, M-40. M-01 içinde yalnızca düğmenin adı değişti. M-07 olduğu gibi kaldığı için Kiracı sayfasındaki örnek hesabın iki satırında eski tutar biçimi duruyor.
+- Telefonda "Emlakçı Olarak Üye Olun" yazısı düğmesinden taşmıyor. (teknik)
+- Terim testi eski düğme adlarını ve eski tutar biçimini de arıyor. (teknik)

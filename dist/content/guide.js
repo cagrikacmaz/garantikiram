@@ -27,7 +27,7 @@
       sections:[
         ['Kimin içindir?','Ödenmeyen kiraya karşı Mülk Sahibi için düzenlenir. GarantiKiram üzerinden yapılan her kira sözleşmesinde pakete dahildir.'],
         ['Primini kim öder?','Primini GarantiKiram öder. Mülk Sahibinden ve Kiracıdan bu sigorta için ödeme alınmaz. Poliçeyi sigorta şirketi düzenler.'],
-        ['Pakette başka hangi sigortalar var?','Mülk Sahibi için Hukuki Koruma Sigortası, bireysel Kiracı için Kira Ödeyen Ferdi Kaza Sigortası da pakete dahildir. DASK ve Konut sigortası isteğe bağlıdır, GarantiKiramsigorta.com.tr üzerinden alınır.']
+        ['Pakette başka hangi sigortalar var?','Mülk Sahibi için Hukuki Koruma Sigortası, bireysel Kiracı için Kira Ödeyen Ferdi Kaza Sigortası da pakete dahildir. DASK ve Konut sigortası isteğe bağlıdır, garantikiramsigorta.com üzerinden alınır.']
       ] },
     { slug:'depozito-nasil-odenir', image:'kira-depozitosu-nasil-korunur', example:['kiraci',1], type:'Depozito', roles:['kiraci','evsahibi'],
       title:'Depozito nereye ödenir, nasıl iade edilir?',

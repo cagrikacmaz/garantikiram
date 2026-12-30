@@ -46,8 +46,9 @@
     companyAddress:'',
     // Where “bu linkten” leads in the answer for a visitor without a credit card. Plain words while empty.
     cardApplication:'',
-    insuranceSite:'GarantiKiramsigorta.com.tr',
-    // Turn on when the address above answers. Until then the redirect is only explained.
+    // DASK and Konut sigortası are bought there. The SSS answer links to it.
+    insuranceSite:'https://garantikiramsigorta.com',
+    // Turn on when the address above answers. Until then the insurance panel only explains the redirect.
     insuranceSiteLive:false,
     // Asks for the cookie choice again when it changes.
     cookiePolicyVersion:'v1'

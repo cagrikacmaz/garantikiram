@@ -72,7 +72,7 @@ const structured=items=>items.length?'  <script type="application/ld+json">'+JSO
 // alt: empty where the picture only repeats the banner or decorates a link.
 const banner=(root,id,extra='',alt=config.roles[id].bannerAlt)=>'<img src="'+root+config.roles[id].banner+'" alt="'+attr(alt)+'"'+extra+'>';
 // Words of an answer that lead somewhere once config.js has the address.
-const linked=(text,[words,name]=[])=>config[name]?text.replace(words,'<a href="'+attr(config[name])+'" target="_blank" rel="noopener noreferrer">'+words+'</a>'):text;
+const linked=(text,[words,name]=[])=>config[name]?text.replace(words,'<a href="'+attr(config[name])+'" target="_blank" rel="noopener">'+words+'</a>'):text;
 // role: who the question is for, where the page does not say it.
 const accordions=(items,named)=>items.map(({q,a,role,link})=>'<details><summary>'+(named && role?'<span>'+fill(q)+'<small>'+roles[role].name+' için</small></span>':fill(q))+'</summary><p>'+linked(fill(a),link)+'</p></details>').join('');
 const anchor=text=>plain(text).toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>'cgiosu'['çğıöşü'.indexOf(c)]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');

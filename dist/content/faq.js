@@ -84,20 +84,20 @@
       { q:'Davetiye nasıl gönderilir?',
         a:'SMS, WhatsApp, e-posta ya da Telegram ile gönderebilirsiniz. Göndermeden önce mesajın önizlemesini görürsünüz.' },
       { q:'Emlakçıyla çalışmak zorunda mıyım?', role:'evsahibi',
-        a:'Hayır. Sözleşmeyi kendiniz hazırlayabilir ya da bir Emlakçıya yetki verebilirsiniz.' }
+        a:'Sözleşmeyi kendiniz hazırlayabilir ya da bir Emlakçıya yetki verebilirsiniz.' }
     ]],
     ['odeme','Ödeme ve ücretler',[]],
     ['guvence','Depozito ve sigorta',[
-      { q:'Depozitom kime gidiyor?', role:'kiraci',
-        a:'Doğrudan Mülk Sahibinizin hesabına, “depozito” açıklamasıyla. Evden çıkarken iadesini de Mülk Sahibinizden istersiniz.' },
+      { q:'Depozitom kimin hesabına aktarılır?', role:'kiraci',
+        a:'Depozitonuz, "depozito" açıklamasıyla doğrudan Mülk Sahibinizin hesabına aktarılır. Evden ayrılırken iadesini Mülk Sahibinizden talep edebilirsiniz.' },
       { q:'Depozitoyu kim iade eder?',
         a:'İade Kiracı ile Mülk Sahibi arasındadır. Depozito Mülk Sahibinin hesabında durur, GarantiKiram iadeye aracılık etmez.' },
-      { q:'Sigorta yaptırmak zorunda mıyım?',
-        a:'Hayır. Kira Güvence ve Hukuki Koruma sigortaları Mülk Sahibi için pakete dahildir, primlerini GarantiKiram öder. Yalnızca DASK ve Konut sigortası isteğe bağlıdır; isterseniz GarantiKiramsigorta.com.tr’de alırsınız.' }
+      { q:'Sigorta yaptırmak zorunda mıyım?', link:['garantikiramsigorta.com','insuranceSite'],
+        a:'Kira Güvence ve Hukuki Koruma sigortaları Mülk Sahibi adına düzenlenir. DASK ve Konut sigortalarınızı garantikiramsigorta.com üzerinden yaptırabilirsiniz.' }
     ]],
     ['yenileme','Yenileme ve ayrılma',[
       { q:'Hizmetim nasıl yenilenir?', role:'kiraci',
-        a:'Kendiliğinden yenilenmez, önce size sorarız. Süreniz dolmadan 45 gün önce devam etmek isteyip istemediğinizi sorarız. “Hayır” derseniz ya da yanıt vermezseniz hizmet, süre sonunda biter. Kira sözleşmeniz devam eder; kiranızı Mülk Sahibinize doğrudan ödersiniz.' },
+        a:'Hizmetiniz otomatik olarak yenilenmez. Süreniz dolmadan 45 gün önce devam etmek isteyip istemediğiniz sorulur. Onayınız olmadan hizmetiniz uzatılmaz ve süre bitiminde sona erer. Kira sözleşmeniz devam eder; kiranızı doğrudan Mülk Sahibinize ödersiniz.' },
       { q:'İstediğim zaman ayrılabilir miyim?', role:'kiraci',
         a:'Evet. Talebiniz alındığı anda işleme konulur, kartınızdan kira çekimi hemen durur. GarantiKiram üzerinden yapılan Kira Güvence ve Kira Ödeyen Ferdi Kaza sigortaları da o tarihte sona erer. Kira sözleşmeniz devam eder; sonraki kiralarınızı Mülk Sahibinize doğrudan ödersiniz.' },
       { q:'Vazgeçersem ne olur?', role:'evsahibi',
@@ -106,10 +106,10 @@
         a:'Size hemen haber veririz. Kartla tahsilat hemen durur, Kira Güvence Sigortanız da sona erer. Kira sözleşmeniz devam eder; Kiracınız kirayı size doğrudan öder.' }
     ]],
     ['emlakci','Emlakçılar için',[],[
-      { q:'Mülk Sahibi henüz üye değilse?', role:'emlakci',
-        a:'Sorun değil. Davetinizi açar, üye olur, profilini oluşturur ve yetkiyi onaylar.' },
+      { q:'Mülk Sahibi henüz Üye değilse yetki alabilir miyim?', role:'emlakci',
+        a:'Evet, Mülk Sahibi davetinizi açıp üye olduktan sonra profilini oluşturur ve yetkiyi onaylar.' },
       { q:'Mülk Sahibi başka Emlakçılara da yetki verebilir mi?', role:'emlakci',
-        a:'Evet. Ama komisyon yalnızca sözleşmede adı geçen Emlakçıya ödenir.' }
+        a:'Evet, ancak komisyon yalnızca sözleşmede adı geçen Emlakçıya ödenir.' }
     ]]
   ];
   const ofTopic = topic => Object.entries(scope.roleQuestions).flatMap(([role,items]) => items.filter(item => item.topic === topic).map(item => ({...item,role})));

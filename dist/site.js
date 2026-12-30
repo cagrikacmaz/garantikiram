@@ -277,7 +277,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-insurance]'))op
 function openInsurance(){
   const {title,body:text,go,notReady}=insurancePanel;
   openPanel('GarantiKiram · Sigorta',title,text+(config.insuranceSiteLive
-    ? '<a class="btn" href="https://'+config.insuranceSite.toLowerCase()+'/" target="_blank" rel="noopener noreferrer">'+go+'</a>'
+    ? '<a class="btn" href="'+config.insuranceSite+'" target="_blank" rel="noopener noreferrer">'+go+'</a>'
     : '<p class="fine">'+notReady+'</p>'));
 }
 

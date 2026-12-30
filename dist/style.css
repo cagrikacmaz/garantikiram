@@ -903,6 +903,7 @@ dialog[open],.update{animation:lift .23s ease-out}
  #story p{font-size:1rem;line-height:1.52;max-width:100%;letter-spacing:-.012em;text-wrap:pretty}
  .actions{gap:12px;margin-top:24px}
  .actions .btn,.actions .btn:first-child{padding:0 12px;min-width:0;font-size:.965rem;min-height:50px;flex:1;gap:7px}
+ .lead .actions .btn{min-width:max-content}
  .photo{position:relative;order:2;inset:auto;width:100%;height:clamp(240px,66vw,370px);margin-top:18px}
  .photo img{object-position:50% 54%;mask-image:none}
  .photo:after{background:linear-gradient(180deg,var(--cream) 0%,#fbfaf685 5%,transparent 15%)}
@@ -1045,7 +1046,7 @@ dialog[open],.update{animation:lift .23s ease-out}
  .roles :is(button,a){font-size:.81rem;gap:4px}
  .roles .ic{width:16px}
  .actions{gap:8px}
- .lead .actions .btn{flex:auto}
+ .lead .actions .btn{flex:auto;min-width:0}
  .actions .btn,.actions .btn:first-child{font-size:.9rem;padding-inline:7px;gap:5px}
  .features small{font-size:.78rem}
  .features strong{font-size:.87rem}

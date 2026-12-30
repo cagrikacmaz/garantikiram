@@ -66,7 +66,7 @@
       cards:[
         ['page','Adım adım görün','Üyelikten ilk ödemeye kadar dört adım.','{role}/#nasil-calisir'],
         ['hesap','Tutarı hesaplayın','Kirayı yazın, ödemelerin dökümünü görün.','{role}/#ucretler'],
-        ['shield','Aklınıza takılanlar','Sözleşme, ödeme ve güvence hakkında yanıtlar.','sss/']
+        ['shield','Merak Ettikleriniz','Sözleşme, ödeme ve güvence hakkında yanıtlar.','sss/']
       ],
       complete:'Profilinizi tamamlayın',
       completeText:'Birkaç kısa adım. İstediğiniz yerde bırakıp sonra devam edebilirsiniz.',

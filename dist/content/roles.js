@@ -25,22 +25,22 @@
       page:{
         title:'Kiracılar için GarantiKiram | Kirayı kredi kartıyla ödeme',
         description:'Depozito, ilk kira, emlakçı komisyonu ve aylık kira kredi kartıyla nasıl ödenir? Kiracı için adımlar, sık sorulanlar ve ücret hesaplama.',
-        heading:'Yeni eve taşınmanın en zor günü, ödeme günü olmasın.',
-        intro:'Depozitoyu, ilk kirayı ve Emlakçı komisyonunu kredi kartınızla ödeyin. Sonraki kiralar, sözleşmenizdeki günde kartınızdan çekilsin.'
+        heading:'Yeni evinize taşınmanın en zor günü, ödeme günü olmasın',
+        intro:'Depozitoyu, ilk kirayı ve Emlakçı komisyonunu kredi kartınızla ödeyebilirsiniz. Sonraki kiralarınız, sözleşmenizde belirlenen günde kartınızdan otomatik olarak çekilir.'
       },
       steps:[
-        ['Davetinizi açın.','Sözleşmeyi Mülk Sahibiniz ya da Emlakçınız hazırlar, size bir bağlantı gelir.',
+        ['Davetinizi açın.','Sözleşme, Emlakçınız ya da Mülk Sahibiniz tarafından hazırlanır ve davet bağlantısı size iletilir.',
           'anahtar','Gelen davetiye',[['Konut','Kadıköy / İstanbul'],['Süre','12 ay'],['Aylık kira','{rent}']],'Davetiye alındı'],
-        ['Koşullara göz atın.','Kira, depozito, ödeme günü… Hepsi önünüzde. İçinize sinmeyen bir şey varsa düzeltme isteyin.',
+        ['Koşulları inceleyin','Kira, depozito ve ödeme günü dahil tüm koşullar bilginize sunulur. Uygun bulmadığınız bir koşul varsa düzeltme talep edebilirsiniz.',
           'page','Sözleşme koşulları',[['Depozito','{deposit}'],['Ödeme günü','Her ayın 5’i'],['Hak Ediş','Kiracı öder']],'Koşullar onaylandı'],
-        ['Kartınızı ekleyin.','Kartınızı GarantiPay’in güvenli sayfasında tanımlarsınız. Kart numaranız GarantiKiram’a gelmez.',
+        ['Kartınızı ekleyin','Kartınız, GarantiPay\'in güvenli sayfasında tanımlanır ve bilgileriniz bu altyapıda saklanır. Kart numaranız GarantiKiram tarafından görüntülenemez, yalnızca maskelenmiş kart bilgisi gösterilir.',
           'card','Kayıtlı kart',[['Kart','Kira kartım'],['Kart numarası','**** 4242'],['Saklandığı yer','GarantiPay']],'Kart eklendi'],
         ['İlk ödemenizi yapın.','Ödeme tamamlanınca sözleşmeniz yürürlüğe girer. Bir kopyası da size gelir.',
           'card','İlk ödeme',[['Depozito ve ilk kira','{depositAndRent}'],['Emlakçı komisyonu + KDV','{commissionTotal}'],['Hak Ediş + KDV','{service}'],['Toplam','{firstPayment}']],'Ödeme alındı']
       ],
       topics:[
-        {title:'Hangi kartla ödeyebilirsiniz?', art:'cards', size:5, dark:true,
-          text:['Bankası fark etmez; adınıza düzenlenmiş bir kredi kartı yeterli. Ek kartınızı da kullanabilirsiniz.']},
+        {title:'Kiramı hangi kartlarla ödeyebilirim?', art:'cards', size:5, dark:true,
+          text:['Kiranızı, adınıza düzenlenmiş, Garanti BBVA veya diğer banka kredi kartlarıyla ödeyebilirsiniz. Ödemeler esnasında adınıza düzenlenmiş ek kartınızı da kullanabilirsiniz. Kiracı bir şirketse kartın şirket adına düzenlenmiş olması gerekir.']},
         {title:'Sürpriz yok: Ne ödeyeceğinizi baştan görürsünüz.', art:'lines', size:7,
           text:['Kira, depozito, varsa Emlakçı komisyonu ve GarantiKiram’ın hizmet bedeli (Hak Ediş), ödemeden önce satır satır önünüze gelir. Siz “Ödemeyi Onayla” demeden kartınızdan çekim yapılmaz. O ana kadar hiçbir ücret ödemeden vazgeçebilirsiniz.']},
         {id:'sozlesme-tasima', title:'Zaten kirada mı oturuyorsunuz?', art:'handover', size:12,

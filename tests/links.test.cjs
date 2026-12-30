@@ -99,7 +99,7 @@ const pageOf=folder=>html.get(path.join(dist,folder,'index.html'));
 const fullList=listOf(pageOf('sss'));
 if(new Set(fullList).size!==fullList.length)errors.push('/sss/: a question is there twice');
 for(const [id,{address}] of Object.entries(roles)){
-  const own=listOf(pageOf(address).match(/<h2>Aklınıza takılanlar<\/h2>[\s\S]*?<\/section>/)[0]);
+  const own=listOf(pageOf(address).match(/<h2>Merak Ettikleriniz<\/h2>[\s\S]*?<\/section>/)[0]);
   const landing=listOf(pageOf('').match(new RegExp('data-questions="'+id+'"[^>]*>(.*?)</div>'))[1]);
   if(own.length!==roleQuestions[id].length || own.join()!==landing.join())errors.push('/'+address+'/: other questions than on the landing');
   if(own.some(item=>!fullList.includes(item)))errors.push('/'+address+'/: a question is missing from /sss/');

@@ -41,10 +41,7 @@ const patterns=[
   ['sen: possessive',/(?<!\p{L})(?:[Pp]rofilini(?! oluşturur)|[Rr]olünü|[Kk]iranı|[Kk]iran|[Dd]epozitonu|[Ss]özleşmeni|[Pp]ortföyünü|[Kk]iracını|[Ee]mlakçını|[Kk]iracın|[Kk]artınla|[Dd]ilersen|[Ii̇İ]stersen)(?!\p{L})/u],
   ['sen: request',/(?<![\p{L}-])(?:gör|öde|seç|incele|izle)(?=[<.,;'’ ]|$)/u]
 ];
-// The worked example of the Kiracı page waits for the client and keeps the old way of writing amounts.
-const waiting=['aylık kira 30.000,00 TRY, depozito 2 kira','30.000,00 kira + 300,00 Hak Ediş + 60,00 KDV = 30.360,00 TRY'];
-function findings(line){
-  const text=waiting.reduce((rest,words)=>rest.replaceAll(words,''),line);
+function findings(text){
   const small=lower(text);
   return [...phrases.filter(phrase=>small.includes(phrase)),...(oldRole.test(small)?['old name of the Mülk Sahibi']:[]),...patterns.filter(([,pattern])=>pattern.test(text)).map(([label])=>label)];
 }

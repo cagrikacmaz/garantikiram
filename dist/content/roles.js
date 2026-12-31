@@ -50,7 +50,7 @@
       // amounts, so these are written out. The table follows the rest of the site.
       example:{
         title:'Peki, ne kadar ödersiniz? Hesaplayalım.',
-        text:'Örnek: Yeni sözleşme, aylık kira 30.000,00 TRY, depozito 2 kira, Emlakçı komisyonu 1 kira. GarantiKiram Hak Edişini Kiracı ödüyor.',
+        text:'Örnek: Yeni sözleşme, aylık kira 30.000 TL, depozito 2 kira, Emlakçı komisyonu 1 kira. GarantiKiram Hak Edişini Kiracı ödüyor.',
         head:['İlk ödeme','Tutar (TL)'],
         rows:[
           ['Depozito','{deposit#}'],
@@ -62,7 +62,7 @@
           ['Toplam','{firstPayment#}']
         ],
         sum:true,
-        after:['Sonraki aylarda: 30.000,00 kira + 300,00 Hak Ediş + 60,00 KDV = 30.360,00 TRY','Tutarlar örnektir. Size özel tutarı, ödemeyi onaylamadan önce Ödeme Ön Bilgilendirme Formu’nda görürsünüz.']
+        after:['Sonraki aylarda: 30.000 kira + 300 Hak Ediş + 60 KDV = 30.360 TL','Tutarlar örnektir. Size özel tutarı, ödemeyi onaylamadan önce Ödeme Ön Bilgilendirme Formu’nda görürsünüz.']
       }
     },
 

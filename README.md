@@ -158,7 +158,7 @@ node tests/links.test.cjs
 node tests/terms.test.cjs
 ```
 
-Sırasıyla ücret hesabını, üyelik ve profil kurallarını, sözleşme, taşıma ve ödeme kurallarını, sayfaların kaynaklarıyla aynı olduğunu, site içi bağlantıları ve kullanılmaması gereken terimleri denetler. Bağlantı testi rol sorularının üç yerde aynı olduğuna ve eski adresin yenisine gittiğine, terim testi rolün eski adının, eski düğme adlarının ve eski tutar biçiminin kalmadığına da bakar. Yanıt bekleyen bir maddenin iki eski tutarı testte istisna olarak yazılıdır.
+Sırasıyla ücret hesabını, üyelik ve profil kurallarını, sözleşme, taşıma ve ödeme kurallarını, sayfaların kaynaklarıyla aynı olduğunu, site içi bağlantıları ve kullanılmaması gereken terimleri denetler. Bağlantı testi rol sorularının üç yerde aynı olduğuna ve eski adresin yenisine gittiğine, terim testi rolün eski adının, eski düğme adlarının ve eski tutar biçiminin kalmadığına da bakar.
 
 ## Tarayıcıda saklananlar
 

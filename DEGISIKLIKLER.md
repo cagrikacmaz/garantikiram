@@ -303,6 +303,6 @@ Liste 45 maddeydi. 38 madde iletildiği gibi işlendi, 7 madde yanıt beklediği
 - Sigorta sitesinin adresi her yerde `garantikiramsigorta.com`. SSS'de yeni sekmede açılan bir bağlantı. (M-37)
 - Düğmeler siz diliyle konuşuyor: Hemen Başlayın, Üye Olun, Giriş Yapın, Gönderin, Doğrulayın, Ödemeyi Onaylayın. Düğmenin adını anan cümleler de yeni adı söylüyor. (M-44)
 - Tutarlar "30.000 TL" biçiminde, kuruş yalnızca sıfırdan farklıysa yazılıyor. Hak Ediş ve Emlakçı her yerde büyük harfle başlıyor. 23.12.2026 bölümündeki tutar biçiminin yerini bu aldı. (M-45)
-- Yanıt bekleyen maddeler: M-01, M-04, M-06, M-07, M-32, M-35, M-40. M-01 içinde yalnızca düğmenin adı değişti. M-07 olduğu gibi kaldığı için Kiracı sayfasındaki örnek hesabın iki satırında eski tutar biçimi duruyor.
+- Yanıt bekleyen maddeler: M-01, M-04, M-06, M-07, M-32, M-35, M-40. M-01 içinde yalnızca düğmenin adı değişti. M-07 içinde yalnızca tutarların biçimi değişti: Kiracı sayfasındaki örnek hesap da TL ile yazıyor, sözleri aynı.
 - Telefonda "Emlakçı Olarak Üye Olun" yazısı düğmesinden taşmıyor. (teknik)
 - Terim testi eski düğme adlarını ve eski tutar biçimini de arıyor. (teknik)
